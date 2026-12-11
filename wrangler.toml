@@ -1,0 +1,5 @@
+# Cloudflare Pages — Web Ma'had Al-Madinah Pontianak
+# Deploy manual oleh pemilik akun (Muse tidak menyentuh Cloudflare).
+name = "contoh-almadinah"
+compatibility_date = "2026-12-11"
+pages_build_output_dir = "."
