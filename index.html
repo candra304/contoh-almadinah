@@ -17,7 +17,7 @@
   --green:#117A37; --green-dark:#0B2218; --green-soft:rgba(17,122,55,.22);
   --gold:#D4AF37; --gold-glow:#F7DC88; --champagne:#EFE0B9;
   --gold-line:rgba(212,175,55,.35); --border:rgba(212,175,55,.20);
-  --kaca:linear-gradient(145deg,rgba(11,34,24,.78),rgba(4,13,9,.88));
+  --kaca:linear-gradient(145deg,rgba(11,34,24,.60),rgba(4,13,9,.72));
   --radius:22px; --container:1180px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -35,7 +35,7 @@ button{font-family:inherit;cursor:pointer}
 .icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Latar lambang: tetap di belakang semua bagian, dari atas sampai bawah */
-#lambang-latar{position:fixed;inset:0;width:100vw;height:100vh;z-index:2;pointer-events:none}
+#lambang-latar{position:fixed;inset:0;width:100vw;height:100vh;z-index:2;pointer-events:none;opacity:1}
 #pembuka-latar{
   position:fixed;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(circle at 50% 42%,rgba(26,163,74,.34) 0%,rgba(11,34,24,.72) 46%,rgba(4,13,9,.96) 100%),linear-gradient(180deg,#06140E,#040D09);
@@ -65,7 +65,7 @@ button{font-family:inherit;cursor:pointer}
   max-width:640px;width:100%;margin:0 auto;text-align:center;color:#fff;
   background:var(--kaca);border:1px solid rgba(212,175,55,.38);
   border-radius:24px;padding:22px 24px 24px;
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
   box-shadow:0 24px 60px -18px rgba(0,0,0,.8);
 }
 #pembuka .bawah h1{font-size:clamp(24px,5vw,34px);font-weight:800;line-height:1.2;letter-spacing:0}
@@ -82,8 +82,8 @@ button{font-family:inherit;cursor:pointer}
 }
 .tombol:hover{background:linear-gradient(135deg,#117A37,#1AA34A);border-color:rgba(247,220,136,.8)}
 .tombol.putih{background:var(--kaca);color:var(--ivory);border-color:rgba(212,175,55,.38);box-shadow:none;
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.tombol.putih:hover{background:linear-gradient(145deg,rgba(16,49,35,.85),rgba(6,20,14,.92));border-color:rgba(212,175,55,.65)}
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tombol.putih:hover{background:linear-gradient(145deg,rgba(16,49,35,.70),rgba(6,20,14,.82));border-color:rgba(212,175,55,.65)}
 .tombol.emas{background:linear-gradient(135deg,#9E7E24,#D4AF37 55%,#F7DC88);border-color:rgba(247,220,136,.8);color:#1D1807;
   box-shadow:0 14px 35px -12px rgba(212,175,55,.55)}
 .tombol.emas:hover{background:linear-gradient(135deg,#D4AF37,#F7DC88)}
@@ -93,15 +93,15 @@ button{font-family:inherit;cursor:pointer}
 section[id]{scroll-margin-top:76px}
 .bungkus{max-width:var(--container);margin:0 auto;padding:0 20px}
 section{padding:72px 0}
-.latar-terang{background:rgba(6,20,14,.40)}
-.latar-putih{background:rgba(4,13,9,.56)}
+.latar-terang{background:rgba(6,20,14,.12)}
+.latar-putih{background:rgba(4,13,9,.16)}
 section.latar-terang,section.latar-putih{position:relative;overflow:hidden;border-top:1px solid rgba(212,175,55,.13)}
 section.latar-terang>.bungkus,section.latar-putih>.bungkus{position:relative;z-index:1}
 
 /* Kepala halaman */
 header{
-  position:sticky;top:0;z-index:40;background:rgba(4,13,9,.80);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  position:sticky;top:0;z-index:40;background:rgba(4,13,9,.66);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border-bottom:1px solid rgba(212,175,55,.22);
 }
 header .bungkus{display:flex;align-items:center;justify-content:space-between;gap:14px;height:68px}
@@ -144,7 +144,7 @@ nav.utama a:hover{color:var(--gold-glow)}
 .beranda-teks{text-align:center;order:2}
 .beranda-teks .label{
   display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--champagne);background:rgba(4,13,9,.72);border:1px solid rgba(212,175,55,.38);
+  color:var(--champagne);background:rgba(4,13,9,.60);border:1px solid rgba(212,175,55,.38);
   border-radius:999px;padding:7px 16px;margin-bottom:18px;
 }
 .beranda-teks h1{font-size:clamp(32px,6vw,50px);font-weight:800;line-height:1.18;color:var(--ink)}
@@ -166,7 +166,7 @@ nav.utama a:hover{color:var(--gold-glow)}
 .kartu{
   background:var(--kaca);border:1px solid rgba(212,175,55,.22);border-radius:var(--radius);
   padding:28px;box-shadow:0 24px 55px -20px rgba(0,0,0,.75);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
   transition:border-color .3s ease,box-shadow .3s ease;
 }
 .kartu:hover{border-color:rgba(212,175,55,.48);box-shadow:0 24px 60px -18px rgba(0,0,0,.8),0 0 28px rgba(212,175,55,.10)}
@@ -193,7 +193,7 @@ nav.utama a:hover{color:var(--gold-glow)}
 .baris-kegiatan{
   display:flex;align-items:center;gap:16px;background:var(--kaca);
   border:1px solid rgba(212,175,55,.22);border-radius:var(--radius);padding:18px 22px;
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
   box-shadow:0 18px 42px -20px rgba(0,0,0,.75);
 }
 .baris-kegiatan .ikon-bulat{
@@ -235,9 +235,9 @@ nav.utama a:hover{color:var(--gold-glow)}
 .langkah p{font-size:14.5px;color:var(--muted)}
 .ajakan{
   max-width:980px;margin:36px auto 0;color:#fff;
-  background:linear-gradient(145deg,rgba(13,99,44,.88),rgba(4,13,9,.94));
+  background:linear-gradient(145deg,rgba(13,99,44,.74),rgba(4,13,9,.86));
   border:1px solid rgba(212,175,55,.45);border-radius:24px;padding:36px 28px;text-align:center;
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
   box-shadow:0 28px 65px -22px rgba(0,0,0,.85),0 0 34px rgba(17,122,55,.22);
 }
 .ajakan h3{font-size:clamp(21px,3.4vw,27px);font-weight:800;line-height:1.3}
@@ -257,7 +257,7 @@ nav.utama a:hover{color:var(--gold-glow)}
 .kartu-kontak .tombol{margin-top:22px}
 
 /* Kaki halaman */
-footer{background:rgba(4,13,9,.94);color:#E8EFE9;padding:48px 0 36px;border-top:1px solid rgba(212,175,55,.4)}
+footer{background:rgba(4,13,9,.88);color:#E8EFE9;padding:48px 0 36px;border-top:1px solid rgba(212,175,55,.4)}
 .kaki-grid{display:grid;grid-template-columns:1fr;gap:28px;text-align:center;justify-items:center}
 footer .merek{flex-direction:column;gap:12px}
 footer .logo-kecil{width:64px;height:64px;border-radius:50%}
@@ -290,7 +290,7 @@ footer nav a:hover{color:#EFE0B9}
 .jendela.buka{display:flex}
 .kotak-formulir{
   width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:var(--kaca);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border-radius:24px;border:1px solid rgba(212,175,55,.45);
   box-shadow:0 30px 70px -20px rgba(0,0,0,.9);
 }
@@ -379,7 +379,7 @@ body::after{
 .kartu h3{font-size:18.5px}
 .judul-bagian,.profil-teks,.beranda-teks{
   background:var(--kaca);border:1px solid rgba(212,175,55,.22);border-radius:24px;
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
   box-shadow:0 24px 55px -22px rgba(0,0,0,.8);
 }
 .judul-bagian{padding:30px 26px 32px}
@@ -387,14 +387,14 @@ body::after{
 .beranda-teks{padding:34px 30px}
 .catatan-tengah{
   width:fit-content;margin-left:auto;margin-right:auto;
-  background:rgba(4,13,9,.78);border:1px solid rgba(212,175,55,.28);
+  background:rgba(4,13,9,.62);border:1px solid rgba(212,175,55,.28);
   border-radius:999px;padding:9px 20px;color:var(--champagne);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
 .galeri-item{
   background:var(--kaca);border:1px solid rgba(212,175,55,.22);border-radius:20px;
   padding:12px 12px 16px;
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
   box-shadow:0 22px 50px -22px rgba(0,0,0,.8);
   transition:border-color .3s ease;
 }
@@ -922,7 +922,7 @@ function teksturMukaLambang(){
  x.moveTo(336,852);x.lineTo(492,852);x.moveTo(532,852);x.lineTo(688,852);x.stroke();
  x.fillStyle='#C5A049';x.beginPath();
  x.moveTo(512,840);x.lineTo(524,852);x.lineTo(512,864);x.lineTo(500,852);x.closePath();x.fill();
- var t=new THREE.CanvasTexture(c);t.anisotropy=8;return t;
+ var t=new THREE.CanvasTexture(c);t.anisotropy=penampil?Math.min(16,penampil.capabilities.getMaxAnisotropy()):8;return t;
 }
 function teksturMedali(){
  var c=document.createElement('canvas');c.width=512;c.height=512;
@@ -931,7 +931,7 @@ function teksturMedali(){
  x.strokeStyle='#C5A049';x.lineWidth=16;x.beginPath();x.arc(256,256,238,0,Math.PI*2);x.stroke();
  x.fillStyle='#141816';x.font='700 280px "Amiri",serif';
  x.textAlign='center';x.textBaseline='middle';x.fillText('ض',256,272);
- var t=new THREE.CanvasTexture(c);t.anisotropy=8;return t;
+ var t=new THREE.CanvasTexture(c);t.anisotropy=penampil?Math.min(16,penampil.capabilities.getMaxAnisotropy()):8;return t;
 }
 function teksturHalaman(kiri){
  var c=document.createElement('canvas');c.width=512;c.height=512;
@@ -942,7 +942,7 @@ function teksturHalaman(kiri){
  x.fillStyle=g;x.fillRect(0,0,512,512);
  x.strokeStyle='rgba(212,175,55,.5)';x.lineWidth=6;x.strokeRect(26,26,460,460);
  x.lineWidth=2;x.strokeRect(38,38,436,436);
- var t=new THREE.CanvasTexture(c);t.anisotropy=8;return t;
+ var t=new THREE.CanvasTexture(c);t.anisotropy=penampil?Math.min(16,penampil.capabilities.getMaxAnisotropy()):8;return t;
 }
 </script>
 
@@ -961,25 +961,25 @@ function jarakUntukDiameter(diameterPx,tinggiLayar){
 
 function buatLambang(){
  adegan=new THREE.Scene();
- adegan.fog=new THREE.FogExp2(0x0A2E1B,.026);
+ adegan.fog=new THREE.FogExp2(0x0A2E1B,.012);
  kamera=new THREE.PerspectiveCamera(42,window.innerWidth/window.innerHeight,.1,100);
  kamera.position.set(0,0,10);
  penampil=new THREE.WebGLRenderer({canvas:document.getElementById('lambang-latar'),antialias:true,alpha:true,powerPreference:'high-performance'});
- penampil.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth<768?1.5:2));
+ penampil.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
  penampil.setSize(window.innerWidth,window.innerHeight);
  penampil.toneMapping=THREE.ACESFilmicToneMapping;
- penampil.toneMappingExposure=1.25;
+ penampil.toneMappingExposure=1.38;
 
- adegan.add(new THREE.AmbientLight(0x163828,1.15));
- var lampuUtama=new THREE.DirectionalLight(0xFFF3D1,2.2);
+ adegan.add(new THREE.AmbientLight(0x2E6B4A,1.25));
+ var lampuUtama=new THREE.DirectionalLight(0xFFF3D1,2.5);
  lampuUtama.position.set(4.5,6.5,6);adegan.add(lampuUtama);
  var lampuSamping=new THREE.DirectionalLight(0x1AA34A,1.8);
  lampuSamping.position.set(-5.5,-2,-4.5);adegan.add(lampuSamping);
- lampuHangat=new THREE.PointLight(0xF7DC88,2.4,8);
+ lampuHangat=new THREE.PointLight(0xF7DC88,2.6,8);
  lampuHangat.position.set(0,.2,1.2);adegan.add(lampuHangat);
 
  grupLambang=new THREE.Group();adegan.add(grupLambang);
- var bahanEmas=new THREE.MeshStandardMaterial({color:0xD4AF37,metalness:.88,roughness:.22});
+ var bahanEmas=new THREE.MeshStandardMaterial({color:0xD4AF37,metalness:.55,roughness:.28,emissive:0x6B5312,emissiveIntensity:.35});
 
  /* Cakram lambang: badan emas, muka tegak menghadap depan supaya
     tulisan logo tidak pernah terputar atau miring. */
@@ -990,9 +990,10 @@ function buatLambang(){
   new THREE.MeshStandardMaterial({color:0x094725,roughness:.45,metalness:.35})
  ]);
  badan.position.z=-.22;grupLambang.add(badan);
+ var teksturMuka=teksturMukaLambang();
  var muka=new THREE.Mesh(
   new THREE.CircleGeometry(2.15,96),
-  new THREE.MeshStandardMaterial({map:teksturMukaLambang(),roughness:.32,metalness:.08})
+  new THREE.MeshStandardMaterial({map:teksturMuka,emissive:0xFFFFFF,emissiveMap:teksturMuka,emissiveIntensity:.20,roughness:.32,metalness:.05})
  );
  muka.position.z=-.145;grupLambang.add(muka);
  var bingkai=new THREE.Mesh(new THREE.TorusGeometry(2.16,.045,24,128),bahanEmas);
@@ -1022,9 +1023,10 @@ function buatLambang(){
  var badanMedaliGeo=new THREE.CylinderGeometry(.24,.24,.05,64);badanMedaliGeo.rotateX(Math.PI/2);
  var badanMedali=new THREE.Mesh(badanMedaliGeo,bahanEmas);
  badanMedali.position.set(0,.08,.31);grupKitab.add(badanMedali);
+ var teksturMedaliDhad=teksturMedali();
  medali=new THREE.Mesh(
   new THREE.CircleGeometry(.24,64),
-  new THREE.MeshStandardMaterial({map:teksturMedali(),transparent:true,roughness:.25,metalness:.15})
+  new THREE.MeshStandardMaterial({map:teksturMedaliDhad,emissive:0xFFFFFF,emissiveMap:teksturMedaliDhad,emissiveIntensity:.15,transparent:true,roughness:.25,metalness:.1})
  );
  medali.position.set(0,.08,.34);grupKitab.add(medali);
  cincinCahaya=new THREE.Mesh(
@@ -1046,7 +1048,7 @@ function buatLambang(){
  cincinLuar.position.z=-.18;grupLambang.add(cincinLuar);
  cincinDalam=new THREE.Mesh(
   new THREE.TorusGeometry(2.38,.01,16,140),
-  new THREE.MeshStandardMaterial({color:0x1AA34A,metalness:.7,roughness:.25})
+  new THREE.MeshStandardMaterial({color:0x1AA34A,metalness:.45,roughness:.28,emissive:0x0B5A2E,emissiveIntensity:.4})
  );
  cincinDalam.position.z=-.14;grupLambang.add(cincinDalam);
 
@@ -1068,7 +1070,7 @@ function buatLambang(){
 
 /* Posisi dan kejelasan lambang mengikuti letak panggung di Beranda.
    Di Beranda lambang tampil penuh di dalam panggungnya. Saat digulir
-   turun, lambang pindah ke tengah layar dan menjadi latar halus yang
+   turun, lambang pindah ke tengah layar dan tetap tampil penuh sebagai latar yang
    tetap hadir di semua bagian. Rotasi lambang selalu 0 derajat. */
 function hitungLetak(){
  var vw=window.innerWidth,vh=window.innerHeight;
@@ -1089,7 +1091,7 @@ function hitungLetak(){
   x:(tengahX-vw/2)*duniaPerPiksel*bobotPanggung,
   y:-(tengahY-vh/2)*duniaPerPiksel*bobotPanggung,
   jarak:jarak,
-  jelas:.8+.2*Math.max(g,f),
+  jelas:1, /* selalu penuh, tidak diredupkan di bagian isi */
   latarPembuka:g
  };
 }
@@ -1175,7 +1177,7 @@ function gambarLambang(){
  cincinCahaya.position.z=medali.position.z;
  var skalaCahaya=1+Math.sin(t*2.6)*.08*hidup;
  cincinCahaya.scale.set(skalaCahaya,skalaCahaya,1);
- lampuHangat.intensity=2.2+Math.sin(t*2.6)*.6*hidup;
+ lampuHangat.intensity=2.5+Math.sin(t*2.6)*.6*hidup;
  cincinLuar.rotation.z=t*.12*hidup;
  cincinLuar.rotation.x=Math.sin(t*.5)*.05*hidup;
  cincinDalam.rotation.z=-t*.18*hidup;
@@ -1194,7 +1196,7 @@ window.addEventListener('resize',function(){
  if(!kamera||!penampil)return;
  kamera.aspect=window.innerWidth/window.innerHeight;
  kamera.updateProjectionMatrix();
- penampil.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth<768?1.5:2));
+ penampil.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
  penampil.setSize(window.innerWidth,window.innerHeight);
 });
 
