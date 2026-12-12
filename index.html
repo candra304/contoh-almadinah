@@ -2,10 +2,9 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Ma'had Al-Madinah Pontianak — Tahfidzul Quran dan Bahasa Arab</title>
 <meta name="description" content="Ma'had Tahfidzul Quran dan Bahasa Arab Pontianak. Program Pendidikan Tahfidzul Quran, Bahasa Arab, dan Pembinaan Akhlak Santri.">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js" integrity="sha512-6p9lGA4Cm89KiwN1CixiOVQU2H9e13LeYoN6/Hj/qoUhtrMW5vNiqQz9Z96Z7/I8u89ghL6SPBz9na5HFVzF3g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -34,12 +33,20 @@ button{font-family:inherit;cursor:pointer}
 .arabic{font-family:'Amiri',serif}
 .icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* Latar lambang: tetap di belakang semua bagian, dari atas sampai bawah */
-#lambang-latar{position:fixed;inset:0;width:100vw;height:100vh;z-index:2;pointer-events:none;opacity:1}
+/* Latar premium statis: obsidian/emerald dengan aksen emas tipis */
 #pembuka-latar{
-  position:fixed;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(circle at 50% 42%,rgba(26,163,74,.34) 0%,rgba(11,34,24,.72) 46%,rgba(4,13,9,.96) 100%),linear-gradient(180deg,#06140E,#040D09);
-  transition:opacity .9s ease;
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 50% -10%,rgba(222,169,33,.16) 0%,rgba(222,169,33,0) 42%),
+    radial-gradient(circle at 85% 30%,rgba(14,122,56,.28) 0%,rgba(14,122,56,0) 46%),
+    radial-gradient(circle at 12% 78%,rgba(14,122,56,.20) 0%,rgba(14,122,56,0) 44%),
+    linear-gradient(180deg,#06140E,#040D09 55%,#06140E);
+}
+#pembuka-latar::after{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background:
+    repeating-linear-gradient(45deg,rgba(222,169,33,.028) 0 1px,transparent 1px 26px),
+    repeating-linear-gradient(-45deg,rgba(222,169,33,.028) 0 1px,transparent 1px 26px);
 }
 
 
@@ -59,10 +66,9 @@ button{font-family:inherit;cursor:pointer}
 .merek .nama{font-weight:800;font-size:17px;line-height:1.25;white-space:nowrap}
 .merek .keterangan{font-size:12.5px;line-height:1.35;opacity:.85}
 #pembuka .kota{font-size:13px;font-weight:600;color:#EAD9A8;white-space:nowrap}
-#pembuka .tengah{flex:1;display:flex;align-items:center;justify-content:center}
-#lambang-pembuka-cadangan{width:min(72vw,380px);height:min(72vw,380px)}
+#pembuka .tengah{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 0}
 #pembuka .bawah{
-  max-width:640px;width:100%;margin:0 auto;text-align:center;color:#fff;
+  max-width:680px;width:100%;margin:0 auto;text-align:center;color:#fff;
   background:var(--kaca);border:1px solid rgba(222,169,33,.38);
   border-radius:24px;padding:22px 24px 24px;
   backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
@@ -88,7 +94,7 @@ button{font-family:inherit;cursor:pointer}
   box-shadow:0 14px 35px -12px rgba(201,151,28,.55)}
 .tombol.emas:hover{background:linear-gradient(135deg,#C9971C,#E8C766)}
 
-/* Isi halaman: lapisan terang tembus pandang agar lambang tetap terlihat halus */
+/* Isi halaman di atas latar statis */
 #isi{position:relative;z-index:10}
 section[id]{scroll-margin-top:76px}
 .bungkus{max-width:var(--container);margin:0 auto;padding:0 20px}
@@ -151,15 +157,42 @@ nav.utama a:hover{color:var(--gold-glow)}
 .beranda-teks .anak-judul{margin-top:14px;font-size:clamp(17px,2.6vw,21px);font-weight:600;color:var(--champagne);line-height:1.45}
 .beranda-teks p{margin:16px auto 0;max-width:560px;color:var(--muted);font-size:16px}
 .beranda-tombol{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
-.panggung-lambang{
-  order:1;position:relative;width:min(84vw,420px);aspect-ratio:1/1;margin:0 auto;
+.panel-jenjang{
+  order:1;width:100%;max-width:520px;margin:0 auto;text-align:center;color:#fff;
+  background:var(--kaca);border:1px solid rgba(222,169,33,.38);border-radius:24px;
+  padding:28px 24px;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+  box-shadow:0 24px 60px -18px rgba(0,0,0,.8);
 }
-#lambang-beranda-cadangan{position:absolute;inset:0;margin:auto;width:84%;height:84%}
-.panggung-lambang .keterangan-lambang{
-  position:absolute;left:50%;transform:translateX(-50%);bottom:14px;white-space:nowrap;
-  background:rgba(5,32,18,.88);color:#EAD9A8;border:1px solid rgba(216,196,138,.55);
-  font-size:12.5px;font-weight:600;border-radius:999px;padding:6px 14px;
+.panel-jenjang h2{font-family:'Cinzel',serif;font-size:22px;line-height:1.3;color:var(--ivory)}
+.panel-jenjang>p{margin:10px auto 20px;font-size:14.5px;color:var(--muted);max-width:420px}
+.status-psb{
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;
+  background:rgba(14,122,56,.28);border:1px solid rgba(34,177,94,.55);color:#B9F0CD;
+  font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:999px;padding:7px 16px;
 }
+.status-psb::before{content:"";width:9px;height:9px;border-radius:50%;background:#22B15E;box-shadow:0 0 0 4px rgba(34,177,94,.22)}
+.pilihan-jenjang{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pilihan-jenjang button{
+  min-height:104px;padding:18px 12px;border-radius:18px;text-align:center;
+  border:1.5px solid rgba(222,169,33,.35);background:rgba(4,13,9,.72);color:var(--muted);
+  transition:border-color .2s ease,background .2s ease,color .2s ease;
+}
+.pilihan-jenjang button strong{display:block;font-family:'Cinzel',serif;font-size:30px;line-height:1.15;color:var(--ivory)}
+.pilihan-jenjang button span{display:block;margin-top:6px;font-size:13px;font-weight:600;line-height:1.45}
+.pilihan-jenjang button[aria-pressed="true"]{
+  border-color:var(--gold);color:#E4E9DC;
+  background:linear-gradient(145deg,rgba(8,77,36,.92),rgba(4,13,9,.92));
+  box-shadow:inset 0 0 0 1px rgba(222,169,33,.45),0 16px 36px -16px rgba(14,122,56,.8);
+}
+.pilihan-jenjang button[aria-pressed="true"] strong{color:var(--gold-glow)}
+.pilihan-jenjang.ringkas button{min-height:88px}
+.pilihan-jenjang.ringkas button strong{font-size:26px}
+.jenjang-terpilih{margin-top:16px;font-size:14px;font-weight:700;color:var(--champagne)}
+.panel-jenjang .tombol{margin-top:16px;width:100%}
+.pembuka-tombol{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.pembuka-jenjang{margin-top:22px;text-align:left}
+.pembuka-jenjang>p:not(.jenjang-terpilih){text-align:center;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
 
 /* Kartu: satu pola di semua bagian */
 .grid-3{display:grid;grid-template-columns:1fr;gap:20px}
@@ -317,19 +350,32 @@ footer nav a:hover{color:#EAD9A8}
 .judul-kelompok span{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
 .judul-kelompok::after{content:"";flex:1;height:1px;background:rgba(222,169,33,.30)}
 .petunjuk-isian{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.55}
+fieldset.pilihan-isian{border:none;padding:0;margin:0}
+fieldset.pilihan-isian legend{font-size:13.5px;font-weight:700;color:var(--champagne);margin-bottom:7px;padding:0}
+.pilihan-dua{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pilihan-dua label{
+  display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;
+  padding:12px 10px;margin:0;border:1.5px solid rgba(222,169,33,.32);border-radius:12px;
+  background:rgba(4,13,9,.82);color:var(--muted);font-size:15px;font-weight:700;cursor:pointer;text-align:center;
+}
+.pilihan-dua input{width:19px;height:19px;flex:none;accent-color:#0E7A38;margin:0}
+.pilihan-dua label:has(input:checked){
+  border-color:var(--gold);color:var(--ivory);
+  background:linear-gradient(145deg,rgba(8,77,36,.92),rgba(4,13,9,.92));
+  box-shadow:inset 0 0 0 1px rgba(222,169,33,.45);
+}
+.pilihan-dua label:has(input:focus-visible){outline:3px solid rgba(185,151,63,.55);outline-offset:2px}
 .galat-formulir{display:none;font-size:14px;font-weight:600;color:#FFD9D2;background:rgba(120,26,18,.45);
   border:1px solid rgba(255,138,120,.55);border-radius:12px;padding:12px 14px;line-height:1.55}
 .galat-formulir.tampil{display:block}
 .tombol[disabled]{opacity:.65;cursor:wait}
-.tombol-login-kepala{display:none;padding:11px 18px;font-size:14px}
 .ajakan-tombol{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .konfirmasi-tombol{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-@media(min-width:1100px){.tombol-login-kepala{display:inline-flex}}
 nav.utama a{white-space:nowrap}
 @media(min-width:900px) and (max-width:1399px){
   nav.utama{gap:16px;font-size:14px}
   header .merek .nama{font-size:15px}
-  .tombol-login-kepala,.tombol-daftar-kepala{padding:10px 14px}
+  .tombol-daftar-kepala{padding:10px 14px}
 }
 #konfirmasi-formulir{display:none;text-align:center;padding:8px 0}
 #konfirmasi-formulir .ikon-bulat{
@@ -364,7 +410,7 @@ nav.utama a{white-space:nowrap}
   .beranda-teks{text-align:left;order:1}
   .beranda-teks p{margin-left:0}
   .beranda-tombol{justify-content:flex-start}
-  .panggung-lambang{order:2;width:min(100%,500px)}
+  .panel-jenjang{order:2}
   .grid-3{grid-template-columns:repeat(3,1fr)}
   .grid-galeri{grid-template-columns:repeat(3,1fr)}
   .grid-2{grid-template-columns:1fr 1fr}
@@ -384,8 +430,7 @@ nav.utama a{white-space:nowrap}
   .tombol-menu{width:38px;height:38px}
 }
 
-/* Tampilan premium awal: tulisan katalog selalu di atas alas gelap,
-   lambang 3D tetap hidup sebagai latar utama di semua bagian. */
+/* Tampilan premium: tulisan katalog di atas alas gelap statis. */
 body::after{
   content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.018;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -435,6 +480,8 @@ body::after{
   *,*::before,*::after{transition:none!important;animation:none!important}
   .galeri-item button:hover img{transform:none}
 }
+body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
 </style>
 </head>
 <body>
@@ -464,8 +511,7 @@ body::after{
   </defs>
 </svg>
 
-<div id="pembuka-latar"></div>
-<canvas id="lambang-latar" aria-hidden="true"></canvas>
+<div id="pembuka-latar" aria-hidden="true"></div>
 
 <section id="pembuka" aria-label="Pembuka">
   <div class="atas">
@@ -478,13 +524,32 @@ body::after{
     </div>
     <div class="kota">Pontianak, Kalimantan Barat</div>
   </div>
-  <div class="tengah"><div id="lambang-pembuka-cadangan" class="lambang-slot"></div></div>
-  <div class="bawah">
-    <h1>MA'HAD AL-MADINAH</h1>
-    <p>Ma'had Tahfidzul Quran dan Bahasa Arab Pontianak</p>
-    <button type="button" class="tombol emas" onclick="masukBeranda()">
-      <span>Masuk ke Beranda</span><svg class="icon"><use href="#i-panah-kanan"/></svg>
-    </button>
+  <div class="tengah">
+    <div class="bawah">
+      <span class="status-psb">Pendaftaran Dibuka</span>
+      <h1>MA'HAD AL-MADINAH</h1>
+      <p>Ma'had Tahfidzul Quran dan Bahasa Arab Pontianak</p>
+      <div class="pembuka-jenjang">
+        <p>Pilih Jenjang</p>
+        <div class="pilihan-jenjang" role="group" aria-label="Pilih jenjang pendaftaran">
+          <button type="button" data-jenjang="SMP" aria-pressed="true" onclick="pilihJenjang('SMP')">
+            <strong>SMP</strong><span>Sekolah Menengah Pertama</span>
+          </button>
+          <button type="button" data-jenjang="SMA" aria-pressed="false" onclick="pilihJenjang('SMA')">
+            <strong>SMA</strong><span>Sekolah Menengah Atas</span>
+          </button>
+        </div>
+        <p class="jenjang-terpilih" data-jenjang-terpilih style="text-align:center">Jenjang terpilih: SMP</p>
+      </div>
+      <div class="pembuka-tombol">
+        <button type="button" class="tombol emas" onclick="bukaFormulir()">
+          <span data-teks-daftar-jenjang>Daftar Jenjang SMP</span><svg class="icon"><use href="#i-panah-kanan"/></svg>
+        </button>
+        <button type="button" class="tombol putih" onclick="masukBeranda()">
+          <span>Masuk ke Beranda</span><svg class="icon"><use href="#i-panah-kanan"/></svg>
+        </button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -508,7 +573,6 @@ body::after{
       <a href="#hubungi">Hubungi Kami</a>
     </nav>
     <div class="aksi-kepala">
-      <a class="tombol putih tombol-login-kepala" href="https://almadinah-desk.pages.dev"><svg class="icon" style="width:17px;height:17px"><use href="#i-orang"/></svg><span>Login Orang Tua</span></a>
       <button type="button" class="tombol-menu" onclick="bukaMenu()" aria-label="Buka menu" aria-expanded="false" id="tombol-menu">
         <svg class="icon"><use href="#i-menu"/></svg>
       </button>
@@ -525,7 +589,6 @@ body::after{
     <a href="#galeri" onclick="tutupMenu()"><svg class="icon"><use href="#i-gambar"/></svg>Galeri</a>
     <a href="#pendaftaran" onclick="tutupMenu()"><svg class="icon"><use href="#i-daftar"/></svg>Pendaftaran Santri Baru</a>
     <a href="#hubungi" onclick="tutupMenu()"><svg class="icon"><use href="#i-telepon"/></svg>Hubungi Kami</a>
-    <a href="https://almadinah-desk.pages.dev"><svg class="icon"><use href="#i-orang"/></svg>Login Orang Tua</a>
   </nav>
 </header>
 
@@ -546,9 +609,22 @@ body::after{
         </a>
       </div>
     </div>
-    <div class="panggung-lambang" id="panggung-lambang">
-      <div id="lambang-beranda-cadangan" class="lambang-slot"></div>
-      <span class="keterangan-lambang">Lambang Ma'had Al-Madinah</span>
+    <div class="panel-jenjang">
+      <span class="status-psb">Pendaftaran Dibuka</span>
+      <h2>Pilih Jenjang Santri</h2>
+      <p>Pilih jenjang SMP atau SMA, lalu isi formulir pendaftaran santri baru.</p>
+      <div class="pilihan-jenjang ringkas" role="group" aria-label="Pilih jenjang pendaftaran">
+        <button type="button" data-jenjang="SMP" aria-pressed="true" onclick="pilihJenjang('SMP')">
+          <strong>SMP</strong><span>Sekolah Menengah Pertama</span>
+        </button>
+        <button type="button" data-jenjang="SMA" aria-pressed="false" onclick="pilihJenjang('SMA')">
+          <strong>SMA</strong><span>Sekolah Menengah Atas</span>
+        </button>
+      </div>
+      <p class="jenjang-terpilih" data-jenjang-terpilih>Jenjang terpilih: SMP</p>
+      <button type="button" class="tombol emas" onclick="bukaFormulir()">
+        <span data-teks-daftar-jenjang>Daftar Jenjang SMP</span><svg class="icon"><use href="#i-panah-kanan"/></svg>
+      </button>
     </div>
   </div>
 </section>
@@ -731,32 +807,30 @@ body::after{
         <p>Syarat dan berkas pendaftaran disampaikan oleh admin ma'had. Siapkan data berikut sebelum mendaftar:</p>
         <ul>
           <li><svg class="icon"><use href="#i-cek"/></svg>Nama lengkap calon santri</li>
-          <li><svg class="icon"><use href="#i-cek"/></svg>Jenjang SMP atau SMA dan kelas tujuan</li>
+          <li><svg class="icon"><use href="#i-cek"/></svg>Jenjang SMP atau SMA, santri laki-laki atau perempuan, dan program Full Day atau Boarding</li>
           <li><svg class="icon"><use href="#i-cek"/></svg>Nama orang tua / wali dan nomor WhatsApp orang tua / wali</li>
           <li><svg class="icon"><use href="#i-cek"/></svg>Asal sekolah calon santri, apabila ada</li>
-          <li><svg class="icon"><use href="#i-cek"/></svg>Email orang tua / wali, apabila ada</li>
         </ul>
       </article>
       <article class="kartu">
         <div class="ikon-bulat"><svg class="icon"><use href="#i-tambah-orang"/></svg></div>
         <h3>Cara Pendaftaran</h3>
         <ol class="langkah">
-          <li><span class="nomor">1</span><div><h4>Isi Formulir Pendaftaran</h4><p>Isi data calon santri dan orang tua / wali melalui tombol daftar.</p></div></li>
-          <li><span class="nomor">2</span><div><h4>Verifikasi Admin Ma'had</h4><p>Pendaftaran diverifikasi oleh admin ma'had.</p></div></li>
-          <li><span class="nomor">3</span><div><h4>Undangan Akun dan Pembayaran</h4><p>Sesudah santri diterima, bendahara mengirim tautan undangan akun orang tua. Pembayaran dilakukan melalui akun itu dengan VA Bank BSI, QRIS, GoPay, atau DANA.</p></div></li>
+          <li><span class="nomor">1</span><div><h4>Pilih Jenjang dan Program</h4><p>Pilih jenjang SMP atau SMA, serta program Full Day atau Boarding.</p></div></li>
+          <li><span class="nomor">2</span><div><h4>Isi Data Pendaftaran</h4><p>Isi Data Calon Santri dan Data Orang Tua / Wali pada formulir pendaftaran.</p></div></li>
+          <li><span class="nomor">3</span><div><h4>Kirim Pendaftaran</h4><p>Periksa kembali isian, lalu tekan tombol Kirim Pendaftaran.</p></div></li>
+          <li><span class="nomor">4</span><div><h4>Verifikasi Admin Ma'had</h4><p>Pendaftaran diverifikasi oleh admin ma'had. Keterangan selanjutnya disampaikan melalui nomor WhatsApp orang tua / wali terdaftar.</p></div></li>
         </ol>
       </article>
     </div>
     <div class="ajakan">
+      <span class="status-psb">Pendaftaran Dibuka</span>
       <h3>Daftarkan Putra-Putri Anda</h3>
-      <p>Isi formulir pendaftaran santri baru. Pendaftaran diverifikasi oleh admin ma'had; pembayaran dilakukan sesudah santri diterima, melalui akun orang tua.</p>
+      <p>Isi formulir pendaftaran santri baru untuk jenjang SMP atau SMA, program Full Day atau Boarding. Pendaftaran diverifikasi oleh admin ma'had.</p>
       <div class="ajakan-tombol">
         <button type="button" class="tombol emas" onclick="bukaFormulir()">
-          <span>Daftar Santri Baru</span><svg class="icon"><use href="#i-panah-kanan"/></svg>
+          <span data-teks-daftar-jenjang>Daftar Jenjang SMP</span><svg class="icon"><use href="#i-panah-kanan"/></svg>
         </button>
-        <a class="tombol putih" href="https://almadinah-desk.pages.dev">
-          <svg class="icon"><use href="#i-orang"/></svg><span>Login Orang Tua</span>
-        </a>
       </div>
     </div>
   </div>
@@ -850,26 +924,30 @@ body::after{
           <label for="nama-santri">Nama Lengkap Calon Santri</label>
           <input id="nama-santri" name="nama" type="text" required autocomplete="off" placeholder="Masukkan nama lengkap calon santri" maxlength="120">
         </div>
-        <div class="grid-formulir">
-          <div>
-            <label for="jenjang-santri">Jenjang</label>
-            <select id="jenjang-santri" name="jenjang" required onchange="perbaruiKelasTujuan()">
-              <option value="SMP" selected>SMP</option>
-              <option value="SMA">SMA</option>
-            </select>
+        <fieldset class="pilihan-isian">
+          <legend>Santri Laki-laki / Perempuan</legend>
+          <div class="pilihan-dua">
+            <label><input type="radio" name="jenis_kelamin" value="Laki-laki" required aria-label="Laki-laki"><span>Laki-laki</span></label>
+            <label><input type="radio" name="jenis_kelamin" value="Perempuan" required aria-label="Perempuan"><span>Perempuan</span></label>
           </div>
-          <div>
-            <label for="kelas-tujuan">Kelas Tujuan</label>
-            <select id="kelas-tujuan" name="kelas_tujuan" required>
-              <option value="7" selected>Kelas 7</option>
-              <option value="8">Kelas 8</option>
-              <option value="9">Kelas 9</option>
-            </select>
-          </div>
+        </fieldset>
+        <div>
+          <label for="jenjang-santri">Jenjang</label>
+          <select id="jenjang-santri" name="jenjang" required onchange="pilihJenjang(this.value)">
+            <option value="SMP" selected>SMP</option>
+            <option value="SMA">SMA</option>
+          </select>
         </div>
+        <fieldset class="pilihan-isian">
+          <legend>Program</legend>
+          <div class="pilihan-dua">
+            <label><input type="radio" name="program" value="Full Day" required aria-label="Full Day"><span>Full Day</span></label>
+            <label><input type="radio" name="program" value="Boarding" required aria-label="Boarding"><span>Boarding</span></label>
+          </div>
+        </fieldset>
         <div>
           <label for="asal-sekolah">Asal Sekolah <span style="font-weight:500">(boleh kosong)</span></label>
-          <input id="asal-sekolah" name="asal_sekolah" type="text" autocomplete="off" placeholder="Contoh: SD / MI asal calon santri" maxlength="160">
+          <input id="asal-sekolah" aria-label="Asal Sekolah (boleh kosong)" name="asal_sekolah" type="text" autocomplete="off" maxlength="160">
         </div>
         <div class="judul-kelompok"><span>Data Orang Tua / Wali</span></div>
         <div>
@@ -880,19 +958,13 @@ body::after{
           <label for="wa-ortu">No WhatsApp Orang Tua / Wali</label>
           <input id="wa-ortu" name="no_wa" type="tel" required autocomplete="tel" inputmode="tel" placeholder="Contoh: 0812-xxxx-xxxx" maxlength="20">
         </div>
-        <div>
-          <label for="email-ortu">Email Orang Tua / Wali <span style="font-weight:500">(boleh kosong)</span></label>
-          <input id="email-ortu" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="Contoh: nama@email.com" maxlength="254">
-        </div>
-        <div class="judul-kelompok"><span>Akun Orang Tua</span></div>
-        <p class="petunjuk-isian" style="margin-top:0">Akun belum dibuat sekarang. Sesudah santri diterima, bendahara mengirim tautan undangan ke WhatsApp terdaftar, dan ke email bila diisi. Buka tautan itu untuk membuat nama pengguna dan kata sandi sendiri.</p>
         <div id="turnstile-psb" style="display:flex;justify-content:center"></div>
         <p class="petunjuk-isian" id="pesan-turnstile" role="alert" style="text-align:center"></p>
         <p class="galat-formulir" id="galat-formulir" role="alert"></p>
         <button type="submit" class="tombol" id="tombol-kirim" style="width:100%">
-          <span id="teks-kirim">Kirim Formulir Pendaftaran</span><svg class="icon"><use href="#i-panah-kanan"/></svg>
+          <span id="teks-kirim">Kirim Pendaftaran</span><svg class="icon"><use href="#i-panah-kanan"/></svg>
         </button>
-        <p class="keterangan-formulir">Pendaftaran diverifikasi oleh admin ma'had. Pembayaran dilakukan sesudah santri diterima, melalui akun orang tua.</p>
+        <p class="keterangan-formulir">Pendaftaran diverifikasi oleh admin ma'had. Keterangan selanjutnya disampaikan melalui nomor WhatsApp orang tua / wali terdaftar.</p>
       </div>
       <div id="konfirmasi-formulir">
         <div class="ikon-bulat"><svg class="icon" style="width:26px;height:26px"><use href="#i-cek"/></svg></div>
@@ -904,10 +976,8 @@ body::after{
           <span class="nomor-pendaftaran-petunjuk">Simpan nomor pendaftaran ini baik-baik (catat atau tangkap layar) sebagai bukti pendaftaran calon santri, dan sebutkan nomor ini apabila menghubungi admin ma'had.</span>
           <button type="button" class="tombol nomor-pendaftaran-salin" id="nomor-pendaftaran-salin" onclick="salinNomorPendaftaran()"><span>Salin Nomor Pendaftaran</span></button>
         </div>
-        <p>Bila santri diterima, bendahara mengirim tautan undangan akun orang tua ke nomor WhatsApp terdaftar, dan ke email bila diisi. Buat nama pengguna dan kata sandi sendiri dari tautan itu.</p>
-        <p>Pembayaran dilakukan sesudah santri diterima, melalui akun orang tua di Desk Al-Madinah dengan VA Bank BSI, QRIS, GoPay, atau DANA.</p>
+        <p>Keterangan selanjutnya disampaikan oleh admin ma'had melalui nomor WhatsApp orang tua / wali terdaftar.</p>
         <div class="konfirmasi-tombol">
-          <a class="tombol putih" href="https://almadinah-desk.pages.dev"><svg class="icon"><use href="#i-orang"/></svg><span>Login Orang Tua</span></a>
           <button type="button" class="tombol" onclick="tutupFormulir()"><span>Tutup</span></button>
         </div>
       </div>
@@ -952,329 +1022,26 @@ function lambangSVG(uid){
  + '</svg>';
 }
 
-/* Muka lambang untuk latar: digambar tegak, simetris kiri-kanan. */
-function teksturMukaLambang(){
- var c=document.createElement('canvas');c.width=1024;c.height=1024;
- var x=c.getContext('2d'),cx=512,cy=512;
- x.fillStyle='#065C2E';x.beginPath();x.arc(cx,cy,512,0,Math.PI*2);x.fill();
- x.fillStyle='#EFE9DA';x.beginPath();x.arc(cx,cy,470,0,Math.PI*2);x.fill();
- x.strokeStyle='#B98A1E';x.lineWidth=9;x.beginPath();x.arc(cx,cy,464,0,Math.PI*2);x.stroke();
- x.strokeStyle='#065C2E';x.lineWidth=6;x.beginPath();x.arc(cx,cy,452,0,Math.PI*2);x.stroke();
- /* Tulisan melingkar: lebar tiap huruf diukur, lalu direntangkan simetris
-    di bagian atas saja, supaya terbaca tegak dan tidak turun ke sisi. */
- var teks="Ma'had Tahfidzul Quran dan Bahasa Arab Pontianak";
- var jari=386,ukuran=50,lebar=[],total=0,i;
- x.textAlign='center';x.textBaseline='middle';
- do{
-  x.font='800 '+ukuran+'px "Plus Jakarta Sans",sans-serif';
-  lebar=[];total=0;
-  for(i=0;i<teks.length;i++){var w=x.measureText(teks[i]).width+4;lebar.push(w);total+=w;}
-  ukuran-=2;
- }while(total/jari>2.92&&ukuran>20);
- x.fillStyle='#0B120D';
- var sudut=-Math.PI/2-(total/jari)/2;
- for(i=0;i<teks.length;i++){
-  var tengah=sudut+(lebar[i]/2)/jari;
-  x.save();
-  x.translate(cx+Math.cos(tengah)*jari,cy+Math.sin(tengah)*jari);
-  x.rotate(tengah+Math.PI/2);
-  x.fillText(teks[i],0,0);
-  x.restore();
-  sudut+=lebar[i]/jari;
- }
- x.font='800 58px "Plus Jakarta Sans",sans-serif';
- x.fillText("MA'HAD AL-MADINAH",cx,812);
- x.strokeStyle='#B98A1E';x.lineWidth=6;x.beginPath();
- x.moveTo(336,852);x.lineTo(492,852);x.moveTo(532,852);x.lineTo(688,852);x.stroke();
- x.fillStyle='#B98A1E';x.beginPath();
- x.moveTo(512,840);x.lineTo(524,852);x.lineTo(512,864);x.lineTo(500,852);x.closePath();x.fill();
- var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=penampil?Math.min(16,penampil.capabilities.getMaxAnisotropy()):8;return t;
-}
-function teksturMedali(){
- var c=document.createElement('canvas');c.width=512;c.height=512;
- var x=c.getContext('2d');
- x.fillStyle='#EFE9DA';x.beginPath();x.arc(256,256,252,0,Math.PI*2);x.fill();
- x.strokeStyle='#B98A1E';x.lineWidth=20;x.beginPath();x.arc(256,256,238,0,Math.PI*2);x.stroke();
- x.fillStyle='#0B120D';x.font='700 300px "Amiri",serif';
- x.textAlign='center';x.textBaseline='middle';x.fillText('ض',256,272);
- var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=penampil?Math.min(16,penampil.capabilities.getMaxAnisotropy()):8;return t;
-}
-function teksturHalaman(kiri){
- var c=document.createElement('canvas');c.width=512;c.height=512;
- var x=c.getContext('2d');
- var g=x.createLinearGradient(0,0,512,0);
- if(kiri){g.addColorStop(0,'#065C2E');g.addColorStop(.8,'#0B7A3E');g.addColorStop(1,'#033D1E');}
- else{g.addColorStop(0,'#033D1E');g.addColorStop(.2,'#0E8A44');g.addColorStop(1,'#065C2E');}
- x.fillStyle=g;x.fillRect(0,0,512,512);
- x.strokeStyle='rgba(222,169,33,.85)';x.lineWidth=8;x.strokeRect(26,26,460,460);
- x.lineWidth=3;x.strokeRect(38,38,436,436);
- var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=penampil?Math.min(16,penampil.capabilities.getMaxAnisotropy()):8;return t;
-}
 </script>
 
 <script>
-var ADA_3D=typeof THREE!=='undefined';
 var gerakTenang=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var adegan,kamera,penampil,grupLambang,grupKitab,sayapKiri,sayapKanan,medali,cincinCahaya,cincinLuar,cincinDalam,lampuHangat,debuEmas;
-var jam=ADA_3D?new THREE.Clock():null;
-var TAN21=Math.tan(21*Math.PI/180);
-var JARI_LAMBANG=2.66; /* termasuk cincin luar berpermata */
+var jenjangTerpilih='SMP';
 
-function jarakUntukDiameter(diameterPx,tinggiLayar){
- var pecahan=diameterPx/tinggiLayar;
- return (JARI_LAMBANG*2)/(2*TAN21*pecahan);
+function pilihJenjang(jenjang){
+ if(jenjang!=='SMP'&&jenjang!=='SMA')return;
+ jenjangTerpilih=jenjang;
+ var tombol=document.querySelectorAll('[data-jenjang]');
+ for(var i=0;i<tombol.length;i++){
+  tombol[i].setAttribute('aria-pressed',tombol[i].getAttribute('data-jenjang')===jenjang?'true':'false');
+ }
+ var keterangan=document.querySelectorAll('[data-jenjang-terpilih]');
+ for(var j=0;j<keterangan.length;j++)keterangan[j].textContent='Jenjang terpilih: '+jenjang;
+ var teksDaftar=document.querySelectorAll('[data-teks-daftar-jenjang]');
+ for(var k=0;k<teksDaftar.length;k++)teksDaftar[k].textContent='Daftar Jenjang '+jenjang;
+ var select=document.getElementById('jenjang-santri');
+ if(select&&select.value!==jenjang)select.value=jenjang;
 }
-
-function buatLambang(){
- /* Warna bahan/cahaya ditulis sebagai sRGB lalu diubah ke linear,
-    supaya tampil pekat apa adanya, tidak tercuci jadi pucat. */
- function warna(hex){return new THREE.Color(hex).convertSRGBToLinear();}
- adegan=new THREE.Scene();
- adegan.fog=new THREE.FogExp2(warna(0x0A2E1B),.008);
- kamera=new THREE.PerspectiveCamera(42,window.innerWidth/window.innerHeight,.1,100);
- kamera.position.set(0,0,10);
- penampil=new THREE.WebGLRenderer({canvas:document.getElementById('lambang-latar'),antialias:true,alpha:true,powerPreference:'high-performance'});
- penampil.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
- penampil.setSize(window.innerWidth,window.innerHeight);
- penampil.outputEncoding=THREE.sRGBEncoding;
- penampil.toneMapping=THREE.ACESFilmicToneMapping;
- penampil.toneMappingExposure=1.12;
-
- /* Cahaya secukupnya saja: cukup untuk memberi bentuk pada kitab dan
-    cincin emas, tidak sampai mencuci muka lambang jadi putih pudar. */
- adegan.add(new THREE.AmbientLight(warna(0xFFF6E0),.5));
- var lampuUtama=new THREE.DirectionalLight(warna(0xFFF3D1),1.35);
- lampuUtama.position.set(4.5,6.5,6);adegan.add(lampuUtama);
- var lampuSamping=new THREE.DirectionalLight(warna(0x1AA34A),.9);
- lampuSamping.position.set(-5.5,-2,-4.5);adegan.add(lampuSamping);
- lampuHangat=new THREE.PointLight(warna(0xF0C75E),.7,10);
- lampuHangat.position.set(1.4,.6,3.4);adegan.add(lampuHangat);
-
- grupLambang=new THREE.Group();adegan.add(grupLambang);
- var bahanEmas=new THREE.MeshStandardMaterial({color:warna(0xC9971C),metalness:.65,roughness:.3,emissive:warna(0x4A3405),emissiveIntensity:.3});
-
- /* Cakram lambang: badan emas, muka tegak menghadap depan supaya
-    tulisan logo tidak pernah terputar atau miring. */
- var badanGeo=new THREE.CylinderGeometry(2.15,2.15,.14,96);badanGeo.rotateX(Math.PI/2);
- var badan=new THREE.Mesh(badanGeo,[
-  bahanEmas,
-  new THREE.MeshStandardMaterial({color:warna(0xEFE9DA),roughness:.4}),
-  new THREE.MeshStandardMaterial({color:warna(0x065C2E),roughness:.45,metalness:.35})
- ]);
- badan.position.z=-.22;grupLambang.add(badan);
- var teksturMuka=teksturMukaLambang();
- /* Muka lambang tidak disinari lampu (bahan dasar, tanpa tone mapping):
-    ivory lembut, ring zamrud pekat, dan tulisan tampil persis seperti
-    digambar, tegas dan tidak menyilaukan. */
- var muka=new THREE.Mesh(
-  new THREE.CircleGeometry(2.15,96),
-  new THREE.MeshBasicMaterial({map:teksturMuka,toneMapped:false})
- );
- muka.position.z=-.145;grupLambang.add(muka);
- var bingkai=new THREE.Mesh(new THREE.TorusGeometry(2.16,.045,24,128),bahanEmas);
- bingkai.position.z=-.2;grupLambang.add(bingkai);
-
- /* Mushaf zamrud terbuka, simetris kiri-kanan, bernapas halus */
- grupKitab=new THREE.Group();grupKitab.position.set(0,.06,.12);grupLambang.add(grupKitab);
- var bahanSampul=new THREE.MeshStandardMaterial({color:warna(0x111513),roughness:.38,metalness:.25});
- var punggung=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,1.38,24),bahanSampul);
- grupKitab.add(punggung);
- sayapKiri=new THREE.Group();sayapKanan=new THREE.Group();
- grupKitab.add(sayapKiri);grupKitab.add(sayapKanan);
- var bahanKertas=new THREE.MeshStandardMaterial({color:warna(0xE9E2D0),roughness:.5});
- var L=.92,T=1.32;
- function sayap(grup,tanda,bahanHalaman){
-  var sampul=new THREE.Mesh(new THREE.BoxGeometry(L+.08,T+.08,.04),bahanSampul);
-  sampul.position.set(tanda*(L/2+.02),0,-.05);grup.add(sampul);
-  var tumpukan=new THREE.Mesh(new THREE.BoxGeometry(L+.04,T+.03,.05),bahanKertas);
-  tumpukan.position.set(tanda*(L/2+.01),0,-.015);grup.add(tumpukan);
-  var halaman=new THREE.Mesh(new THREE.BoxGeometry(L,T,.035),bahanHalaman);
-  halaman.position.set(tanda*L/2,0,.02);grup.add(halaman);
- }
- sayap(sayapKiri,-1,new THREE.MeshStandardMaterial({map:teksturHalaman(true),roughness:.35,metalness:.1}));
- sayap(sayapKanan,1,new THREE.MeshStandardMaterial({map:teksturHalaman(false),roughness:.35,metalness:.1}));
-
- /* Medali huruf Dhad tegak di tengah kitab, dengan cincin cahaya */
- var badanMedaliGeo=new THREE.CylinderGeometry(.24,.24,.05,64);badanMedaliGeo.rotateX(Math.PI/2);
- var badanMedali=new THREE.Mesh(badanMedaliGeo,bahanEmas);
- badanMedali.position.set(0,.08,.31);grupKitab.add(badanMedali);
- var teksturMedaliDhad=teksturMedali();
- medali=new THREE.Mesh(
-  new THREE.CircleGeometry(.24,64),
-  new THREE.MeshBasicMaterial({map:teksturMedaliDhad,transparent:true,toneMapped:false})
- );
- medali.position.set(0,.08,.34);grupKitab.add(medali);
- cincinCahaya=new THREE.Mesh(
-  new THREE.TorusGeometry(.31,.012,16,80),
-  new THREE.MeshBasicMaterial({color:warna(0xE8C766),transparent:true,opacity:.9,toneMapped:false})
- );
- cincinCahaya.position.set(0,.08,.34);grupKitab.add(cincinCahaya);
-
- /* Dua cincin halus mengelilingi lambang: emas berpermata di luar,
-    hijau di dalam, berputar perlahan berlawanan arah. */
- cincinLuar=new THREE.Group();
- cincinLuar.add(new THREE.Mesh(new THREE.TorusGeometry(2.58,.016,16,160),bahanEmas));
- for(var g=0;g<8;g++){
-  var sudutGem=(g/8)*Math.PI*2;
-  var permata=new THREE.Mesh(new THREE.OctahedronGeometry(.055,0),bahanEmas);
-  permata.position.set(Math.cos(sudutGem)*2.58,Math.sin(sudutGem)*2.58,0);
-  cincinLuar.add(permata);
- }
- cincinLuar.position.z=-.18;grupLambang.add(cincinLuar);
- cincinDalam=new THREE.Mesh(
-  new THREE.TorusGeometry(2.38,.01,16,140),
-  new THREE.MeshStandardMaterial({color:warna(0x0B7A3E),metalness:.45,roughness:.28,emissive:warna(0x064D27),emissiveIntensity:.55})
- );
- cincinDalam.position.z=-.14;grupLambang.add(cincinDalam);
-
- /* Partikel emas melayang */
- var jumlah=window.innerWidth<768?140:260;
- var posisi=new Float32Array(jumlah*3);
- for(var i=0;i<jumlah*3;i+=3){
-  posisi[i]=(Math.random()-.5)*14;
-  posisi[i+1]=(Math.random()-.5)*10;
-  posisi[i+2]=-1-Math.random()*4;
- }
- var geoDebu=new THREE.BufferGeometry();
- geoDebu.setAttribute('position',new THREE.BufferAttribute(posisi,3));
- debuEmas=new THREE.Points(geoDebu,new THREE.PointsMaterial({
-  size:.045,color:warna(0xE8C766),transparent:true,opacity:.85,toneMapped:false
- }));
- adegan.add(debuEmas);
-}
-
-/* Posisi dan kejelasan lambang mengikuti letak panggung di Beranda.
-   Di Beranda lambang tampil penuh di dalam panggungnya. Saat digulir
-   turun, lambang pindah ke tengah layar dan tetap tampil penuh sebagai latar yang
-   tetap hadir di semua bagian. Rotasi lambang selalu 0 derajat. */
-function hitungLetak(){
- var vw=window.innerWidth,vh=window.innerHeight;
- var tinggiPembuka=document.getElementById('pembuka').offsetHeight||vh;
- var g=Math.max(0,Math.min(1,1-window.scrollY/(tinggiPembuka*.72)));
- var panggung=document.getElementById('panggung-lambang');
- var r=panggung.getBoundingClientRect();
- var tengahX=r.left+r.width/2,tengahY=r.top+r.height/2;
- var selisihY=Math.abs(tengahY-vh/2);
- var f=Math.max(0,Math.min(1,1.12-selisihY/(vh*.85)));
- var jarakPembuka=jarakUntukDiameter(Math.min(vw*.86,vh*.56),vh);
- var jarakPanggung=jarakUntukDiameter(Math.min(r.width,r.height)*.9,vh);
- var jarakLatar=jarakUntukDiameter(vh*.62,vh);
- var bobotPanggung=f*(1-g);
- var jarak=jarakPembuka*g+jarakPanggung*bobotPanggung+jarakLatar*(1-g-bobotPanggung);
- var duniaPerPiksel=(2*jarak*TAN21)/vh;
- return {
-  x:(tengahX-vw/2)*duniaPerPiksel*bobotPanggung,
-  y:-(tengahY-vh/2)*duniaPerPiksel*bobotPanggung,
-  jarak:jarak,
-  jelas:1, /* selalu penuh, tidak diredupkan di bagian isi */
-  latarPembuka:g
- };
-}
-
-/* Sentuhan dan guliran membuat lambang miring mengikuti gerakan;
-   begitu dilepas atau guliran berhenti, pegas halus membawanya
-   kembali tegak ke posisi semula dengan membal lembut. */
-var sentuh={aktif:false,mulaiX:0,mulaiY:0};
-var miring={x:0,y:0,vx:0,vy:0,tx:0,ty:0};
-var tetikus={x:0,y:0,tx:0,ty:0};
-var gulirTerakhir=window.scrollY,gulirPewaktu=null;
-function jepit(n,batas){return Math.max(-batas,Math.min(batas,n));}
-window.addEventListener('pointerdown',function(e){
- if(gerakTenang)return;
- sentuh.aktif=true;sentuh.mulaiX=e.clientX;sentuh.mulaiY=e.clientY;
-},{passive:true});
-window.addEventListener('pointermove',function(e){
- if(gerakTenang)return;
- if(e.pointerType==='mouse'&&!sentuh.aktif){
-  tetikus.tx=(e.clientX/window.innerWidth)*2-1;
-  tetikus.ty=-(e.clientY/window.innerHeight)*2+1;
- }
- if(sentuh.aktif){
-  miring.ty=jepit((e.clientX-sentuh.mulaiX)*.0028,.38);
-  miring.tx=jepit((e.clientY-sentuh.mulaiY)*.0022,.24);
- }
-},{passive:true});
-function lepasSentuh(){
- sentuh.aktif=false;miring.tx=0;miring.ty=0;
-}
-window.addEventListener('pointerup',lepasSentuh,{passive:true});
-window.addEventListener('pointercancel',lepasSentuh,{passive:true});
-window.addEventListener('scroll',function(){
- if(gerakTenang||sentuh.aktif)return;
- var delta=window.scrollY-gulirTerakhir;
- gulirTerakhir=window.scrollY;
- miring.tx=jepit(delta*.0035,.16);
- miring.ty=jepit(delta*.0016,.1);
- if(gulirPewaktu)clearTimeout(gulirPewaktu);
- gulirPewaktu=setTimeout(function(){miring.tx=0;miring.ty=0;},150);
-},{passive:true});
-
-var rafId=null,waktuLambang=0;
-function gambarLambang(){
- if(document.hidden){rafId=null;return;}
- rafId=requestAnimationFrame(gambarLambang);
- var dt=Math.min(jam.getDelta(),.05);
- waktuLambang+=dt;
- var t=waktuLambang;
- var letak=hitungLetak();
- var kanvas=document.getElementById('lambang-latar');
- kanvas.style.opacity=letak.jelas.toFixed(3);
- document.getElementById('pembuka-latar').style.opacity=letak.latarPembuka.toFixed(3);
-
- /* Pegas: kaku sedang, redaman ringan, membal lembut lalu tegak */
- var kaku=58,redam=9.5;
- miring.vx+=((miring.tx-miring.x)*kaku-miring.vx*redam)*dt;
- miring.vy+=((miring.ty-miring.y)*kaku-miring.vy*redam)*dt;
- miring.x+=miring.vx*dt;
- miring.y+=miring.vy*dt;
- if(!sentuh.aktif&&Math.abs(miring.x)<.0004&&Math.abs(miring.vx)<.002){miring.x=0;miring.vx=0;}
- if(!sentuh.aktif&&Math.abs(miring.y)<.0004&&Math.abs(miring.vy)<.002){miring.y=0;miring.vy=0;}
-
- tetikus.x+=(tetikus.tx-tetikus.x)*.05;
- tetikus.y+=(tetikus.ty-tetikus.y)*.05;
- kamera.position.x+=(tetikus.x*.18-kamera.position.x)*.06;
- kamera.position.y+=(tetikus.y*.12-kamera.position.y)*.06;
- kamera.position.z+=(letak.jarak-kamera.position.z)*.06;
- kamera.lookAt(0,0,0);
-
- var hidup=gerakTenang?0:1;
- grupLambang.position.x+=(letak.x-grupLambang.position.x)*.07;
- grupLambang.position.y+=(letak.y+Math.sin(t*1.4)*.03*hidup-grupLambang.position.y)*.07;
- grupLambang.rotation.x=miring.x;
- grupLambang.rotation.y=miring.y;
- grupLambang.rotation.z=0;
-
- grupKitab.position.y=.06+Math.sin(t*1.4)*.02*hidup;
- var sudut=.33+Math.sin(t*1.8)*.075*hidup;
- sayapKiri.rotation.y=sudut;
- sayapKanan.rotation.y=-sudut;
- medali.position.z=.34+Math.sin(t*2.2)*.035*hidup;
- cincinCahaya.position.z=medali.position.z;
- var skalaCahaya=1+Math.sin(t*2.6)*.08*hidup;
- cincinCahaya.scale.set(skalaCahaya,skalaCahaya,1);
- lampuHangat.intensity=.7+Math.sin(t*2.6)*.15*hidup;
- cincinLuar.rotation.z=t*.12*hidup;
- cincinLuar.rotation.x=Math.sin(t*.5)*.05*hidup;
- cincinDalam.rotation.z=-t*.18*hidup;
- debuEmas.rotation.y=t*.035*hidup;
- debuEmas.position.y=Math.sin(t*.5)*.18*hidup;
- penampil.render(adegan,kamera);
-}
-document.addEventListener('visibilitychange',function(){
- if(document.hidden){
-  if(rafId!==null){cancelAnimationFrame(rafId);rafId=null;}
- }else if(penampil&&rafId===null){
-  gambarLambang();
- }
-});
-window.addEventListener('resize',function(){
- if(!kamera||!penampil)return;
- kamera.aspect=window.innerWidth/window.innerHeight;
- kamera.updateProjectionMatrix();
- penampil.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
- penampil.setSize(window.innerWidth,window.innerHeight);
-});
-
 function masukBeranda(){
  document.getElementById('beranda').scrollIntoView({behavior:gerakTenang?'auto':'smooth'});
 }
@@ -1292,23 +1059,12 @@ function bukaFormulir(){
  document.getElementById('konfirmasi-formulir').style.display='none';
  tampilkanNomorPendaftaran(null);
  tampilkanGalat('');
+ pilihJenjang(jenjangTerpilih);
  aturTombolKirim(false);
  document.getElementById('jendela-formulir').classList.add('buka');
 }
 function tutupFormulir(){
  document.getElementById('jendela-formulir').classList.remove('buka');
-}
-function perbaruiKelasTujuan(){
- var jenjang=document.getElementById('jenjang-santri').value;
- var kelas=document.getElementById('kelas-tujuan');
- var daftar=jenjang==='SMA'?[10,11,12]:[7,8,9];
- kelas.innerHTML='';
- for(var i=0;i<daftar.length;i++){
-  var pilihan=document.createElement('option');
-  pilihan.value=String(daftar[i]);
-  pilihan.textContent='Kelas '+daftar[i];
-  kelas.appendChild(pilihan);
- }
 }
 function tampilkanGalat(pesan){
  var galat=document.getElementById('galat-formulir');
@@ -1318,7 +1074,7 @@ function tampilkanGalat(pesan){
 function aturTombolKirim(mengirim){
  var tombol=document.getElementById('tombol-kirim');
  tombol.disabled=!!mengirim||!tokenTurnstile;
- document.getElementById('teks-kirim').textContent=mengirim?'Mengirim Pendaftaran...':'Kirim Formulir Pendaftaran';
+ document.getElementById('teks-kirim').textContent=mengirim?'Mengirim Pendaftaran...':'Kirim Pendaftaran';
 }
 function nomorPendaftaranDari(isi){
  if(!isi||typeof isi!=='object')return null;
@@ -1354,9 +1110,8 @@ function salinNomorPendaftaran(){
   area.remove();
  }
 }
-/* WAJIB DIISI SEBELUM DEPLOY: site key Turnstile dari dashboard Cloudflare
-   (Turnstile > widget ma'had). Pasangannya TURNSTILE_SECRET di Worker Desk.
-   Selama kosong, formulir menolak kirim dengan pesan tegas. */
+/* Site key Turnstile dari dashboard Cloudflare (Turnstile > widget ma'had).
+   Pasangannya TURNSTILE_SECRET di Worker Desk. */
 var TURNSTILE_SITE_KEY="0x4AAAAAAGrmvRP_9-dH7hBp";
 var tokenTurnstile=null;
 var idWidgetTurnstile=null;
@@ -1407,32 +1162,35 @@ function kirimFormulir(e){
  e.preventDefault();
  if(sedangMengirim)return;
  var nilai=function(id){return document.getElementById(id).value.trim();};
+ var pilihan=function(nama){
+  var terpilih=document.querySelector('input[name="'+nama+'"]:checked');
+  return terpilih?terpilih.value:'';
+ };
  var data={
   nama:nilai('nama-santri'),
+  jenis_kelamin:pilihan('jenis_kelamin'),
   jenjang:document.getElementById('jenjang-santri').value,
-  kelas_tujuan:document.getElementById('kelas-tujuan').value,
+  program:pilihan('program'),
   nama_ortu:nilai('nama-ortu'),
   no_wa:nilai('wa-ortu')
  };
  var asalSekolah=nilai('asal-sekolah');
  if(asalSekolah)data.asal_sekolah=asalSekolah;
- var email=nilai('email-ortu');
- if(email)data.email=email;
  data.turnstile_token=tokenTurnstile;
  var masalah=null;
  if(!data.nama)masalah=['nama-santri','Nama lengkap calon santri wajib diisi.'];
+ else if(data.jenis_kelamin!=='Laki-laki'&&data.jenis_kelamin!=='Perempuan')masalah=[null,'Pilih santri Laki-laki atau Perempuan.'];
  else if(data.jenjang!=='SMP'&&data.jenjang!=='SMA')masalah=['jenjang-santri','Jenjang wajib dipilih: SMP atau SMA.'];
- else if(!data.kelas_tujuan)masalah=['kelas-tujuan','Kelas tujuan wajib dipilih.'];
+ else if(data.program!=='Full Day'&&data.program!=='Boarding')masalah=[null,'Program wajib dipilih: Full Day atau Boarding.'];
  else if(!data.nama_ortu)masalah=['nama-ortu','Nama orang tua / wali wajib diisi.'];
  else if(!/^\+?[0-9][0-9\s-]{7,17}$/.test(data.no_wa))masalah=['wa-ortu','No WhatsApp orang tua / wali belum benar. Contoh: 0812-xxxx-xxxx.'];
- else if(data.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))masalah=['email-ortu','Email orang tua / wali belum benar. Periksa kembali, atau kosongkan bila tidak ada.'];
  if(!masalah&&!tokenTurnstile){
   tampilkanGalat(TURNSTILE_SITE_KEY?'Selesaikan pemeriksaan anti-bot terlebih dahulu, lalu kirim kembali.':'Pendaftaran daring belum dapat dikirim karena perlindungan anti-bot belum dipasang. Silakan hubungi admin ma\'had.');
   return;
  }
  if(masalah){
   tampilkanGalat(masalah[1]);
-  document.getElementById(masalah[0]).focus();
+  if(masalah[0])document.getElementById(masalah[0]).focus();
   return;
  }
  tampilkanGalat('');
@@ -1450,7 +1208,7 @@ function kirimFormulir(e){
    if(res.status===201||res.ok){
     tampilkanNomorPendaftaran(nomorPendaftaranDari(isi));
     document.getElementById('formulir-psb').reset();
-    perbaruiKelasTujuan();
+    pilihJenjang(jenjangTerpilih);
     document.getElementById('isian-formulir').style.display='none';
     document.getElementById('konfirmasi-formulir').style.display='block';
     return;
@@ -1486,14 +1244,7 @@ function perbaruiKeAwal(){
 function kembaliKeAwal(){
  window.scrollTo({top:0,behavior:gerakTenang?'auto':'smooth'});
 }
-window.addEventListener('scroll',function(){
- perbaruiKeAwal();
- if(!ADA_3D){
-  var tinggiPembuka=document.getElementById('pembuka').offsetHeight||window.innerHeight;
-  var g=Math.max(0,Math.min(1,1-window.scrollY/(tinggiPembuka*.72)));
-  document.getElementById('pembuka-latar').style.opacity=g.toFixed(3);
- }
-},{passive:true});
+window.addEventListener('scroll',perbaruiKeAwal,{passive:true});
 document.addEventListener('keydown',function(e){
  if(e.key==='Escape'){tutupFormulir();tutupGaleri();tutupMenu();}
 });
@@ -1502,13 +1253,7 @@ window.addEventListener('load',function(){
  siapkanTurnstile();
  var slot=document.querySelectorAll('.lambang-slot');
  for(var i=0;i<slot.length;i++){slot[i].innerHTML=lambangSVG('l'+i);}
- if(ADA_3D){
-  buatLambang();
-  /* Lambang latar tampil, gambar cadangan disembunyikan agar tidak dobel */
-  document.getElementById('lambang-pembuka-cadangan').style.visibility='hidden';
-  document.getElementById('lambang-beranda-cadangan').style.visibility='hidden';
-  gambarLambang();
- }
+ pilihJenjang(jenjangTerpilih);
  perbaruiKeAwal();
 });
 </script>
