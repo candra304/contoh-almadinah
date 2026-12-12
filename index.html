@@ -2,1260 +2,628 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Ma'had Al-Madinah Pontianak — Tahfidzul Quran dan Bahasa Arab</title>
-<meta name="description" content="Ma'had Tahfidzul Quran dan Bahasa Arab Pontianak. Program Pendidikan Tahfidzul Quran, Bahasa Arab, dan Pembinaan Akhlak Santri.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ma'had Al-Madinah Pontianak</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
-:root{
-  color-scheme:dark;
-  --obsidian:#040D09; --obsidian-2:#06140E; --obsidian-3:#0B2218;
-  --ivory:#F6F3EC; --paper:#0B2218; --ink:#F6F3EC; --muted:#DAD4C2;
-  --green:#0E7A38; --green-dark:#0B2218; --green-soft:rgba(14,122,56,.30);
-  --gold:#DEA921; --gold-glow:#F0C75E; --champagne:#EAD9A8;
-  --gold-line:rgba(222,169,33,.50); --border:rgba(222,169,33,.30);
-  --kaca:linear-gradient(145deg,rgba(11,34,24,.60),rgba(4,13,9,.72));
-  --radius:22px; --container:1180px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:#040D09}
-body{
-  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
-  background:radial-gradient(circle at 50% 36%,#103123 0%,#06140E 52%,#040D09 100%);background-attachment:fixed;color:var(--ink);line-height:1.65;
-  overflow-x:hidden;-webkit-font-smoothing:antialiased;
-}
-img,svg{display:block;max-width:100%}
+:root{--black:#101010;--mint:#A6D6C9;--yellow:#F7D117;--orange:#F27D00;--white:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;color:var(--black);background:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
-.arabic{font-family:'Amiri',serif}
-.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-/* Latar premium statis: obsidian/emerald dengan aksen emas tipis */
-#pembuka-latar{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(circle at 50% -10%,rgba(222,169,33,.16) 0%,rgba(222,169,33,0) 42%),
-    radial-gradient(circle at 85% 30%,rgba(14,122,56,.28) 0%,rgba(14,122,56,0) 46%),
-    radial-gradient(circle at 12% 78%,rgba(14,122,56,.20) 0%,rgba(14,122,56,0) 44%),
-    linear-gradient(180deg,#06140E,#040D09 55%,#06140E);
-}
-#pembuka-latar::after{
-  content:"";position:absolute;inset:0;opacity:.5;
-  background:
-    repeating-linear-gradient(45deg,rgba(222,169,33,.028) 0 1px,transparent 1px 26px),
-    repeating-linear-gradient(-45deg,rgba(222,169,33,.028) 0 1px,transparent 1px 26px);
-}
-
-
-/* Pembuka */
-#pembuka{
-  position:relative;z-index:10;min-height:100svh;display:flex;flex-direction:column;
-  justify-content:space-between;padding:20px;
-}
-#pembuka .atas{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  max-width:var(--container);width:100%;margin:0 auto;
-  padding-bottom:16px;border-bottom:1px solid rgba(216,196,138,.4);color:#fff;
-}
-.merek{display:flex;align-items:center;gap:12px;min-width:0}
-.merek .logo-kecil{width:44px;height:44px;flex:none;border-radius:50%}
-.merek .nama,.merek .keterangan{display:block}
-.merek .nama{font-weight:800;font-size:17px;line-height:1.25;white-space:nowrap}
-.merek .keterangan{font-size:12.5px;line-height:1.35;opacity:.85}
-#pembuka .kota{font-size:13px;font-weight:600;color:#EAD9A8;white-space:nowrap}
-#pembuka .tengah{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 0}
-#pembuka .bawah{
-  max-width:680px;width:100%;margin:0 auto;text-align:center;color:#fff;
-  background:var(--kaca);border:1px solid rgba(222,169,33,.38);
-  border-radius:24px;padding:22px 24px 24px;
-  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
-  box-shadow:0 24px 60px -18px rgba(0,0,0,.8);
-}
-#pembuka .bawah h1{font-size:clamp(24px,5vw,34px);font-weight:800;line-height:1.2;letter-spacing:0}
-#pembuka .bawah p{margin:8px auto 18px;font-size:15px;color:#E8EFE9;max-width:520px}
-
-/* Tombol: satu pola di semua tempat */
-.tombol{
-  display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  padding:13px 26px;border-radius:999px;border:1px solid rgba(222,169,33,.55);
-  background:linear-gradient(135deg,#084D24,#0E7A38);color:#fff;
-  font-size:15px;font-weight:700;line-height:1.2;
-  box-shadow:0 14px 35px -12px rgba(14,122,56,.65);
-  transition:background .25s ease,border-color .25s ease,box-shadow .25s ease;
-}
-.tombol:hover{background:linear-gradient(135deg,#0E7A38,#129A46);border-color:rgba(247,220,136,.8)}
-.tombol.putih{background:var(--kaca);color:var(--ivory);border-color:rgba(222,169,33,.38);box-shadow:none;
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.tombol.putih:hover{background:linear-gradient(145deg,rgba(16,49,35,.70),rgba(6,20,14,.82));border-color:rgba(222,169,33,.65)}
-.tombol.emas{background:linear-gradient(135deg,#8A6508,#C9971C 55%,#E8C766);border-color:rgba(247,220,136,.8);color:#1D1807;
-  box-shadow:0 14px 35px -12px rgba(201,151,28,.55)}
-.tombol.emas:hover{background:linear-gradient(135deg,#C9971C,#E8C766)}
-
-/* Isi halaman di atas latar statis */
-#isi{position:relative;z-index:10}
-section[id]{scroll-margin-top:76px}
-.bungkus{max-width:var(--container);margin:0 auto;padding:0 20px}
-section{padding:72px 0}
-.latar-terang{background:rgba(6,20,14,.12)}
-.latar-putih{background:rgba(4,13,9,.16)}
-section.latar-terang,section.latar-putih{position:relative;overflow:hidden;border-top:1px solid rgba(222,169,33,.13)}
-section.latar-terang>.bungkus,section.latar-putih>.bungkus{position:relative;z-index:1}
-
-/* Kepala halaman */
-header{
-  position:sticky;top:0;z-index:40;background:rgba(4,13,9,.66);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border-bottom:1px solid rgba(222,169,33,.22);
-}
-header .bungkus{display:flex;align-items:center;justify-content:space-between;gap:14px;height:68px}
-header .merek .logo-kecil{width:40px;height:40px}
-header .merek .nama{font-size:16px;color:var(--ink)}
-header .merek .keterangan{color:var(--champagne);font-weight:600}
-nav.utama{display:none;align-items:center;gap:26px;font-size:14.5px;font-weight:600;color:var(--muted)}
-nav.utama a:hover{color:var(--gold-glow)}
-.aksi-kepala{display:flex;align-items:center;gap:8px;flex:none}
-.tombol-menu{
-  display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;
-  border-radius:12px;border:1px solid rgba(222,169,33,.35);background:rgba(11,34,24,.85);color:var(--champagne);
-}
-.tombol-daftar-kepala{padding:11px 18px;font-size:14px}
-#menu-ponsel{
-  display:none;border-top:1px solid var(--border);background:rgba(4,13,9,.97);
-  padding:10px 20px 16px;
-}
-#menu-ponsel.buka{display:block}
-#menu-ponsel a{
-  display:flex;align-items:center;gap:12px;padding:12px 6px;font-weight:600;font-size:15px;
-  border-bottom:1px solid var(--border);color:var(--ink);
-}
-#menu-ponsel a:last-child{border-bottom:none}
-#menu-ponsel .icon{color:var(--gold)}
-
-/* Judul bagian: satu pola, rata tengah, satu warna, satu jenis huruf */
-.judul-bagian{text-align:center;max-width:680px;margin:0 auto 44px}
-.judul-bagian .label{
-  display:block;font-size:12.5px;font-weight:700;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--gold);margin-bottom:10px;
-}
-.judul-bagian h2{font-size:clamp(27px,4.4vw,36px);font-weight:800;line-height:1.25;color:var(--ink)}
-.judul-bagian .garis{width:56px;height:3px;background:var(--gold);border-radius:2px;margin:16px auto 0}
-.judul-bagian p{margin-top:16px;color:var(--muted);font-size:15.5px}
-
-/* Beranda */
-#beranda{background:transparent;padding:40px 0 64px}
-.beranda-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
-.beranda-teks{text-align:center;order:2}
-.beranda-teks .label{
-  display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--champagne);background:rgba(4,13,9,.60);border:1px solid rgba(222,169,33,.38);
-  border-radius:999px;padding:7px 16px;margin-bottom:18px;
-}
-.beranda-teks h1{font-size:clamp(32px,6vw,50px);font-weight:800;line-height:1.18;color:var(--ink)}
-.beranda-teks .anak-judul{margin-top:14px;font-size:clamp(17px,2.6vw,21px);font-weight:600;color:var(--champagne);line-height:1.45}
-.beranda-teks p{margin:16px auto 0;max-width:560px;color:var(--muted);font-size:16px}
-.beranda-tombol{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
-.panel-jenjang{
-  order:1;width:100%;max-width:520px;margin:0 auto;text-align:center;color:#fff;
-  background:var(--kaca);border:1px solid rgba(222,169,33,.38);border-radius:24px;
-  padding:28px 24px;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
-  box-shadow:0 24px 60px -18px rgba(0,0,0,.8);
-}
-.panel-jenjang h2{font-family:'Cinzel',serif;font-size:22px;line-height:1.3;color:var(--ivory)}
-.panel-jenjang>p{margin:10px auto 20px;font-size:14.5px;color:var(--muted);max-width:420px}
-.status-psb{
-  display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;
-  background:rgba(14,122,56,.28);border:1px solid rgba(34,177,94,.55);color:#B9F0CD;
-  font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
-  border-radius:999px;padding:7px 16px;
-}
-.status-psb::before{content:"";width:9px;height:9px;border-radius:50%;background:#22B15E;box-shadow:0 0 0 4px rgba(34,177,94,.22)}
-.pilihan-jenjang{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.pilihan-jenjang button{
-  min-height:104px;padding:18px 12px;border-radius:18px;text-align:center;
-  border:1.5px solid rgba(222,169,33,.35);background:rgba(4,13,9,.72);color:var(--muted);
-  transition:border-color .2s ease,background .2s ease,color .2s ease;
-}
-.pilihan-jenjang button strong{display:block;font-family:'Cinzel',serif;font-size:30px;line-height:1.15;color:var(--ivory)}
-.pilihan-jenjang button span{display:block;margin-top:6px;font-size:13px;font-weight:600;line-height:1.45}
-.pilihan-jenjang button[aria-pressed="true"]{
-  border-color:var(--gold);color:#E4E9DC;
-  background:linear-gradient(145deg,rgba(8,77,36,.92),rgba(4,13,9,.92));
-  box-shadow:inset 0 0 0 1px rgba(222,169,33,.45),0 16px 36px -16px rgba(14,122,56,.8);
-}
-.pilihan-jenjang button[aria-pressed="true"] strong{color:var(--gold-glow)}
-.pilihan-jenjang.ringkas button{min-height:88px}
-.pilihan-jenjang.ringkas button strong{font-size:26px}
-.jenjang-terpilih{margin-top:16px;font-size:14px;font-weight:700;color:var(--champagne)}
-.panel-jenjang .tombol{margin-top:16px;width:100%}
-.pembuka-tombol{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
-.pembuka-jenjang{margin-top:22px;text-align:left}
-.pembuka-jenjang>p:not(.jenjang-terpilih){text-align:center;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-
-/* Kartu: satu pola di semua bagian */
-.grid-3{display:grid;grid-template-columns:1fr;gap:20px}
-.kartu{
-  background:var(--kaca);border:1px solid rgba(222,169,33,.22);border-radius:var(--radius);
-  padding:28px;box-shadow:0 24px 55px -20px rgba(0,0,0,.75);
-  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
-  transition:border-color .3s ease,box-shadow .3s ease;
-}
-.kartu:hover{border-color:rgba(222,169,33,.48);box-shadow:0 24px 60px -18px rgba(0,0,0,.8),0 0 28px rgba(222,169,33,.10)}
-.kartu .ikon-bulat{
-  width:52px;height:52px;border-radius:50%;background:var(--green-soft);
-  border:1px solid rgba(222,169,33,.35);color:var(--gold-glow);
-  display:flex;align-items:center;justify-content:center;margin-bottom:18px;
-}
-.kartu .ikon-bulat .icon{width:24px;height:24px}
-.kartu .ikon-bulat .arabic{font-size:27px;font-weight:700;line-height:1}
-.kartu h3{font-size:19px;font-weight:800;line-height:1.35;margin-bottom:10px}
-.kartu p{font-size:15px;color:var(--muted)}
-.kartu ul{list-style:none;margin-top:14px;border-top:1px solid var(--border);padding-top:14px}
-.kartu ul li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--muted);padding:4px 0}
-.kartu ul .icon{width:17px;height:17px;color:#22B15E;margin-top:4px}
-
-.profil-teks{max-width:780px;margin:0 auto 40px;text-align:center}
-.profil-teks p{color:var(--muted);font-size:16px;margin-bottom:14px}
-.profil-teks p:last-child{margin-bottom:0}
-.profil-teks strong{color:var(--champagne)}
-
-/* Kegiatan */
-.daftar-kegiatan{max-width:820px;margin:0 auto;display:grid;gap:14px}
-.baris-kegiatan{
-  display:flex;align-items:center;gap:16px;background:var(--kaca);
-  border:1px solid rgba(222,169,33,.22);border-radius:var(--radius);padding:18px 22px;
-  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
-  box-shadow:0 18px 42px -20px rgba(0,0,0,.75);
-}
-.baris-kegiatan .ikon-bulat{
-  width:46px;height:46px;border-radius:50%;background:var(--green-soft);
-  border:1px solid rgba(222,169,33,.35);color:var(--gold-glow);flex:none;
-  display:flex;align-items:center;justify-content:center;
-}
-.baris-kegiatan h3{font-size:16.5px;font-weight:800;line-height:1.35}
-.baris-kegiatan p{font-size:14.5px;color:var(--muted)}
-.catatan-tengah{text-align:center;color:var(--muted);font-size:14.5px;margin-top:24px}
-
-/* Galeri */
-.grid-galeri{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.galeri-item button{
-  position:relative;display:block;width:100%;padding:0;border:1px solid var(--gold-line);
-  border-radius:16px;overflow:hidden;background:var(--obsidian-3);
-}
-.galeri-item img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .4s ease}
-.galeri-item button:hover img{transform:scale(1.04)}
-.label-contoh{
-  position:absolute;top:10px;left:10px;background:rgba(5,32,18,.88);color:#EAD9A8;
-  font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 11px;
-}
-.galeri-item figcaption{padding:14px 6px 0}
-.galeri-item h3{font-size:16px;font-weight:800;line-height:1.35}
-.galeri-item p{font-size:13.5px;color:var(--muted);margin-top:3px}
-
-/* Pendaftaran */
-.grid-2{display:grid;grid-template-columns:1fr;gap:20px;max-width:980px;margin:0 auto}
-.langkah{list-style:none;counter-reset:langkah}
-.langkah li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--border)}
-.langkah li:last-child{border-bottom:none}
-.langkah .nomor{
-  counter-increment:langkah;flex:none;width:34px;height:34px;border-radius:50%;
-  background:linear-gradient(135deg,#C9971C,#E8C766);color:#1D1807;font-weight:800;font-size:15px;
-  display:flex;align-items:center;justify-content:center;margin-top:2px;
-}
-.langkah h4{font-size:15.5px;font-weight:800;line-height:1.4}
-.langkah p{font-size:14.5px;color:var(--muted)}
-.ajakan{
-  max-width:980px;margin:36px auto 0;color:#fff;
-  background:linear-gradient(145deg,rgba(8,77,36,.80),rgba(4,13,9,.86));
-  border:1px solid rgba(222,169,33,.45);border-radius:24px;padding:36px 28px;text-align:center;
-  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
-  box-shadow:0 28px 65px -22px rgba(0,0,0,.85),0 0 34px rgba(14,122,56,.32);
-}
-.ajakan h3{font-size:clamp(21px,3.4vw,27px);font-weight:800;line-height:1.3}
-.ajakan p{margin:10px auto 22px;color:#E4E9DC;font-size:15px;max-width:560px}
-
-/* Hubungi kami */
-.kartu-kontak{max-width:820px;margin:0 auto}
-.baris-kontak{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--border)}
-.baris-kontak:last-of-type{border-bottom:none}
-.baris-kontak .ikon-bulat{
-  width:46px;height:46px;border-radius:50%;background:var(--green-soft);
-  border:1px solid rgba(222,169,33,.35);color:var(--gold-glow);flex:none;
-  display:flex;align-items:center;justify-content:center;margin:0;
-}
-.baris-kontak h3{font-size:16px;font-weight:800;line-height:1.35}
-.baris-kontak p{font-size:14.5px;color:var(--muted)}
-.kartu-kontak .tombol{margin-top:22px}
-
-/* Kaki halaman */
-footer{background:rgba(4,13,9,.88);color:#E8EFE9;padding:48px 0 36px;border-top:1px solid rgba(222,169,33,.4)}
-.kaki-grid{display:grid;grid-template-columns:1fr;gap:28px;text-align:center;justify-items:center}
-footer .merek{flex-direction:column;gap:12px}
-footer .logo-kecil{width:64px;height:64px;border-radius:50%}
-footer .nama{color:#fff;font-size:18px}
-footer .keterangan{color:#D5E2D6}
-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;font-size:14.5px;font-weight:600}
-footer nav a:hover{color:#EAD9A8}
-.hak-cipta{margin-top:32px;padding-top:20px;border-top:1px solid rgba(216,196,138,.35);
-  text-align:center;font-size:13.5px;color:#C4D6C6}
-
-/* Tombol kembali ke awal */
-#ke-awal{
-  position:fixed;right:16px;z-index:45;
-  bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;
-  border-radius:999px;background:linear-gradient(135deg,#084D24,#0E7A38);color:#fff;border:2px solid var(--gold);
-  font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
-  box-shadow:0 10px 28px rgba(7,51,27,.45);
-  transform:translateY(110px);pointer-events:none;
-  transition:transform .35s ease;
-}
-#ke-awal.tampil{transform:translateY(0);pointer-events:auto}
-#ke-awal .icon{color:#F0C75E;width:20px;height:20px}
-
-/* Jendela formulir dan tampilan besar galeri */
-.jendela{
-  position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
-  padding:16px;background:rgba(4,20,12,.86);
-}
-.jendela.buka{display:flex}
-.kotak-formulir{
-  width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:var(--kaca);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border-radius:24px;border:1px solid rgba(222,169,33,.45);
-  box-shadow:0 30px 70px -20px rgba(0,0,0,.9);
-}
-.kepala-formulir{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:20px 24px;border-bottom:1px solid var(--border);
-}
-.kepala-formulir h3{font-size:18px;font-weight:800;line-height:1.35}
-.kepala-formulir p{font-size:13.5px;color:var(--muted)}
-.tombol-tutup{
-  flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);
-  background:rgba(11,34,24,.85);color:var(--champagne);display:flex;align-items:center;justify-content:center;
-}
-.isi-formulir{padding:24px;display:grid;gap:16px}
-.isi-formulir label{display:block;font-size:13.5px;font-weight:700;margin-bottom:7px;color:var(--champagne)}
-.isi-formulir input,.isi-formulir select{
-  width:100%;padding:12px 14px;border:1px solid rgba(222,169,33,.32);border-radius:12px;
-  font-family:inherit;font-size:15px;color:var(--ink);background:rgba(4,13,9,.82);
-}
-.isi-formulir input:focus,.isi-formulir select:focus{outline:3px solid rgba(185,151,63,.45);border-color:var(--gold)}
-.grid-formulir{display:grid;grid-template-columns:1fr;gap:16px}
-.keterangan-formulir{font-size:13.5px;color:var(--muted);text-align:center}
-.judul-kelompok{display:flex;align-items:center;gap:12px;margin-top:4px}
-.judul-kelompok span{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
-.judul-kelompok::after{content:"";flex:1;height:1px;background:rgba(222,169,33,.30)}
-.petunjuk-isian{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.55}
-fieldset.pilihan-isian{border:none;padding:0;margin:0}
-fieldset.pilihan-isian legend{font-size:13.5px;font-weight:700;color:var(--champagne);margin-bottom:7px;padding:0}
-.pilihan-dua{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pilihan-dua label{
-  display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;
-  padding:12px 10px;margin:0;border:1.5px solid rgba(222,169,33,.32);border-radius:12px;
-  background:rgba(4,13,9,.82);color:var(--muted);font-size:15px;font-weight:700;cursor:pointer;text-align:center;
-}
-.pilihan-dua input{width:19px;height:19px;flex:none;accent-color:#0E7A38;margin:0}
-.pilihan-dua label:has(input:checked){
-  border-color:var(--gold);color:var(--ivory);
-  background:linear-gradient(145deg,rgba(8,77,36,.92),rgba(4,13,9,.92));
-  box-shadow:inset 0 0 0 1px rgba(222,169,33,.45);
-}
-.pilihan-dua label:has(input:focus-visible){outline:3px solid rgba(185,151,63,.55);outline-offset:2px}
-.galat-formulir{display:none;font-size:14px;font-weight:600;color:#FFD9D2;background:rgba(120,26,18,.45);
-  border:1px solid rgba(255,138,120,.55);border-radius:12px;padding:12px 14px;line-height:1.55}
-.galat-formulir.tampil{display:block}
-.tombol[disabled]{opacity:.65;cursor:wait}
-.ajakan-tombol{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.konfirmasi-tombol{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-nav.utama a{white-space:nowrap}
-@media(min-width:900px) and (max-width:1399px){
-  nav.utama{gap:16px;font-size:14px}
-  header .merek .nama{font-size:15px}
-  .tombol-daftar-kepala{padding:10px 14px}
-}
-#konfirmasi-formulir{display:none;text-align:center;padding:8px 0}
-#konfirmasi-formulir .ikon-bulat{
-  width:56px;height:56px;border-radius:50%;background:var(--green-soft);border:1px solid rgba(222,169,33,.35);color:var(--gold-glow);
-  display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
-}
-#konfirmasi-formulir h4{font-size:18px;font-weight:800;margin-bottom:8px}
-#konfirmasi-formulir p{font-size:14.5px;color:var(--muted);margin-bottom:20px}
-.nomor-pendaftaran-kotak{display:none;margin:0 auto 20px;padding:18px 20px;max-width:440px;border:1px solid rgba(222,169,33,.55);border-radius:16px;background:rgba(4,13,9,.82);box-shadow:inset 0 0 0 1px rgba(222,169,33,.14)}
-.nomor-pendaftaran-kotak.tampil{display:block}
-.nomor-pendaftaran-label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
-.nomor-pendaftaran-nilai{display:block;font-size:clamp(26px,7vw,36px);font-weight:800;letter-spacing:.04em;line-height:1.2;color:var(--ivory);overflow-wrap:anywhere}
-.nomor-pendaftaran-petunjuk{display:block;font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:10px}
-.nomor-pendaftaran-salin{margin-top:14px;padding:10px 18px;font-size:13.5px}
-#tampilan-galeri{z-index:70;background:rgba(0,0,0,.92)}
-#tampilan-galeri figure{width:100%;max-width:820px}
-#tampilan-galeri img{width:100%;max-height:76vh;object-fit:contain;border-radius:16px;border:1px solid var(--gold-line);background:#052012}
-#tampilan-galeri figcaption{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;color:#fff}
-#tampilan-galeri .judul-foto{font-weight:700;font-size:15.5px}
-#tampilan-galeri .label-contoh{position:static;margin-left:8px;vertical-align:middle}
-
-@media(min-width:640px){
-  .grid-formulir{grid-template-columns:1fr 1fr}
-  .grid-galeri{gap:22px}
-}
-@media(min-width:900px){
-  nav.utama{display:flex}
-  .tombol-menu{display:none}
-  #menu-ponsel{display:none!important}
-  header .merek .keterangan{display:block}
-  .beranda-grid{grid-template-columns:1.05fr .95fr;gap:56px}
-  .beranda-teks{text-align:left;order:1}
-  .beranda-teks p{margin-left:0}
-  .beranda-tombol{justify-content:flex-start}
-  .panel-jenjang{order:2}
-  .grid-3{grid-template-columns:repeat(3,1fr)}
-  .grid-galeri{grid-template-columns:repeat(3,1fr)}
-  .grid-2{grid-template-columns:1fr 1fr}
-  section{padding:88px 0}
-  #beranda{padding:56px 0 80px}
-}
-@media(max-width:899px){
-  header .merek .keterangan{display:none}
-  #pembuka .kota{display:none}
-}
-@media(max-width:400px){
-  header .bungkus{padding:0 12px;gap:8px}
-  header .merek{gap:8px}
-  header .merek .logo-kecil{width:34px;height:34px}
-  header .merek .nama{font-size:14.5px}
-  .tombol-daftar-kepala{padding:10px 14px;font-size:13.5px}
-  .tombol-menu{width:38px;height:38px}
-}
-
-/* Tampilan premium: tulisan katalog di atas alas gelap statis. */
-body::after{
-  content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.018;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-::selection{background:#0E7A38;color:#F6F3EC}
-::-webkit-scrollbar{width:6px}
-::-webkit-scrollbar-track{background:#040D09}
-::-webkit-scrollbar-thumb{background:#0E7A38;border-radius:99px}
-::-webkit-scrollbar-thumb:hover{background:#DEA921}
-#pembuka .bawah h1,.beranda-teks h1,.judul-bagian h2,.kartu h3,.ajakan h3,
-.baris-kegiatan h3,.galeri-item h3,.baris-kontak h3,footer .nama,
-.kepala-formulir h3,#konfirmasi-formulir h4{
-  font-family:'Cinzel',serif;letter-spacing:.02em;color:var(--ivory);
-}
-.kartu h3{font-size:18.5px}
-.judul-bagian,.profil-teks,.beranda-teks{
-  background:var(--kaca);border:1px solid rgba(222,169,33,.22);border-radius:24px;
-  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
-  box-shadow:0 24px 55px -22px rgba(0,0,0,.8);
-}
-.judul-bagian{padding:30px 26px 32px}
-.profil-teks{padding:28px 30px}
-.beranda-teks{padding:34px 30px}
-.catatan-tengah{
-  width:fit-content;margin-left:auto;margin-right:auto;
-  background:rgba(4,13,9,.62);border:1px solid rgba(222,169,33,.28);
-  border-radius:999px;padding:9px 20px;color:var(--champagne);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-}
-.galeri-item{
-  background:var(--kaca);border:1px solid rgba(222,169,33,.22);border-radius:20px;
-  padding:12px 12px 16px;
-  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
-  box-shadow:0 22px 50px -22px rgba(0,0,0,.8);
-  transition:border-color .3s ease;
-}
-.galeri-item:hover{border-color:rgba(222,169,33,.48)}
-.isi-formulir input::placeholder{color:#B0A98F}
-@media(max-width:640px){
-  .judul-bagian{padding:24px 18px 26px}
-  .profil-teks{padding:22px 20px}
-  .beranda-teks{padding:26px 20px}
-}
-
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important;animation:none!important}
-  .galeri-item button:hover img{transform:none}
-}
-body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-button,select,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+button,input,select{font-family:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 22px;position:relative;z-index:2}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:14px 26px;font-size:14px;font-weight:500;border:1px solid var(--black);cursor:pointer;transition:color .3s,background-color .3s}
+.btn-black{background:var(--black);color:var(--white)}
+.btn-black:hover{color:var(--mint)}
+.btn-outline{background:transparent;color:var(--black)}
+.btn-outline:hover{background:var(--black);color:var(--white)}
+/* Header transparan + tombol menu kotak kuning */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.brand{pointer-events:auto;padding:20px 22px;font-weight:600;font-size:20px;line-height:1.1}
+.brand span{display:block;font-weight:400;font-size:14px}
+.nav-links{pointer-events:auto;display:none;gap:28px;padding:26px 22px;font-weight:500}
+.menu-btn{pointer-events:auto;background:var(--yellow);border:0;width:72px;height:64px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.menu-btn i{display:block;width:30px;height:3px;background:var(--black)}
+.mobile-nav{display:none;position:fixed;inset:0;background:var(--yellow);z-index:49;padding:110px 22px;flex-direction:column;gap:8px}
+.mobile-nav.open{display:flex}
+.mobile-nav a{font-size:44px;font-weight:600;line-height:1.15}
+@media(min-width:992px){.nav-links{display:flex}.menu-btn{display:none}}
+/* Bilah bawah fixed mint */
+.bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--mint);display:flex;gap:12px;padding:12px 16px}
+.bottom-bar a{flex:1;text-align:center;border:1px solid var(--black);border-radius:999px;padding:13px 10px;font-weight:500;background:transparent}
+body{padding-bottom:72px}
+/* Hero putih terpaku + memudar */
+.hero{position:sticky;top:0;height:100svh;background:var(--white);z-index:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hero-inner{padding:0 22px;max-width:1200px;margin:0 auto;width:100%}
+.hero-verb{font-size:clamp(52px,13vw,120px);font-weight:600;line-height:.95;margin-left:12%}
+.hero-verb .rot{display:inline-block;transition:opacity .45s,transform .45s}
+.hero-verb .rot.out{opacity:0;transform:translateY(18px)}
+.hero-small{font-size:clamp(26px,6vw,54px);font-weight:500;margin-left:2%}
+.hero-big{font-size:clamp(64px,17vw,170px);font-weight:600;line-height:.92}
+.hero-big .dot{color:var(--orange)}
+.hero-intro{max-width:560px;font-size:18px;margin-top:28px}
+.hero-pills{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.scroll-cue{position:absolute;left:22px;bottom:96px;display:flex;align-items:center;gap:12px;font-weight:500}
+.scroll-cue .circle{width:52px;height:52px;border:1px solid var(--black);border-radius:50%;display:grid;place-items:center;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+main{position:relative;z-index:1}
+section{position:relative;overflow:hidden}
+.ghost{position:absolute;top:8%;left:0;font-size:19vw;font-weight:600;line-height:1;white-space:nowrap;color:var(--white);opacity:.22;pointer-events:none;z-index:0;will-change:transform}
+.ghost.dark{color:var(--black);opacity:.08}
+.section-title{font-size:clamp(44px,9vw,80px);font-weight:600;line-height:1.02}
+.body-text{font-size:17px}
+.block{padding:110px 0}
+.bg-mint{background:var(--mint)}.bg-white{background:var(--white)}.bg-yellow{background:var(--yellow)}.bg-orange{background:var(--orange)}.bg-black{background:var(--black);color:var(--white)}
+/* Sambutan */
+.sambutan-grid{display:grid;gap:36px;margin-top:44px}
+@media(min-width:768px){.sambutan-grid{grid-template-columns:320px 1fr;align-items:center}}
+.photo-circle{width:280px;height:280px;border-radius:50%;background:var(--white);display:grid;place-items:center;text-align:center;padding:30px;font-weight:500;margin:0 auto}
+.quote-text{font-size:clamp(24px,4.5vw,34px);font-weight:500;line-height:1.3}
+/* Program: video latar terpaku + kartu meluncur */
+.program{position:relative}
+.video-bg{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--black)}
+.video-bg video{width:100%;height:100%;object-fit:cover}
+.video-tag{position:absolute;left:22px;bottom:96px;background:var(--yellow);color:var(--black);font-size:12px;font-weight:500;padding:6px 14px;border-radius:999px;z-index:3}
+.program-content{position:relative;z-index:2;margin-top:-100svh;padding:16svh 0 110px}
+.program-title{color:var(--white);font-size:clamp(52px,13vw,130px);font-weight:600;line-height:.95;padding:0 22px;max-width:1200px;margin:0 auto}
+.program-cards{max-width:760px;margin:52svh auto 0;padding:0 22px;display:grid;gap:64px}
+.pcard{padding:36px 30px 48px;position:relative}
+.pcard.yellow{background:var(--yellow)}.pcard.mint{background:var(--mint)}.pcard.orange{background:var(--orange)}.pcard.white{background:var(--white)}
+.pcard .num{font-size:64px;font-weight:600;line-height:1;color:transparent;-webkit-text-stroke:2px var(--black)}
+.pcard h3{font-size:34px;font-weight:600;margin:14px 0 8px}
+.pcard .btn{position:absolute;left:30px;bottom:-24px}
+.pcard.yellow .btn{color:var(--yellow)}.pcard.mint .btn{color:var(--mint)}.pcard.orange .btn{color:var(--orange)}.pcard.white .btn{color:var(--white)}
+.pcard .btn:hover{color:var(--white)}
+/* Kehidupan */
+.life-title{font-size:clamp(46px,11vw,110px);font-weight:600;line-height:1}
+.life-title .c1{color:var(--orange)}.life-title .c2{color:var(--mint)}.life-title .c3{color:var(--yellow)}
+.video-cards{display:grid;gap:22px;margin-top:48px}
+@media(min-width:768px){.video-cards{grid-template-columns:1fr 1fr}}
+.vcard{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--black)}
+.vcard img{width:100%;height:100%;object-fit:cover}
+.vcard .play{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;background:var(--black);display:grid;place-items:center;will-change:transform}
+.vcard .play::after{content:"";border-left:22px solid var(--orange);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vcard .vlabel{position:absolute;left:20px;bottom:18px;color:var(--white);font-size:24px;font-weight:600}
+.vcard .vtag{position:absolute;top:16px;left:16px;background:var(--yellow);font-size:12px;font-weight:500;padding:5px 12px;border-radius:999px}
+.rows{margin-top:70px;border-top:1px solid var(--black)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:26px 14px;border-bottom:1px solid var(--black);font-size:clamp(30px,6.5vw,56px);font-weight:600;line-height:1.05;transition:background-color .35s}
+.row .plus{font-weight:400}
+.row.r1:hover{background:var(--mint)}.row.r2:hover{background:var(--orange)}.row.r3:hover{background:var(--yellow)}.row.r4:hover{background:var(--mint)}
+/* Nilai: horizontal scrub terpaku */
+.values-wrap{height:280vh;background:var(--yellow);position:relative}
+.values-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.values-track{display:flex;gap:5vw;width:max-content;padding:0 6vw;will-change:transform}
+.values-track span{font-size:clamp(64px,15vw,170px);font-weight:600;line-height:1;white-space:nowrap}
+.values-note{padding:0 22px;max-width:1200px;margin:36px auto 0;width:100%}
+/* Kegiatan carousel */
+.carousel{position:relative;margin-top:44px;overflow:hidden;aspect-ratio:16/10;background:var(--black)}
+.carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.carousel img.active{opacity:1}
+.dots{display:flex;gap:8px;margin-top:16px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--mint);cursor:pointer}
+.dots i.active{background:var(--orange)}
+.event-card{background:var(--yellow);padding:34px 30px;margin-top:36px}
+.event-card h3{font-size:32px;font-weight:600;line-height:1.15}
+/* Mulai dari mana */
+.audience-grid{display:grid;gap:22px;margin-top:48px}
+@media(min-width:768px){.audience-grid{grid-template-columns:repeat(3,1fr)}}
+.acard{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--black);display:block}
+.acard img{width:100%;height:100%;object-fit:cover;opacity:.92}
+.acard .alabel{position:absolute;left:20px;right:20px;bottom:20px;color:var(--white)}
+.acard .alabel h3{font-size:28px;font-weight:600;line-height:1.15}
+.acard .alabel p{font-weight:500;margin-top:6px}
+/* PSB */
+.steps-grid{display:grid;gap:18px;margin:40px 0}
+@media(min-width:768px){.steps-grid{grid-template-columns:repeat(4,1fr)}}
+.step-box{border:1px solid var(--black);padding:24px}
+.step-num{font-size:44px;font-weight:600;color:transparent;-webkit-text-stroke:2px var(--black)}
+.forms-grid{display:grid;gap:36px}
+@media(min-width:992px){.forms-grid{grid-template-columns:1.2fr .8fr}}
+.form-panel{border:1px solid var(--black);padding:30px 26px}
+.form-panel h3{font-size:30px;font-weight:600;margin-bottom:6px}
+.form-row{margin-top:16px}
+.form-row.two-col{display:grid;gap:16px}
+@media(min-width:640px){.form-row.two-col{grid-template-columns:1fr 1fr}}
+.field label{display:block;font-weight:500;margin-bottom:6px}
+.field input,.field select{width:100%;padding:14px 16px;border:1px solid var(--black);border-radius:999px;font-size:16px;background:var(--white)}
+.cf-turnstile{margin:20px 0}
+.form-msg{margin-top:16px;font-weight:500}
+.submit-btn{width:100%;justify-content:center}
+/* Footer */
+.site-footer{background:var(--black);color:var(--white);padding:100px 0 60px;position:relative;overflow:hidden}
+.slogan{font-size:clamp(34px,7vw,64px);font-weight:600;line-height:1.25}
+.slogan .hl{color:var(--black);padding:0 14px}
+.hl-o{background:var(--orange)}.hl-y{background:var(--yellow)}.hl-m{background:var(--mint)}
+.footer-grid{display:grid;gap:36px;margin-top:60px}
+@media(min-width:768px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.footer-title{font-size:22px;font-weight:600;margin-bottom:14px}
+.footer-list{list-style:none;display:grid;gap:8px}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:60px;border-top:1px solid var(--white);padding-top:24px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-cue .circle{animation:none}}
 </style>
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-panah-kanan" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
-    <symbol id="i-panah-atas" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></symbol>
-    <symbol id="i-kitab" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
-    <symbol id="i-pesan" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></symbol>
-    <symbol id="i-hati" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.3 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.2 1.5 4 3 5.5l7 7z"/></symbol>
-    <symbol id="i-rumah" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></symbol>
-    <symbol id="i-orang" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.3"/><path d="M17.8 15.4c2 .7 3.3 2.2 3.8 4.6"/></symbol>
-    <symbol id="i-masjid" viewBox="0 0 24 24"><path d="M12 2v3"/><path d="M5 21v-8a7 7 0 0 1 14 0v8"/><path d="M3 21h18"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></symbol>
-    <symbol id="i-ulang" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></symbol>
-    <symbol id="i-bulan" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
-    <symbol id="i-gambar" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></symbol>
-    <symbol id="i-daftar" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="m9 14 2 2 4-4"/></symbol>
-    <symbol id="i-telepon" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9z"/></symbol>
-    <symbol id="i-lokasi" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
-    <symbol id="i-jam" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-cek" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-    <symbol id="i-tutup" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
-    <symbol id="i-tambah-orang" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.2 3.4-5 6.5-5 1.6 0 3 .5 4.2 1.4"/><path d="M19 15v6"/><path d="M16 18h6"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></symbol>
-  </defs>
-</svg>
-
-<div id="pembuka-latar" aria-hidden="true"></div>
-
-<section id="pembuka" aria-label="Pembuka">
-  <div class="atas">
-    <div class="merek">
-      <div class="logo-kecil lambang-slot"></div>
-      <div>
-        <div class="nama">Ma'had Al-Madinah</div>
-        <div class="keterangan">Ma'had Tahfidzul Quran dan Bahasa Arab Pontianak</div>
-      </div>
-    </div>
-    <div class="kota">Pontianak, Kalimantan Barat</div>
-  </div>
-  <div class="tengah">
-    <div class="bawah">
-      <span class="status-psb">Pendaftaran Dibuka</span>
-      <h1>MA'HAD AL-MADINAH</h1>
-      <p>Ma'had Tahfidzul Quran dan Bahasa Arab Pontianak</p>
-      <div class="pembuka-jenjang">
-        <p>Pilih Jenjang</p>
-        <div class="pilihan-jenjang" role="group" aria-label="Pilih jenjang pendaftaran">
-          <button type="button" data-jenjang="SMP" aria-pressed="true" onclick="pilihJenjang('SMP')">
-            <strong>SMP</strong><span>Sekolah Menengah Pertama</span>
-          </button>
-          <button type="button" data-jenjang="SMA" aria-pressed="false" onclick="pilihJenjang('SMA')">
-            <strong>SMA</strong><span>Sekolah Menengah Atas</span>
-          </button>
-        </div>
-        <p class="jenjang-terpilih" data-jenjang-terpilih style="text-align:center">Jenjang terpilih: SMP</p>
-      </div>
-      <div class="pembuka-tombol">
-        <button type="button" class="tombol emas" onclick="bukaFormulir()">
-          <span data-teks-daftar-jenjang>Daftar Jenjang SMP</span><svg class="icon"><use href="#i-panah-kanan"/></svg>
-        </button>
-        <button type="button" class="tombol putih" onclick="masukBeranda()">
-          <span>Masuk ke Beranda</span><svg class="icon"><use href="#i-panah-kanan"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div id="isi">
-<header>
-  <div class="bungkus">
-    <a href="#beranda" class="merek" aria-label="Beranda Ma'had Al-Madinah">
-      <span class="logo-kecil lambang-slot"></span>
-      <span>
-        <span class="nama">Ma'had Al-Madinah</span>
-        <span class="keterangan">Tahfidzul Quran dan Bahasa Arab</span>
-      </span>
-    </a>
-    <nav class="utama" aria-label="Menu utama">
-      <a href="#beranda">Beranda</a>
-      <a href="#profil">Profil</a>
-      <a href="#program">Program</a>
-      <a href="#kegiatan">Kegiatan</a>
-      <a href="#galeri">Galeri</a>
-      <a href="#pendaftaran">Pendaftaran</a>
-      <a href="#hubungi">Hubungi Kami</a>
-    </nav>
-    <div class="aksi-kepala">
-      <button type="button" class="tombol-menu" onclick="bukaMenu()" aria-label="Buka menu" aria-expanded="false" id="tombol-menu">
-        <svg class="icon"><use href="#i-menu"/></svg>
-      </button>
-      <button type="button" class="tombol tombol-daftar-kepala" onclick="bukaFormulir()">
-        <svg class="icon" style="width:17px;height:17px"><use href="#i-tambah-orang"/></svg><span>Daftar</span>
-      </button>
-    </div>
-  </div>
-  <nav id="menu-ponsel" aria-label="Menu">
-    <a href="#beranda" onclick="tutupMenu()"><svg class="icon"><use href="#i-rumah"/></svg>Beranda</a>
-    <a href="#profil" onclick="tutupMenu()"><svg class="icon"><use href="#i-info"/></svg>Profil Ma'had</a>
-    <a href="#program" onclick="tutupMenu()"><svg class="icon"><use href="#i-kitab"/></svg>Program Pendidikan</a>
-    <a href="#kegiatan" onclick="tutupMenu()"><svg class="icon"><use href="#i-jam"/></svg>Kegiatan Santri</a>
-    <a href="#galeri" onclick="tutupMenu()"><svg class="icon"><use href="#i-gambar"/></svg>Galeri</a>
-    <a href="#pendaftaran" onclick="tutupMenu()"><svg class="icon"><use href="#i-daftar"/></svg>Pendaftaran Santri Baru</a>
-    <a href="#hubungi" onclick="tutupMenu()"><svg class="icon"><use href="#i-telepon"/></svg>Hubungi Kami</a>
+<header class="site-header">
+  <a href="#beranda" class="brand">Ma'had Al-Madinah<span>Pontianak</span></a>
+  <nav class="nav-links" aria-label="Navigasi utama">
+    <a href="#sambutan">Sambutan</a><a href="#program">Program</a><a href="#kehidupan">Kehidupan Santri</a><a href="#nilai">Nilai</a><a href="#kegiatan">Kegiatan</a>
   </nav>
+  <button class="menu-btn" id="menu-btn" aria-label="Buka menu"><i></i><i></i><i></i></button>
 </header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Menu">
+  <a href="#sambutan">Sambutan</a><a href="#program">Program</a><a href="#kehidupan">Kehidupan Santri</a><a href="#nilai">Nilai</a><a href="#kegiatan">Kegiatan</a><a href="#psb">Pendaftaran</a>
+</nav>
+
+<section class="hero" id="beranda">
+  <div class="hero-inner" id="hero-inner">
+    <h1 class="hero-verb"><span class="rot" id="rot-verb">Temukan</span></h1>
+    <p class="hero-small">potensi</p>
+    <p class="hero-big">santrimu<span class="dot">.</span></p>
+    <p class="hero-intro">Ma'had Al-Madinah Pontianak membina santri SMP dan SMA dalam Tahfidzul Quran, Bahasa Arab, dan adab, melalui program Full Day dan Boarding.</p>
+    <div class="hero-pills">
+      <a href="#psb" class="btn btn-black" data-select-jenjang="SMP">Daftar SMP &gt;</a>
+      <a href="#psb" class="btn btn-outline" data-select-jenjang="SMA">Daftar SMA &gt;</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="circle">↓</span><span>Geser untuk menjelajah</span></div>
+</section>
 
 <main>
-<section id="beranda">
-  <div class="bungkus beranda-grid">
-    <div class="beranda-teks">
-      <span class="label">Pendaftaran Santri Baru</span>
-      <h1>Ma'had Al-Madinah Pontianak</h1>
-      <p class="anak-judul">Membina santri penghafal Al-Qur'an dan berbahasa Arab.</p>
-      <p>Ma'had Tahfidzul Quran dan Bahasa Arab Pontianak adalah lembaga pendidikan berasrama yang membina santri dalam hafalan Al-Qur'an, Bahasa Arab, dan akhlak.</p>
-      <div class="beranda-tombol">
-        <button type="button" class="tombol" onclick="bukaFormulir()">
-          <span>Daftar Santri Baru</span><svg class="icon"><use href="#i-panah-kanan"/></svg>
-        </button>
-        <a href="#program" class="tombol putih">
-          <span>Lihat Program Pendidikan</span><svg class="icon"><use href="#i-kitab"/></svg>
-        </a>
+<section id="sambutan" class="block bg-mint">
+  <div class="ghost" data-ghost>Sambutan Pimpinan</div>
+  <div class="container">
+    <h2 class="section-title">Sambutan Pimpinan</h2>
+    <div class="sambutan-grid">
+      <div class="photo-circle">Foto pimpinan menyusul</div>
+      <div>
+        <p class="quote-text">"Pendidikan di Ma'had Al-Madinah diarahkan untuk menumbuhkan kecintaan kepada Al-Qur'an, penguasaan ilmu syar'i dan umum, serta pembiasaan adab dalam kehidupan sehari-hari."</p>
+        <p class="body-text" style="margin-top:22px">Assalamu'alaikum warahmatullahi wabarakatuh. Kami menyambut calon santri beserta orang tua dan wali untuk mengenal lebih dekat lingkungan belajar Ma'had Al-Madinah Pontianak pada jenjang SMP dan SMA, baik melalui program Full Day maupun Boarding.</p>
+        <p class="body-text" style="margin-top:12px;font-weight:500">Pimpinan Ma'had Al-Madinah Pontianak (nama dan jabatan resmi menyusul)</p>
       </div>
-    </div>
-    <div class="panel-jenjang">
-      <span class="status-psb">Pendaftaran Dibuka</span>
-      <h2>Pilih Jenjang Santri</h2>
-      <p>Pilih jenjang SMP atau SMA, lalu isi formulir pendaftaran santri baru.</p>
-      <div class="pilihan-jenjang ringkas" role="group" aria-label="Pilih jenjang pendaftaran">
-        <button type="button" data-jenjang="SMP" aria-pressed="true" onclick="pilihJenjang('SMP')">
-          <strong>SMP</strong><span>Sekolah Menengah Pertama</span>
-        </button>
-        <button type="button" data-jenjang="SMA" aria-pressed="false" onclick="pilihJenjang('SMA')">
-          <strong>SMA</strong><span>Sekolah Menengah Atas</span>
-        </button>
-      </div>
-      <p class="jenjang-terpilih" data-jenjang-terpilih>Jenjang terpilih: SMP</p>
-      <button type="button" class="tombol emas" onclick="bukaFormulir()">
-        <span data-teks-daftar-jenjang>Daftar Jenjang SMP</span><svg class="icon"><use href="#i-panah-kanan"/></svg>
-      </button>
     </div>
   </div>
 </section>
 
-<section id="profil" class="latar-terang">
-  <div class="bungkus">
-    <div class="judul-bagian">
-      <span class="label">Profil Ma'had</span>
-      <h2>Profil Ma'had Al-Madinah</h2>
-      <div class="garis"></div>
-    </div>
-    <div class="profil-teks">
-      <p><strong>Ma'had Tahfidzul Quran dan Bahasa Arab Pontianak</strong> membina santri untuk menghafal Al-Qur'an, mempelajari Bahasa Arab, dan membiasakan akhlak yang baik dalam kehidupan sehari-hari di asrama.</p>
-      <p>Lambang ma'had bergambar kitab terbuka dengan huruf <span class="arabic" style="font-size:19px">ض</span> di tengahnya, sebagai tanda pendidikan Al-Qur'an dan Bahasa Arab.</p>
-    </div>
-    <div class="grid-3">
-      <article class="kartu">
-        <div class="ikon-bulat"><svg class="icon"><use href="#i-kitab"/></svg></div>
-        <h3>Hafalan Al-Qur'an</h3>
-        <p>Santri menyetorkan hafalan kepada guru dan mengulang hafalan secara teratur.</p>
-      </article>
-      <article class="kartu">
-        <div class="ikon-bulat"><span class="arabic">ض</span></div>
-        <h3>Bahasa Arab</h3>
-        <p>Santri belajar Bahasa Arab untuk memahami Al-Qur'an dan kitab para ulama.</p>
-      </article>
-      <article class="kartu">
-        <div class="ikon-bulat"><svg class="icon"><use href="#i-hati"/></svg></div>
-        <h3>Pembinaan Akhlak</h3>
-        <p>Santri dibina untuk menjaga adab, kedisiplinan, dan kemandirian di asrama.</p>
-      </article>
+<section id="program" class="program">
+  <div class="video-bg">
+    <video autoplay muted loop playsinline poster="aset/masjid-ibadah.jpg" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+    <span class="video-tag">Video contoh</span>
+  </div>
+  <div class="program-content">
+    <h2 class="program-title">Pengalaman<br>di Al-Madinah</h2>
+    <div class="program-cards">
+      <article class="pcard yellow"><div class="num">01</div><h3>Tahfidzul Quran</h3><p class="body-text">Pembinaan hafalan Al-Qur'an secara bertahap dengan bimbingan musyrif dan setoran terjadwal.</p><a class="btn btn-black" href="#psb">Daftar &gt;</a></article>
+      <article class="pcard mint"><div class="num">02</div><h3>Bahasa Arab</h3><p class="body-text">Pembelajaran Bahasa Arab sebagai bahasa ilmu dan percakapan harian di lingkungan ma'had.</p><a class="btn btn-black" href="#psb">Daftar &gt;</a></article>
+      <article class="pcard orange"><div class="num">03</div><h3>Program Full Day</h3><p class="body-text">Belajar sehari penuh di ma'had dan kembali ke rumah pada sore hari.</p><a class="btn btn-black" href="#psb">Daftar &gt;</a></article>
+      <article class="pcard white"><div class="num">04</div><h3>Program Boarding</h3><p class="body-text">Tinggal di asrama dengan pembinaan ibadah, hafalan, dan kemandirian selama 24 jam.</p><a class="btn btn-black" href="#psb">Daftar &gt;</a></article>
     </div>
   </div>
 </section>
 
-<section id="program" class="latar-putih">
-  <div class="bungkus">
-    <div class="judul-bagian">
-      <span class="label">Program Pendidikan</span>
-      <h2>Program Pendidikan</h2>
-      <div class="garis"></div>
-      <p>Tiga program utama bagi santri Ma'had Al-Madinah Pontianak.</p>
+<section id="kehidupan" class="block bg-white">
+  <div class="container">
+    <h2 class="life-title"><span class="c1">#</span><span class="c2">Al</span><span class="c3">Madinah</span></h2>
+    <p class="body-text" style="margin-top:16px">Kehidupan santri sehari-hari di ma'had. Gambar berikut adalah gambar contoh.</p>
+    <div class="video-cards">
+      <div class="vcard"><img src="aset/halaqah-tahfidz.jpg" alt="Gambar contoh halaqah tahfidz"><span class="vtag">Gambar contoh</span><span class="play" data-play></span><span class="vlabel">Halaqah Tahfidz</span></div>
+      <div class="vcard"><img src="aset/kelas-bahasa-arab.jpg" alt="Gambar contoh kelas Bahasa Arab"><span class="vtag">Gambar contoh</span><span class="play" data-play></span><span class="vlabel">Kelas Bahasa Arab</span></div>
+      <div class="vcard"><img src="aset/asrama-santri.jpg" alt="Gambar contoh asrama santri"><span class="vtag">Gambar contoh</span><span class="play" data-play></span><span class="vlabel">Asrama Santri</span></div>
+      <div class="vcard"><img src="aset/wisuda-tahfidz.jpg" alt="Gambar contoh wisuda tahfidz"><span class="vtag">Gambar contoh</span><span class="play" data-play></span><span class="vlabel">Wisuda Tahfidz</span></div>
     </div>
-    <div class="grid-3">
-      <article class="kartu">
-        <div class="ikon-bulat"><svg class="icon"><use href="#i-kitab"/></svg></div>
-        <h3>Tahfidzul Quran</h3>
-        <p>Program menghafal Al-Qur'an dengan bimbingan guru.</p>
-        <ul>
-          <li><svg class="icon"><use href="#i-cek"/></svg>Setoran hafalan baru</li>
-          <li><svg class="icon"><use href="#i-cek"/></svg>Muraja'ah hafalan lama</li>
-          <li><svg class="icon"><use href="#i-cek"/></svg>Perbaikan bacaan dan tajwid</li>
+    <div class="rows">
+      <a class="row r1" href="#program"><span>Quran. Akhlak.</span><span class="plus">+</span></a>
+      <a class="row r2" href="#program"><span>Ilmu. Adab.</span><span class="plus">+</span></a>
+      <a class="row r3" href="#kehidupan"><span>Dunia. Akhirat.</span><span class="plus">+</span></a>
+      <a class="row r4" href="#psb"><span>SMP. SMA.</span><span class="plus">+</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="values-wrap" id="nilai">
+  <div class="values-sticky">
+    <div class="ghost" data-ghost style="top:4%">Nilai-Nilai Ma'had</div>
+    <div class="values-track" id="values-track">
+      <span>Ikhlas.</span><span>Ilmu.</span><span>Adab.</span><span>Disiplin.</span><span>Ukhuwah.</span>
+    </div>
+    <div class="values-note">
+      <p class="body-text" style="max-width:640px">Nilai yang dibiasakan setiap hari di Ma'had Al-Madinah: keikhlasan dalam beribadah, kesungguhan menuntut ilmu, adab kepada guru dan sesama, kedisiplinan waktu, serta ukhuwah antarsantri.</p>
+    </div>
+  </div>
+</div>
+
+<section id="kegiatan" class="block bg-white">
+  <div class="ghost dark" data-ghost>Kegiatan Terbaru</div>
+  <div class="container">
+    <h2 class="section-title">Kegiatan Terbaru</h2>
+    <div class="carousel" id="carousel">
+      <img src="aset/kegiatan-bersama.jpg" alt="Gambar contoh kegiatan bersama" class="active">
+      <img src="aset/masjid-ibadah.jpg" alt="Gambar contoh masjid dan ibadah">
+      <img src="aset/wisuda-tahfidz.jpg" alt="Gambar contoh wisuda tahfidz">
+    </div>
+    <div class="dots" id="carousel-dots"><i class="active"></i><i></i><i></i></div>
+    <div class="event-card">
+      <h3>Pendaftaran Santri Baru SMP &amp; SMA</h3>
+      <p class="body-text" style="margin-top:10px">Jadwal resmi dan kuota dalam pembaruan. Pendaftaran dapat dilakukan melalui formulir PSB di halaman ini.</p>
+      <a href="#psb" class="btn btn-black" style="margin-top:20px">Daftar Sekarang &gt;</a>
+    </div>
+  </div>
+</section>
+
+<section id="mulai" class="block bg-orange">
+  <div class="ghost" data-ghost>Mulai dari mana?</div>
+  <div class="container">
+    <h2 class="section-title">Mulai dari mana?</h2>
+    <div class="audience-grid">
+      <a class="acard" href="#psb"><img src="aset/halaqah-tahfidz.jpg" alt="Gambar contoh calon santri"><span class="alabel"><h3>Calon Santri &amp; Orang Tua</h3><p>Isi formulir PSB &gt;</p></span></a>
+      <a class="acard" href="#cek-status"><img src="aset/kelas-bahasa-arab.jpg" alt="Gambar contoh orang tua wali"><span class="alabel"><h3>Orang Tua / Wali</h3><p>Cek status pendaftaran &gt;</p></span></a>
+      <a class="acard" href="#kontak"><img src="aset/masjid-ibadah.jpg" alt="Gambar contoh hubungi kami"><span class="alabel"><h3>Hubungi Kami</h3><p>Kontak resmi ma'had &gt;</p></span></a>
+    </div>
+  </div>
+</section>
+
+    <section id="psb" class="block bg-white">
+      <div class="container">
+        <h2 class="section-title">Pendaftaran &amp; Cek Status</h2>
+        <p class="body-text">Ikuti empat langkah berikut untuk menyelesaikan pendaftaran santri baru.</p>
+
+        <div class="steps-grid">
+          <div class="step-box">
+            <div class="step-num">01</div>
+            <p class="body-text">Pilih jalur masuk, jenjang SMP atau SMA, dan program Full Day atau Boarding.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">02</div>
+            <p class="body-text">Lengkapi data calon santri, nama orang tua/wali, dan nomor WhatsApp aktif.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">03</div>
+            <p class="body-text">Selesaikan verifikasi keamanan lalu kirim formulir untuk memperoleh nomor pendaftaran.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">04</div>
+            <p class="body-text">Gunakan nomor pendaftaran dan nomor WhatsApp pada kolom Cek Status untuk memantau proses.</p>
+          </div>
+        </div>
+
+        <div class="forms-grid">
+          <!-- Formulir PSB -->
+          <div class="form-panel">
+            <h3>Formulir PSB</h3>
+            <p class="body-text">Lengkapi seluruh kolom wajib di bawah ini.</p>
+
+            <form id="psb-form">
+              <div class="form-row two-col">
+                <div class="field">
+                  <label for="psb-jalur">Jalur Pendaftaran</label>
+                  <select id="psb-jalur" name="jalur" required>
+                    <option value="">Pilih jalur</option>
+                    <option value="Santri Baru">Santri Baru</option>
+                    <option value="Pindahan">Pindahan</option>
+                    <option value="Lanjut Jenjang">Lanjut Jenjang</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="psb-jenjang">Jenjang</label>
+                  <select id="psb-jenjang" name="jenjang" required>
+                    <option value="">Pilih jenjang</option>
+                    <option value="SMP">SMP</option>
+                    <option value="SMA">SMA</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row two-col">
+                <div class="field">
+                  <label for="psb-jk">Jenis Kelamin</label>
+                  <select id="psb-jk" name="jenis_kelamin" required>
+                    <option value="">Pilih jenis kelamin</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="psb-program">Program</label>
+                  <select id="psb-program" name="program" required>
+                    <option value="">Pilih program</option>
+                    <option value="Full Day">Full Day</option>
+                    <option value="Boarding">Boarding</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="psb-nama">Nama Lengkap Calon Santri</label>
+                  <input type="text" id="psb-nama" name="nama" required placeholder="Masukkan nama lengkap">
+                </div>
+                <div class="field">
+                  <label for="psb-asal">Asal Sekolah (Opsional)</label>
+                  <input type="text" id="psb-asal" name="asal_sekolah" placeholder="Nama sekolah asal">
+                </div>
+              </div>
+
+              <div class="form-row two-col">
+                <div class="field">
+                  <label for="psb-ortu">Nama Orang Tua / Wali</label>
+                  <input type="text" id="psb-ortu" name="nama_ortu" required placeholder="Masukkan nama orang tua/wali">
+                </div>
+                <div class="field">
+                  <label for="psb-wa">Nomor WhatsApp Aktif</label>
+                  <input type="tel" id="psb-wa" name="no_wa" required placeholder="Contoh: 081234567890">
+                </div>
+              </div>
+
+              <div class="turnstile-wrap">
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAGrmvRP_9-dH7hBp" data-callback="onPsbTurnstile"></div>
+              </div>
+
+              <div class="form-submit">
+                <button type="submit" class="btn btn-black" id="psb-submit">Kirim Pendaftaran</button>
+              </div>
+            </form>
+
+            <div id="psb-result" class="result-box" role="status" aria-live="polite"></div>
+          </div>
+
+          <!-- Cek Status -->
+          <div id="cek-status" class="form-panel">
+            <h3>Cek Status</h3>
+            <p class="body-text">Masukkan nomor pendaftaran dan nomor WhatsApp yang terdaftar.</p>
+
+            <form id="status-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="status-nomor">Nomor Pendaftaran</label>
+                  <input type="text" id="status-nomor" name="nomor_pendaftaran" required placeholder="Contoh: PSB-2026-001">
+                </div>
+                <div class="field">
+                  <label for="status-wa">Nomor WhatsApp</label>
+                  <input type="tel" id="status-wa" name="no_wa" required placeholder="Contoh: 081234567890">
+                </div>
+              </div>
+
+              <div class="turnstile-wrap">
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAGrmvRP_9-dH7hBp" data-callback="onStatusTurnstile"></div>
+              </div>
+
+              <div class="form-submit">
+                <button type="submit" class="btn btn-black" id="status-submit">Cek Status Sekarang</button>
+              </div>
+            </form>
+
+            <div id="status-result" class="result-box" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- 10. Footer Hitam -->
+
+
+<footer id="kontak" class="site-footer">
+  <div class="container">
+    <p class="slogan">Hubungi kami.<br><span class="hl hl-o">Quran.</span> <span class="hl hl-y">Ilmu.</span> <span class="hl hl-m">Adab.</span></p>
+    <div class="footer-grid">
+      <div>
+        <h3 class="footer-title">Ma'had Al-Madinah Pontianak</h3>
+        <ul class="footer-list">
+          <li>Alamat resmi dalam pembaruan</li>
+          <li>Nomor WhatsApp resmi dalam pembaruan</li>
+          <li>Rincian biaya resmi dalam pembaruan</li>
         </ul>
-      </article>
-      <article class="kartu">
-        <div class="ikon-bulat"><svg class="icon"><use href="#i-pesan"/></svg></div>
-        <h3>Bahasa Arab</h3>
-        <p>Program mempelajari Bahasa Arab secara bertahap.</p>
-        <ul>
-          <li><svg class="icon"><use href="#i-cek"/></svg>Percakapan Bahasa Arab</li>
-          <li><svg class="icon"><use href="#i-cek"/></svg>Kaidah nahwu dan sharaf</li>
-          <li><svg class="icon"><use href="#i-cek"/></svg>Membaca kitab berbahasa Arab</li>
+      </div>
+      <div>
+        <h3 class="footer-title">Navigasi</h3>
+        <ul class="footer-list">
+          <li><a href="#sambutan">Sambutan Pimpinan</a></li>
+          <li><a href="#program">Program Pendidikan</a></li>
+          <li><a href="#kehidupan">Kehidupan Santri</a></li>
+          <li><a href="#nilai">Nilai-Nilai Ma'had</a></li>
         </ul>
-      </article>
-      <article class="kartu">
-        <div class="ikon-bulat"><svg class="icon"><use href="#i-orang"/></svg></div>
-        <h3>Pembinaan Akhlak Santri</h3>
-        <p>Program pembinaan adab dan kebiasaan baik santri.</p>
-        <ul>
-          <li><svg class="icon"><use href="#i-cek"/></svg>Shalat berjamaah</li>
-          <li><svg class="icon"><use href="#i-cek"/></svg>Adab kepada guru dan sesama santri</li>
-          <li><svg class="icon"><use href="#i-cek"/></svg>Kemandirian dan kedisiplinan</li>
+      </div>
+      <div>
+        <h3 class="footer-title">Penerimaan Santri</h3>
+        <ul class="footer-list">
+          <li><a href="#psb">Formulir PSB</a></li>
+          <li><a href="#cek-status">Cek Status Pendaftaran</a></li>
+          <li><a href="#kegiatan">Kegiatan &amp; Agenda</a></li>
         </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="kegiatan" class="latar-terang">
-  <div class="bungkus">
-    <div class="judul-bagian">
-      <span class="label">Kegiatan Santri</span>
-      <h2>Kegiatan Santri</h2>
-      <div class="garis"></div>
-      <p>Kegiatan harian santri di Ma'had Al-Madinah Pontianak.</p>
-    </div>
-    <div class="daftar-kegiatan">
-      <div class="baris-kegiatan">
-        <div class="ikon-bulat"><svg class="icon"><use href="#i-bulan"/></svg></div>
-        <div><h3>Shalat Berjamaah</h3><p>Santri melaksanakan shalat lima waktu secara berjamaah.</p></div>
-      </div>
-      <div class="baris-kegiatan">
-        <div class="ikon-bulat"><svg class="icon"><use href="#i-kitab"/></svg></div>
-        <div><h3>Halaqah Tahfidz</h3><p>Santri menyetorkan hafalan Al-Qur'an kepada guru.</p></div>
-      </div>
-      <div class="baris-kegiatan">
-        <div class="ikon-bulat"><svg class="icon"><use href="#i-pesan"/></svg></div>
-        <div><h3>Kelas Bahasa Arab</h3><p>Santri belajar percakapan dan kaidah Bahasa Arab.</p></div>
-      </div>
-      <div class="baris-kegiatan">
-        <div class="ikon-bulat"><svg class="icon"><use href="#i-ulang"/></svg></div>
-        <div><h3>Muraja'ah Hafalan</h3><p>Santri mengulang hafalan agar tetap terjaga.</p></div>
-      </div>
-      <div class="baris-kegiatan">
-        <div class="ikon-bulat"><svg class="icon"><use href="#i-rumah"/></svg></div>
-        <div><h3>Kehidupan Asrama</h3><p>Santri belajar mandiri dan menjaga kebersihan asrama.</p></div>
       </div>
     </div>
-    <p class="catatan-tengah">Untuk jadwal kegiatan resmi, hubungi admin ma'had.</p>
-  </div>
-</section>
-
-<section id="galeri" class="latar-putih">
-  <div class="bungkus">
-    <div class="judul-bagian">
-      <span class="label">Galeri</span>
-      <h2>Galeri Ma'had</h2>
-      <div class="garis"></div>
-      <p>Gambar contoh suasana pondok. Foto asli Ma'had Al-Madinah akan ditampilkan di sini.</p>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Ma'had Al-Madinah Pontianak.</span>
+      <span>Seluruh hak cipta dilindungi.</span>
     </div>
-    <div class="grid-galeri">
-      <figure class="galeri-item">
-        <button type="button" onclick="bukaGaleri('aset/halaqah-tahfidz.jpg','Halaqah Tahfidz')" aria-label="Lihat besar: Halaqah Tahfidz (gambar contoh)">
-          <img src="aset/halaqah-tahfidz.jpg" alt="Santri duduk melingkar menghafal Al-Qur'an bersama guru (gambar contoh)" loading="lazy">
-          <span class="label-contoh">Gambar contoh</span>
-        </button>
-        <figcaption><h3>Halaqah Tahfidz</h3><p>Setoran dan muraja'ah hafalan Al-Qur'an.</p></figcaption>
-      </figure>
-      <figure class="galeri-item">
-        <button type="button" onclick="bukaGaleri('aset/kelas-bahasa-arab.jpg','Kelas Bahasa Arab')" aria-label="Lihat besar: Kelas Bahasa Arab (gambar contoh)">
-          <img src="aset/kelas-bahasa-arab.jpg" alt="Santri belajar Bahasa Arab di kelas bersama guru (gambar contoh)" loading="lazy">
-          <span class="label-contoh">Gambar contoh</span>
-        </button>
-        <figcaption><h3>Kelas Bahasa Arab</h3><p>Pembelajaran Bahasa Arab bagi santri.</p></figcaption>
-      </figure>
-      <figure class="galeri-item">
-        <button type="button" onclick="bukaGaleri('aset/masjid-ibadah.jpg','Masjid dan Ibadah')" aria-label="Lihat besar: Masjid dan Ibadah (gambar contoh)">
-          <img src="aset/masjid-ibadah.jpg" alt="Santri shalat berjamaah di masjid (gambar contoh)" loading="lazy">
-          <span class="label-contoh">Gambar contoh</span>
-        </button>
-        <figcaption><h3>Masjid dan Ibadah</h3><p>Shalat berjamaah dan ibadah harian santri.</p></figcaption>
-      </figure>
-      <figure class="galeri-item">
-        <button type="button" onclick="bukaGaleri('aset/asrama-santri.jpg','Asrama Santri')" aria-label="Lihat besar: Asrama Santri (gambar contoh)">
-          <img src="aset/asrama-santri.jpg" alt="Kamar asrama santri yang rapi (gambar contoh)" loading="lazy">
-          <span class="label-contoh">Gambar contoh</span>
-        </button>
-        <figcaption><h3>Asrama Santri</h3><p>Tempat tinggal santri selama belajar di ma'had.</p></figcaption>
-      </figure>
-      <figure class="galeri-item">
-        <button type="button" onclick="bukaGaleri('aset/kegiatan-bersama.jpg','Kegiatan Bersama')" aria-label="Lihat besar: Kegiatan Bersama (gambar contoh)">
-          <img src="aset/kegiatan-bersama.jpg" alt="Santri belajar bersama di luar ruangan (gambar contoh)" loading="lazy">
-          <span class="label-contoh">Gambar contoh</span>
-        </button>
-        <figcaption><h3>Kegiatan Bersama</h3><p>Santri belajar dan beraktivitas bersama.</p></figcaption>
-      </figure>
-      <figure class="galeri-item">
-        <button type="button" onclick="bukaGaleri('aset/wisuda-tahfidz.jpg','Wisuda Tahfidz')" aria-label="Lihat besar: Wisuda Tahfidz (gambar contoh)">
-          <img src="aset/wisuda-tahfidz.jpg" alt="Suasana wisuda tahfidz Al-Qur'an santri (gambar contoh)" loading="lazy">
-          <span class="label-contoh">Gambar contoh</span>
-        </button>
-        <figcaption><h3>Wisuda Tahfidz</h3><p>Penghargaan bagi santri penghafal Al-Qur'an.</p></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section id="pendaftaran" class="latar-terang">
-  <div class="bungkus">
-    <div class="judul-bagian">
-      <span class="label">Pendaftaran Santri Baru</span>
-      <h2>Pendaftaran Santri Baru</h2>
-      <div class="garis"></div>
-      <p>Informasi syarat dan cara pendaftaran santri baru Ma'had Al-Madinah Pontianak.</p>
-    </div>
-    <div class="grid-2">
-      <article class="kartu">
-        <div class="ikon-bulat"><svg class="icon"><use href="#i-daftar"/></svg></div>
-        <h3>Syarat Pendaftaran</h3>
-        <p>Syarat dan berkas pendaftaran disampaikan oleh admin ma'had. Siapkan data berikut sebelum mendaftar:</p>
-        <ul>
-          <li><svg class="icon"><use href="#i-cek"/></svg>Nama lengkap calon santri</li>
-          <li><svg class="icon"><use href="#i-cek"/></svg>Jenjang SMP atau SMA, santri laki-laki atau perempuan, dan program Full Day atau Boarding</li>
-          <li><svg class="icon"><use href="#i-cek"/></svg>Nama orang tua / wali dan nomor WhatsApp orang tua / wali</li>
-          <li><svg class="icon"><use href="#i-cek"/></svg>Asal sekolah calon santri, apabila ada</li>
-        </ul>
-      </article>
-      <article class="kartu">
-        <div class="ikon-bulat"><svg class="icon"><use href="#i-tambah-orang"/></svg></div>
-        <h3>Cara Pendaftaran</h3>
-        <ol class="langkah">
-          <li><span class="nomor">1</span><div><h4>Pilih Jenjang dan Program</h4><p>Pilih jenjang SMP atau SMA, serta program Full Day atau Boarding.</p></div></li>
-          <li><span class="nomor">2</span><div><h4>Isi Data Pendaftaran</h4><p>Isi Data Calon Santri dan Data Orang Tua / Wali pada formulir pendaftaran.</p></div></li>
-          <li><span class="nomor">3</span><div><h4>Kirim Pendaftaran</h4><p>Periksa kembali isian, lalu tekan tombol Kirim Pendaftaran.</p></div></li>
-          <li><span class="nomor">4</span><div><h4>Verifikasi Admin Ma'had</h4><p>Pendaftaran diverifikasi oleh admin ma'had. Keterangan selanjutnya disampaikan melalui nomor WhatsApp orang tua / wali terdaftar.</p></div></li>
-        </ol>
-      </article>
-    </div>
-    <div class="ajakan">
-      <span class="status-psb">Pendaftaran Dibuka</span>
-      <h3>Daftarkan Putra-Putri Anda</h3>
-      <p>Isi formulir pendaftaran santri baru untuk jenjang SMP atau SMA, program Full Day atau Boarding. Pendaftaran diverifikasi oleh admin ma'had.</p>
-      <div class="ajakan-tombol">
-        <button type="button" class="tombol emas" onclick="bukaFormulir()">
-          <span data-teks-daftar-jenjang>Daftar Jenjang SMP</span><svg class="icon"><use href="#i-panah-kanan"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="hubungi" class="latar-putih">
-  <div class="bungkus">
-    <div class="judul-bagian">
-      <span class="label">Hubungi Kami</span>
-      <h2>Hubungi Kami</h2>
-      <div class="garis"></div>
-      <p>Hubungi admin Ma'had Al-Madinah untuk informasi lebih lanjut.</p>
-    </div>
-    <article class="kartu kartu-kontak">
-      <div class="baris-kontak">
-        <div class="ikon-bulat"><svg class="icon"><use href="#i-lokasi"/></svg></div>
-        <div><h3>Alamat Ma'had</h3><p>Ma'had Al-Madinah, Pontianak, Kalimantan Barat. Alamat lengkap dapat ditanyakan kepada admin ma'had.</p></div>
-      </div>
-      <div class="baris-kontak">
-        <div class="ikon-bulat"><svg class="icon"><use href="#i-telepon"/></svg></div>
-        <div><h3>Admin Ma'had</h3><p>Nomor WhatsApp admin ma'had dapat ditanyakan melalui formulir pendaftaran.</p></div>
-      </div>
-      <div class="baris-kontak">
-        <div class="ikon-bulat"><svg class="icon"><use href="#i-jam"/></svg></div>
-        <div><h3>Jadwal dan Biaya</h3><p>Jadwal kegiatan, jadwal pendaftaran, dan biaya pendidikan disampaikan oleh admin ma'had.</p></div>
-      </div>
-      <button type="button" class="tombol" onclick="bukaFormulir()">
-        <span>Isi Formulir Pendaftaran</span><svg class="icon"><use href="#i-daftar"/></svg>
-      </button>
-    </article>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="bungkus">
-    <div class="kaki-grid">
-      <div class="merek">
-        <span class="logo-kecil lambang-slot"></span>
-        <span>
-          <span class="nama" style="display:block">MA'HAD AL-MADINAH</span>
-          <span class="keterangan">Ma'had Tahfidzul Quran dan Bahasa Arab Pontianak</span>
-        </span>
-      </div>
-      <nav aria-label="Menu bawah">
-        <a href="#beranda">Beranda</a>
-        <a href="#profil">Profil</a>
-        <a href="#program">Program</a>
-        <a href="#kegiatan">Kegiatan</a>
-        <a href="#galeri">Galeri</a>
-        <a href="#pendaftaran">Pendaftaran</a>
-        <a href="#hubungi">Hubungi Kami</a>
-      </nav>
-    </div>
-    <p class="hak-cipta">Ma'had Al-Madinah Pontianak — Tahfidzul Quran dan Bahasa Arab</p>
   </div>
 </footer>
+</main>
+
+<div class="bottom-bar">
+  <a href="#cek-status">Cek Status &gt;</a>
+  <a href="#psb">Daftar &gt;</a>
 </div>
 
-<button type="button" id="ke-awal" onclick="kembaliKeAwal()" aria-label="Kembali ke awal" title="Kembali ke awal">
-  <svg class="icon"><use href="#i-panah-atas"/></svg><span>Ke awal</span>
-</button>
+  <script>
+    (function () {
+      var psbToken = '';
+      var statusToken = '';
 
-<div id="tampilan-galeri" class="jendela" role="dialog" aria-modal="true" aria-label="Tampilan besar gambar galeri" onclick="if(event.target===this)tutupGaleri()">
-  <figure>
-    <img id="foto-galeri-besar" src="aset/halaqah-tahfidz.jpg" alt="Halaqah Tahfidz (gambar contoh)">
-    <figcaption>
-      <span class="judul-foto"><span id="judul-foto-besar"></span><span class="label-contoh">Gambar contoh</span></span>
-      <button type="button" class="tombol" style="padding:10px 18px" onclick="tutupGaleri()">
-        <svg class="icon"><use href="#i-tutup"/></svg><span>Tutup</span>
-      </button>
-    </figcaption>
-  </figure>
-</div>
+      window.onPsbTurnstile = function (token) {
+        psbToken = token;
+      };
 
-<div id="jendela-formulir" class="jendela" role="dialog" aria-modal="true" aria-labelledby="judul-formulir" onclick="if(event.target===this)tutupFormulir()">
-  <div class="kotak-formulir">
-    <div class="kepala-formulir">
-      <div>
-        <h3 id="judul-formulir">Formulir Pendaftaran Santri Baru</h3>
-        <p>Ma'had Al-Madinah Pontianak</p>
-      </div>
-      <button type="button" class="tombol-tutup" onclick="tutupFormulir()" aria-label="Tutup formulir">
-        <svg class="icon"><use href="#i-tutup"/></svg>
-      </button>
-    </div>
-    <form class="isi-formulir" id="formulir-psb" onsubmit="kirimFormulir(event)" novalidate>
-      <div id="isian-formulir" style="display:grid;gap:16px">
-        <div class="judul-kelompok"><span>Data Calon Santri</span></div>
-        <div>
-          <label for="nama-santri">Nama Lengkap Calon Santri</label>
-          <input id="nama-santri" name="nama" type="text" required autocomplete="off" placeholder="Masukkan nama lengkap calon santri" maxlength="120">
-        </div>
-        <fieldset class="pilihan-isian">
-          <legend>Santri Laki-laki / Perempuan</legend>
-          <div class="pilihan-dua">
-            <label><input type="radio" name="jenis_kelamin" value="Laki-laki" required aria-label="Laki-laki"><span>Laki-laki</span></label>
-            <label><input type="radio" name="jenis_kelamin" value="Perempuan" required aria-label="Perempuan"><span>Perempuan</span></label>
-          </div>
-        </fieldset>
-        <div>
-          <label for="jenjang-santri">Jenjang</label>
-          <select id="jenjang-santri" name="jenjang" required onchange="pilihJenjang(this.value)">
-            <option value="SMP" selected>SMP</option>
-            <option value="SMA">SMA</option>
-          </select>
-        </div>
-        <fieldset class="pilihan-isian">
-          <legend>Program</legend>
-          <div class="pilihan-dua">
-            <label><input type="radio" name="program" value="Full Day" required aria-label="Full Day"><span>Full Day</span></label>
-            <label><input type="radio" name="program" value="Boarding" required aria-label="Boarding"><span>Boarding</span></label>
-          </div>
-        </fieldset>
-        <div>
-          <label for="asal-sekolah">Asal Sekolah <span style="font-weight:500">(boleh kosong)</span></label>
-          <input id="asal-sekolah" aria-label="Asal Sekolah (boleh kosong)" name="asal_sekolah" type="text" autocomplete="off" maxlength="160">
-        </div>
-        <div class="judul-kelompok"><span>Data Orang Tua / Wali</span></div>
-        <div>
-          <label for="nama-ortu">Nama Orang Tua / Wali</label>
-          <input id="nama-ortu" name="nama_ortu" type="text" required autocomplete="name" placeholder="Masukkan nama orang tua / wali" maxlength="120">
-        </div>
-        <div>
-          <label for="wa-ortu">No WhatsApp Orang Tua / Wali</label>
-          <input id="wa-ortu" name="no_wa" type="tel" required autocomplete="tel" inputmode="tel" placeholder="Contoh: 0812-xxxx-xxxx" maxlength="20">
-        </div>
-        <div id="turnstile-psb" style="display:flex;justify-content:center"></div>
-        <p class="petunjuk-isian" id="pesan-turnstile" role="alert" style="text-align:center"></p>
-        <p class="galat-formulir" id="galat-formulir" role="alert"></p>
-        <button type="submit" class="tombol" id="tombol-kirim" style="width:100%">
-          <span id="teks-kirim">Kirim Pendaftaran</span><svg class="icon"><use href="#i-panah-kanan"/></svg>
-        </button>
-        <p class="keterangan-formulir">Pendaftaran diverifikasi oleh admin ma'had. Keterangan selanjutnya disampaikan melalui nomor WhatsApp orang tua / wali terdaftar.</p>
-      </div>
-      <div id="konfirmasi-formulir">
-        <div class="ikon-bulat"><svg class="icon" style="width:26px;height:26px"><use href="#i-cek"/></svg></div>
-        <h4>Pendaftaran Diterima, Menunggu Verifikasi</h4>
-        <p>Pendaftaran calon santri telah diterima dan menunggu verifikasi admin Ma'had Al-Madinah.</p>
-        <div class="nomor-pendaftaran-kotak" id="nomor-pendaftaran-kotak">
-          <span class="nomor-pendaftaran-label">Nomor Pendaftaran</span>
-          <strong class="nomor-pendaftaran-nilai" id="nomor-pendaftaran-nilai"></strong>
-          <span class="nomor-pendaftaran-petunjuk">Simpan nomor pendaftaran ini baik-baik (catat atau tangkap layar) sebagai bukti pendaftaran calon santri, dan sebutkan nomor ini apabila menghubungi admin ma'had.</span>
-          <button type="button" class="tombol nomor-pendaftaran-salin" id="nomor-pendaftaran-salin" onclick="salinNomorPendaftaran()"><span>Salin Nomor Pendaftaran</span></button>
-        </div>
-        <p>Keterangan selanjutnya disampaikan oleh admin ma'had melalui nomor WhatsApp orang tua / wali terdaftar.</p>
-        <div class="konfirmasi-tombol">
-          <button type="button" class="tombol" onclick="tutupFormulir()"><span>Tutup</span></button>
-        </div>
-      </div>
-    </form>
-  </div>
-</div>
+      window.onStatusTurnstile = function (token) {
+        statusToken = token;
+      };
 
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+      // Preselect jenjang from banner buttons
+      var jenjangButtons = document.querySelectorAll('[data-select-jenjang]');
+      var jenjangSelect = document.getElementById('psb-jenjang');
+      jenjangButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-select-jenjang');
+          if (jenjangSelect && val) {
+            jenjangSelect.value = val;
+          }
+        });
+      });
+
+      // PSB Form Submission
+      var psbForm = document.getElementById('psb-form');
+      var psbResult = document.getElementById('psb-result');
+      var psbSubmit = document.getElementById('psb-submit');
+
+      function showResult(el, html, isError) {
+        el.innerHTML = html;
+        el.classList.add('is-visible');
+        if (isError) {
+          el.classList.add('is-error');
+        } else {
+          el.classList.remove('is-error');
+        }
+      }
+
+      psbForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!psbToken) {
+          showResult(psbResult, '<strong>Verifikasi belum selesai.</strong> Selesaikan verifikasi keamanan terlebih dahulu.', true);
+          return;
+        }
+
+        psbSubmit.disabled = true;
+        psbSubmit.textContent = 'Mengirim...';
+
+        var payload = {
+          jalur: document.getElementById('psb-jalur').value,
+          jenjang: document.getElementById('psb-jenjang').value,
+          jenis_kelamin: document.getElementById('psb-jk').value,
+          nama: document.getElementById('psb-nama').value.trim(),
+          asal_sekolah: document.getElementById('psb-asal').value.trim(),
+          program: document.getElementById('psb-program').value,
+          nama_ortu: document.getElementById('psb-ortu').value.trim(),
+          no_wa: document.getElementById('psb-wa').value.trim(),
+          turnstile_token: psbToken
+        };
+
+        fetch('https://almadinah-desk-api.reactioncandraputra.workers.dev/api/pendaftaran', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+          .then(function (res) {
+            return res.json().then(function (data) {
+              return { ok: res.ok, data: data };
+            });
+          })
+          .then(function (result) {
+            if (result.ok && result.data && result.data.nomor_pendaftaran) {
+              showResult(
+                psbResult,
+                '<strong>Pendaftaran berhasil dikirim.</strong><br>Nomor Pendaftaran Anda: <strong>' +
+                  result.data.nomor_pendaftaran +
+                  '</strong><br>Simpan nomor ini untuk memeriksa status pendaftaran.',
+                false
+              );
+              psbForm.reset();
+            } else {
+              var msg = (result.data && (result.data.error || result.data.message)) || 'Gagal mengirim pendaftaran. Periksa kembali data Anda.';
+              showResult(psbResult, '<strong>Terjadi kendala:</strong> ' + msg, true);
+            }
+          })
+          .catch(function () {
+            showResult(psbResult, '<strong>Gagal terhubung ke server.</strong> Silakan coba beberapa saat lagi.', true);
+          })
+          .finally(function () {
+            psbSubmit.disabled = false;
+            psbSubmit.textContent = 'Kirim Pendaftaran';
+          });
+      });
+
+      // Cek Status Form Submission
+      var statusForm = document.getElementById('status-form');
+      var statusResult = document.getElementById('status-result');
+      var statusSubmit = document.getElementById('status-submit');
+
+      statusForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!statusToken) {
+          showResult(statusResult, '<strong>Verifikasi belum selesai.</strong> Selesaikan verifikasi keamanan terlebih dahulu.', true);
+          return;
+        }
+
+        statusSubmit.disabled = true;
+        statusSubmit.textContent = 'Memeriksa...';
+
+        var payload = {
+          nomor_pendaftaran: document.getElementById('status-nomor').value.trim(),
+          no_wa: document.getElementById('status-wa').value.trim(),
+          turnstile_token: statusToken
+        };
+
+        fetch('https://almadinah-desk-api.reactioncandraputra.workers.dev/api/cek-status', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+          .then(function (res) {
+            return res.json().then(function (data) {
+              return { ok: res.ok, data: data };
+            });
+          })
+          .then(function (result) {
+            if (result.ok && result.data && result.data.status) {
+              var nextStep = result.data.langkah_berikutnya || result.data.next_step || 'Menunggu informasi lanjutan dari panitia.';
+              showResult(
+                statusResult,
+                '<strong>Status:</strong> ' + result.data.status + '<br><strong>Langkah berikutnya:</strong> ' + nextStep,
+                false
+              );
+            } else {
+              var msg = (result.data && (result.data.error || result.data.message)) || 'Data pendaftaran tidak ditemukan.';
+              showResult(statusResult, '<strong>Informasi:</strong> ' + msg, true);
+            }
+          })
+          .catch(function () {
+            showResult(statusResult, '<strong>Gagal terhubung ke server.</strong> Silakan coba beberapa saat lagi.', true);
+          })
+          .finally(function () {
+            statusSubmit.disabled = false;
+            statusSubmit.textContent = 'Cek Status Sekarang';
+          });
+      });
+    })();
+  </script>
 <script>
-/* Lambang resmi: kitab tegak di tengah, tulisan melingkar di atas,
-   nama mendatar di bawah. Dipakai sama di semua tempat. */
-function lambangSVG(uid){
- return '<svg viewBox="0 0 500 500" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lambang Ma\'had Al-Madinah">'
- + '<defs>'
- + '<linearGradient id="kiri-'+uid+'" x1="0%" y1="0%" x2="100%" y2="0%">'
- + '<stop offset="0%" stop-color="#065C2E"/><stop offset="75%" stop-color="#0B7A3E"/><stop offset="100%" stop-color="#04401F"/></linearGradient>'
- + '<linearGradient id="kanan-'+uid+'" x1="0%" y1="0%" x2="100%" y2="0%">'
- + '<stop offset="0%" stop-color="#0E8A44"/><stop offset="30%" stop-color="#0B7A3E"/><stop offset="100%" stop-color="#065C2E"/></linearGradient>'
- + '<path id="lengkung-'+uid+'" d="M 62,268 A 188,188 0 1,1 438,268" fill="none"/>'
- + '</defs>'
- + '<circle cx="250" cy="250" r="246" fill="#065C2E"/>'
- + '<circle cx="250" cy="250" r="230" fill="#EFE9DA"/>'
- + '<circle cx="250" cy="250" r="228" fill="none" stroke="#B98A1E" stroke-width="3.5"/>'
- + '<circle cx="250" cy="250" r="222" fill="none" stroke="#065C2E" stroke-width="2.5"/>'
- + '<text fill="#0B120D" font-family="\'Plus Jakarta Sans\',sans-serif" font-weight="800" font-size="21">'
- + '<textPath href="#lengkung-'+uid+'" startOffset="50%" text-anchor="middle" textLength="515" lengthAdjust="spacing">Ma\'had Tahfidzul Quran dan Bahasa Arab Pontianak</textPath></text>'
- + '<g transform="translate(0,6)">'
- + '<path d="M136,152 Q195,154 250,174 Q305,154 364,152 L364,296 Q305,298 250,324 Q195,298 136,296 Z" fill="#0B120D"/>'
- + '<path d="M145,150 Q198,152 250,172 Q302,152 355,150 L355,291 Q302,293 250,318 Q198,293 145,291 Z" fill="#EFE9DA"/>'
- + '<path d="M152,148 Q202,150 250,170 Q298,150 348,148 L348,286 Q298,288 250,312 Q202,288 152,286 Z" fill="#0B120D"/>'
- + '<path d="M158,146 Q205,148 250,168 Q295,148 342,146 L342,281 Q295,283 250,306 Q205,283 158,281 Z" fill="#EFE9DA"/>'
- + '<path d="M162,144 Q206,146 250,166 L250,301 Q206,280 162,277 Z" fill="url(#kiri-'+uid+')"/>'
- + '<path d="M338,144 Q294,146 250,166 L250,301 Q294,280 338,277 Z" fill="url(#kanan-'+uid+')"/>'
- + '<line x1="250" y1="236" x2="250" y2="301" stroke="#EFE9DA" stroke-width="3" stroke-linecap="round"/>'
- + '<circle cx="250" cy="218" r="18" fill="#EFE9DA" stroke="#B98A1E" stroke-width="2.5"/>'
- + '<text x="250" y="226" text-anchor="middle" fill="#0B120D" font-family="\'Amiri\',serif" font-weight="700" font-size="25">ض</text>'
- + '</g>'
- + '<text x="250" y="394" text-anchor="middle" fill="#0B120D" font-family="\'Plus Jakarta Sans\',sans-serif" font-weight="800" font-size="28" letter-spacing="2.4">MA\'HAD AL-MADINAH</text>'
- + '<line x1="170" y1="414" x2="241" y2="414" stroke="#B98A1E" stroke-width="2.2" stroke-linecap="round"/>'
- + '<polygon points="250,408 256,414 250,420 244,414" fill="#B98A1E"/>'
- + '<line x1="259" y1="414" x2="330" y2="414" stroke="#B98A1E" stroke-width="2.2" stroke-linecap="round"/>'
- + '</svg>';
-}
-
-</script>
-
-<script>
-var gerakTenang=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var jenjangTerpilih='SMP';
-
-function pilihJenjang(jenjang){
- if(jenjang!=='SMP'&&jenjang!=='SMA')return;
- jenjangTerpilih=jenjang;
- var tombol=document.querySelectorAll('[data-jenjang]');
- for(var i=0;i<tombol.length;i++){
-  tombol[i].setAttribute('aria-pressed',tombol[i].getAttribute('data-jenjang')===jenjang?'true':'false');
- }
- var keterangan=document.querySelectorAll('[data-jenjang-terpilih]');
- for(var j=0;j<keterangan.length;j++)keterangan[j].textContent='Jenjang terpilih: '+jenjang;
- var teksDaftar=document.querySelectorAll('[data-teks-daftar-jenjang]');
- for(var k=0;k<teksDaftar.length;k++)teksDaftar[k].textContent='Daftar Jenjang '+jenjang;
- var select=document.getElementById('jenjang-santri');
- if(select&&select.value!==jenjang)select.value=jenjang;
-}
-function masukBeranda(){
- document.getElementById('beranda').scrollIntoView({behavior:gerakTenang?'auto':'smooth'});
-}
-function bukaMenu(){
- var menu=document.getElementById('menu-ponsel');
- var buka=menu.classList.toggle('buka');
- document.getElementById('tombol-menu').setAttribute('aria-expanded',buka?'true':'false');
-}
-function tutupMenu(){
- document.getElementById('menu-ponsel').classList.remove('buka');
- document.getElementById('tombol-menu').setAttribute('aria-expanded','false');
-}
-function bukaFormulir(){
- document.getElementById('isian-formulir').style.display='grid';
- document.getElementById('konfirmasi-formulir').style.display='none';
- tampilkanNomorPendaftaran(null);
- tampilkanGalat('');
- pilihJenjang(jenjangTerpilih);
- aturTombolKirim(false);
- document.getElementById('jendela-formulir').classList.add('buka');
-}
-function tutupFormulir(){
- document.getElementById('jendela-formulir').classList.remove('buka');
-}
-function tampilkanGalat(pesan){
- var galat=document.getElementById('galat-formulir');
- galat.textContent=pesan||'';
- galat.classList.toggle('tampil',!!pesan);
-}
-function aturTombolKirim(mengirim){
- var tombol=document.getElementById('tombol-kirim');
- tombol.disabled=!!mengirim||!tokenTurnstile;
- document.getElementById('teks-kirim').textContent=mengirim?'Mengirim Pendaftaran...':'Kirim Pendaftaran';
-}
-function nomorPendaftaranDari(isi){
- if(!isi||typeof isi!=='object')return null;
- var calon=[isi.nomor_pendaftaran,isi.no_pendaftaran,
-  isi.data&&isi.data.nomor_pendaftaran,isi.data&&isi.data.no_pendaftaran,
-  isi.pendaftar&&isi.pendaftar.nomor_pendaftaran,
-  isi.data&&isi.data.pendaftar&&isi.data.pendaftar.nomor_pendaftaran];
- for(var i=0;i<calon.length;i++){
-  if(calon[i]!==null&&calon[i]!==undefined&&String(calon[i]).trim())return String(calon[i]).trim();
- }
- return null;
-}
-function tampilkanNomorPendaftaran(nomor){
- var kotak=document.getElementById('nomor-pendaftaran-kotak');
- var nilai=document.getElementById('nomor-pendaftaran-nilai');
- var tombol=document.getElementById('nomor-pendaftaran-salin');
- if(!kotak||!nilai)return;
- nilai.textContent=nomor||'';
- kotak.classList.toggle('tampil',!!nomor);
- if(tombol)tombol.querySelector('span').textContent='Salin Nomor Pendaftaran';
-}
-function salinNomorPendaftaran(){
- var nilai=document.getElementById('nomor-pendaftaran-nilai');
- var tombol=document.getElementById('nomor-pendaftaran-salin');
- if(!nilai||!nilai.textContent)return;
- var selesai=function(){if(tombol)tombol.querySelector('span').textContent='Nomor Tersalin';};
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(nilai.textContent).then(selesai).catch(function(){});
- }else{
-  var area=document.createElement('textarea');
-  area.value=nilai.textContent;document.body.appendChild(area);area.select();
-  try{document.execCommand('copy');selesai();}catch(e){}
-  area.remove();
- }
-}
-/* Site key Turnstile dari dashboard Cloudflare (Turnstile > widget ma'had).
-   Pasangannya TURNSTILE_SECRET di Worker Desk. */
-var TURNSTILE_SITE_KEY="0x4AAAAAAGrmvRP_9-dH7hBp";
-var tokenTurnstile=null;
-var idWidgetTurnstile=null;
-function pesanTurnstile(pesan){
- var el=document.getElementById('pesan-turnstile');
- if(el)el.textContent=pesan||'';
-}
-function aturTokenTurnstile(token){
- tokenTurnstile=token||null;
- pesanTurnstile(tokenTurnstile?'':'Selesaikan pemeriksaan anti-bot di atas untuk mengirim formulir.');
- if(!sedangMengirim)aturTombolKirim(false);
-}
-function resetTurnstile(){
- tokenTurnstile=null;
- if(window.turnstile&&idWidgetTurnstile!==null){
-  try{window.turnstile.reset(idWidgetTurnstile);}catch(e){}
- }
- pesanTurnstile(TURNSTILE_SITE_KEY?'Selesaikan pemeriksaan anti-bot di atas untuk mengirim formulir.':'Pendaftaran daring belum dapat dikirim karena perlindungan anti-bot belum dipasang. Silakan hubungi admin ma\'had.');
-}
-function siapkanTurnstile(){
- if(!TURNSTILE_SITE_KEY){
-  pesanTurnstile('Pendaftaran daring belum dapat dikirim karena perlindungan anti-bot belum dipasang. Silakan hubungi admin ma\'had.');
-  aturTombolKirim(false);
-  return;
- }
- var coba=0;
- var tunggu=setInterval(function(){
-  coba++;
-  if(window.turnstile&&window.turnstile.render){
-   clearInterval(tunggu);
-   idWidgetTurnstile=window.turnstile.render('#turnstile-psb',{
-    sitekey:TURNSTILE_SITE_KEY,
-    theme:'dark',
-    callback:function(token){aturTokenTurnstile(token);},
-    'expired-callback':function(){aturTokenTurnstile(null);},
-    'error-callback':function(){aturTokenTurnstile(null);pesanTurnstile('Pemeriksaan anti-bot gagal dimuat. Periksa sambungan internet Anda, lalu muat ulang halaman ini.');}
-   });
-   aturTokenTurnstile(null);
-  }else if(coba>=50){
-   clearInterval(tunggu);
-   pesanTurnstile('Pemeriksaan anti-bot gagal dimuat. Periksa sambungan internet Anda, lalu muat ulang halaman ini.');
-   aturTombolKirim(false);
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var verbs=['Temukan','Wujudkan','Kembangkan'],vi=0,rot=document.getElementById('rot-verb');
+  if(rot&&!reduce){setInterval(function(){rot.classList.add('out');setTimeout(function(){vi=(vi+1)%verbs.length;rot.textContent=verbs[vi];rot.classList.remove('out')},460)},2600)}
+  var menuBtn=document.getElementById('menu-btn'),mobileNav=document.getElementById('mobile-nav');
+  if(menuBtn){menuBtn.addEventListener('click',function(){mobileNav.classList.toggle('open')});
+  mobileNav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mobileNav.classList.remove('open')})})}
+  var imgs=document.querySelectorAll('#carousel img'),dots=document.querySelectorAll('#carousel-dots i'),ci=0;
+  function show(i){ci=i;imgs.forEach(function(im,k){im.classList.toggle('active',k===i)});dots.forEach(function(d,k){d.classList.toggle('active',k===i)})}
+  dots.forEach(function(d,i){d.addEventListener('click',function(){show(i)})});
+  if(imgs.length&&!reduce){setInterval(function(){show((ci+1)%imgs.length)},3600)}
+  var heroInner=document.getElementById('hero-inner'),ghosts=document.querySelectorAll('[data-ghost]'),
+      track=document.getElementById('values-track'),wrap=document.getElementById('nilai'),
+      plays=document.querySelectorAll('[data-play]'),ticking=false;
+  function progress(el){var r=el.getBoundingClientRect();var total=r.height+window.innerHeight;return Math.max(0,Math.min(1,(window.innerHeight-r.top)/total))}
+  function onScroll(){
+    var y=window.scrollY;
+    if(heroInner){var p=Math.max(0,Math.min(1,y/(window.innerHeight*.85)));heroInner.style.opacity=String(1-p);heroInner.style.transform='translateY('+(p*-40)+'px)'}
+    ghosts.forEach(function(g){var sec=g.parentElement;var pr=progress(sec);g.style.transform='translateX('+((1-pr)*22-6)+'vw)'});
+    if(track&&wrap){var r=wrap.getBoundingClientRect();var total=wrap.offsetHeight-window.innerHeight;var pr2=Math.max(0,Math.min(1,-r.top/total));var max=track.scrollWidth-window.innerWidth+80;track.style.transform='translateX('+(-pr2*max)+'px)'}
+    plays.forEach(function(pl){var pr3=progress(pl.parentElement);var s=.55+Math.sin(pr3*Math.PI)*.75;pl.style.transform='scale('+s+')'});
+    ticking=false;
   }
- },200);
-}
-var sedangMengirim=false;
-function kirimFormulir(e){
- e.preventDefault();
- if(sedangMengirim)return;
- var nilai=function(id){return document.getElementById(id).value.trim();};
- var pilihan=function(nama){
-  var terpilih=document.querySelector('input[name="'+nama+'"]:checked');
-  return terpilih?terpilih.value:'';
- };
- var data={
-  nama:nilai('nama-santri'),
-  jenis_kelamin:pilihan('jenis_kelamin'),
-  jenjang:document.getElementById('jenjang-santri').value,
-  program:pilihan('program'),
-  nama_ortu:nilai('nama-ortu'),
-  no_wa:nilai('wa-ortu')
- };
- var asalSekolah=nilai('asal-sekolah');
- if(asalSekolah)data.asal_sekolah=asalSekolah;
- data.turnstile_token=tokenTurnstile;
- var masalah=null;
- if(!data.nama)masalah=['nama-santri','Nama lengkap calon santri wajib diisi.'];
- else if(data.jenis_kelamin!=='Laki-laki'&&data.jenis_kelamin!=='Perempuan')masalah=[null,'Pilih santri Laki-laki atau Perempuan.'];
- else if(data.jenjang!=='SMP'&&data.jenjang!=='SMA')masalah=['jenjang-santri','Jenjang wajib dipilih: SMP atau SMA.'];
- else if(data.program!=='Full Day'&&data.program!=='Boarding')masalah=[null,'Program wajib dipilih: Full Day atau Boarding.'];
- else if(!data.nama_ortu)masalah=['nama-ortu','Nama orang tua / wali wajib diisi.'];
- else if(!/^\+?[0-9][0-9\s-]{7,17}$/.test(data.no_wa))masalah=['wa-ortu','No WhatsApp orang tua / wali belum benar. Contoh: 0812-xxxx-xxxx.'];
- if(!masalah&&!tokenTurnstile){
-  tampilkanGalat(TURNSTILE_SITE_KEY?'Selesaikan pemeriksaan anti-bot terlebih dahulu, lalu kirim kembali.':'Pendaftaran daring belum dapat dikirim karena perlindungan anti-bot belum dipasang. Silakan hubungi admin ma\'had.');
-  return;
- }
- if(masalah){
-  tampilkanGalat(masalah[1]);
-  if(masalah[0])document.getElementById(masalah[0]).focus();
-  return;
- }
- tampilkanGalat('');
- sedangMengirim=true;
- aturTombolKirim(true);
- var pengendali=(typeof AbortController!=='undefined')?new AbortController():null;
- var batasWaktu=pengendali?setTimeout(function(){pengendali.abort();},20000):null;
- fetch('https://almadinah-desk-api.reactioncandraputra.workers.dev/api/pendaftaran',{
-  method:'POST',
-  headers:{'Content-Type':'application/json'},
-  body:JSON.stringify(data),
-  signal:pengendali?pengendali.signal:undefined
- }).then(function(res){
-  return res.json().catch(function(){return null;}).then(function(isi){
-   if(res.status===201||res.ok){
-    tampilkanNomorPendaftaran(nomorPendaftaranDari(isi));
-    document.getElementById('formulir-psb').reset();
-    pilihJenjang(jenjangTerpilih);
-    document.getElementById('isian-formulir').style.display='none';
-    document.getElementById('konfirmasi-formulir').style.display='block';
-    return;
-   }
-   tampilkanGalat((isi&&(isi.error||isi.pesan))?(isi.error||isi.pesan):'Pendaftaran belum dapat dikirim. Silakan coba lagi, atau hubungi admin ma\'had.');
-  });
- }).catch(function(galat){
-  if(galat&&galat.name==='AbortError'){
-   tampilkanGalat('Pengiriman pendaftaran melebihi batas waktu 20 detik dan dihentikan. Periksa sambungan internet Anda, lalu coba lagi. Jangan mengira pendaftaran sudah terkirim.');
-  }else{
-   tampilkanGalat('Tidak dapat terhubung untuk mengirim pendaftaran. Periksa sambungan internet Anda, lalu coba lagi. Apabila masih gagal, silakan hubungi admin ma\'had.');
-  }
- }).then(function(){
-  if(batasWaktu)clearTimeout(batasWaktu);
-  sedangMengirim=false;
-  resetTurnstile();
-  aturTombolKirim(false);
- });
-}
-function bukaGaleri(sumber,judul){
- var foto=document.getElementById('foto-galeri-besar');
- foto.src=sumber;foto.alt=judul+' (gambar contoh)';
- document.getElementById('judul-foto-besar').textContent=judul;
- document.getElementById('tampilan-galeri').classList.add('buka');
-}
-function tutupGaleri(){
- document.getElementById('tampilan-galeri').classList.remove('buka');
-}
-function perbaruiKeAwal(){
- var tombol=document.getElementById('ke-awal');
- tombol.classList.toggle('tampil',window.scrollY>600);
-}
-function kembaliKeAwal(){
- window.scrollTo({top:0,behavior:gerakTenang?'auto':'smooth'});
-}
-window.addEventListener('scroll',perbaruiKeAwal,{passive:true});
-document.addEventListener('keydown',function(e){
- if(e.key==='Escape'){tutupFormulir();tutupGaleri();tutupMenu();}
-});
-
-window.addEventListener('load',function(){
- siapkanTurnstile();
- var slot=document.querySelectorAll('.lambang-slot');
- for(var i=0;i<slot.length;i++){slot[i].innerHTML=lambangSVG('l'+i);}
- pilihJenjang(jenjangTerpilih);
- perbaruiKeAwal();
-});
+  if(!reduce){window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll()}
+})();
 </script>
 </body>
 </html>
