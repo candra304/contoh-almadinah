@@ -956,6 +956,35 @@
     }
 
 
+
+    /* Efek scroll terlihat jelas — mesin sendiri, tanpa CDN */
+    .site-header { transition: box-shadow 0.45s ease, transform 0.45s var(--ease-smooth); }
+    .site-header.scrolled { box-shadow: 0 14px 34px rgba(0,0,0,0.22); transform: scale(0.985); }
+    .scroll-progress {
+      position: absolute; left: 10px; right: 10px; bottom: 4px; height: 3px;
+      border-radius: 99px; background: rgba(0,0,0,0.16); overflow: hidden; pointer-events: none;
+    }
+    .scroll-progress i {
+      display: block; height: 100%; background: var(--black); border-radius: 99px;
+      transform: scaleX(0); transform-origin: left center;
+    }
+    .reveal { opacity: 0; transform: translateY(52px) scale(0.965); transition: opacity 0.75s ease, transform 0.95s var(--ease-smooth), clip-path 0.95s var(--ease-smooth); will-change: transform, opacity; }
+    .reveal[data-reveal="left"] { transform: translateX(-52px); }
+    .reveal[data-reveal="right"] { transform: translateX(52px); }
+    .reveal[data-reveal="pop"] { transform: translateY(34px) scale(0.88); }
+    .reveal[data-reveal="clip"] { transform: none; clip-path: inset(0 0 100% 0 round 8px); }
+    .reveal.in { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 0 0% 0 round 8px); }
+    .footer-wordmark { will-change: transform; }
+    .marquee-wrap { will-change: transform; }
+    /* Ripple klik */
+    .ripple-host { position: relative; overflow: hidden; }
+    .ripple-ink {
+      position: absolute; border-radius: 50%; pointer-events: none;
+      background: currentColor; opacity: 0.28; transform: scale(0);
+      animation: rippleGo 0.65s var(--ease-smooth) forwards;
+    }
+    @keyframes rippleGo { to { transform: scale(1); opacity: 0; } }
+
     /* Motion Smooth — semua aksi: transform + opacity (GPU), satu easing */
     [id] { scroll-margin-top: 84px; }
     .menu-grid-btn span { transition: transform 0.5s var(--ease-spring); will-change: transform; }
@@ -1223,11 +1252,12 @@
       <span class="header-title-item" id="hdrTitle2">Pendaftaran Dibuka</span>
     </div>
 
+    <span class="scroll-progress" aria-hidden="true"><i></i></span>
     <button class="menu-grid-btn" id="openMenuBtn" aria-label="Buka menu navigasi"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
   </header>
 
   <!-- Menu Overlay -->
-  <div class="overlay-panel" id="menuOverlay" aria-hidden="true">
+  <div class="overlay-panel" id="menuOverlay" data-lenis-prevent aria-hidden="true">
     <div class="overlay-head">
       <span class="section-label"><span class="dot dot-black"></span> Navigasi Ma'had</span>
       <button class="overlay-close" id="closeMenuBtn">Tutup</button>
@@ -1243,7 +1273,7 @@
   </div>
 
   <!-- Search Overlay -->
-  <div class="overlay-panel" id="searchOverlay" aria-hidden="true">
+  <div class="overlay-panel" id="searchOverlay" data-lenis-prevent aria-hidden="true">
     <div>
       <div class="overlay-head">
         <span class="section-label"><span class="dot dot-black"></span> Cari di Ma'had Al-Madinah</span>
@@ -1400,7 +1430,7 @@
       <a href="#daftar" class="lihat-semua">Lihat Semua</a>
     </div>
 
-    <div class="program-slider" id="programSlider">
+    <div class="program-slider" id="programSlider" data-lenis-prevent>
       <!-- Tab 1 -->
       <div class="program-panel">
         <div class="program-col">
@@ -1515,7 +1545,7 @@
       <a href="#daftar" class="lihat-semua">Lihat Semua</a>
     </div>
 
-    <div class="cerita-track">
+    <div class="cerita-track" data-lenis-prevent>
       <article class="cerita-card pink">
         <div>
           <div class="cerita-photo">
@@ -1912,7 +1942,7 @@
       };
       const applyHero = () => {
         clampHero();
-        heroCanvas.style.transform = `translate3d(${posX}px, ${posY}px, 0)`;
+        heroCanvas.style.transform = `translate3d(${posX}px, ${posY + (window.__heroParallaxY || 0)}px, 0)`;
       };
       applyHero();
 
@@ -2242,6 +2272,97 @@
           trigger.setAttribute('aria-expanded', String(isOpen));
         });
       });
+
+      // 12. Efek scroll terlihat + ripple klik (mesin sendiri, tanpa CDN)
+      if (!reducedMotion) {
+        const revealPlan = [
+          ['.section-top', 'left', 0],
+          ['.serif-h2', 'left', 0],
+          ['.submit-black-btn', 'pop', 0],
+          ['.sorotan-stage', 'clip', 0],
+          ['.quote-text', 'left', 0],
+          ['.program-item', 'alternate', 70],
+          ['.cerita-card', 'pop', 110],
+          ['.select-pill-wrap', 'pop', 0],
+          ['.field-group', 'up', 70],
+          ['.outline-pill-btn', 'pop', 0],
+          ['.accordion-item', 'left', 80]
+        ];
+        const revealEls = [];
+        revealPlan.forEach(([selector, variant, stagger]) => {
+          document.querySelectorAll(selector).forEach((el, i) => {
+            if (el.classList.contains('reveal')) return;
+            el.classList.add('reveal');
+            el.dataset.reveal = variant === 'alternate' ? (i % 2 ? 'right' : 'left') : variant;
+            if (stagger) el.style.transitionDelay = ((i % 6) * stagger) + 'ms';
+            revealEls.push(el);
+          });
+        });
+        const revealIO = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+            } else if (entry.boundingClientRect.top > window.innerHeight * 0.4) {
+              entry.target.classList.remove('in');
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        revealEls.forEach((el) => revealIO.observe(el));
+
+        const header = document.querySelector('.site-header');
+        const progressBar = document.querySelector('.scroll-progress i');
+        const wordmark = document.querySelector('.footer-wordmark');
+        const marquee = document.querySelector('.marquee-wrap');
+        const parallaxImgs = document.querySelectorAll('.sorotan-slide img, .cerita-photo img');
+        let lastY = window.scrollY;
+        let skew = 0;
+        let scrollTicking = false;
+        const onScrollFx = () => {
+          scrollTicking = false;
+          const y = window.scrollY;
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          if (progressBar) progressBar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+          if (header) header.classList.toggle('scrolled', y > 24);
+          window.__heroParallaxY = Math.min(90, y * 0.16);
+          const velocity = y - lastY;
+          lastY = y;
+          skew += ((Math.max(-4, Math.min(4, velocity * 0.06))) - skew) * 0.18;
+          if (marquee) marquee.style.transform = 'skewX(' + skew.toFixed(2) + 'deg)';
+          parallaxImgs.forEach((img) => {
+            const r = img.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > window.innerHeight) return;
+            const p = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+            img.style.transform = 'translateY(' + (-p * 22).toFixed(1) + 'px) scale(1.14)';
+          });
+          if (wordmark) {
+            const r = wordmark.getBoundingClientRect();
+            const p = Math.max(0, Math.min(1, 1 - r.top / window.innerHeight));
+            wordmark.style.transform = 'translateX(' + ((1 - p) * -70).toFixed(1) + 'px)';
+          }
+          if (Math.abs(skew) > 0.05) requestAnimationFrame(onScrollFx);
+        };
+        window.addEventListener('scroll', () => {
+          if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onScrollFx); }
+        }, { passive: true });
+        onScrollFx();
+
+        // Ripple pada semua tombol/klik utama
+        document.querySelectorAll('button, .outline-pill-btn, .accordion-trigger, .lihat-semua')
+          .forEach((el) => {
+            el.classList.add('ripple-host');
+            el.addEventListener('pointerdown', (e) => {
+              const r = el.getBoundingClientRect();
+              const size = Math.max(r.width, r.height) * 2;
+              const ink = document.createElement('span');
+              ink.className = 'ripple-ink';
+              ink.style.width = ink.style.height = size + 'px';
+              ink.style.left = (e.clientX - r.left - size / 2) + 'px';
+              ink.style.top = (e.clientY - r.top - size / 2) + 'px';
+              el.appendChild(ink);
+              setTimeout(() => ink.remove(), 700);
+            });
+          });
+      }
     })();
   </script>
 
@@ -2253,7 +2374,7 @@
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);}
     if(window.Lenis){
-      var lenis=new Lenis({duration:1.15,smoothWheel:true,touchMultiplier:1.4});
+      var lenis=new Lenis({duration:1.15,smoothWheel:true,syncTouch:true,syncTouchLerp:0.075,touchMultiplier:1.4});
       window.__almadinahLenis=lenis;
       if(window.gsap){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);}
       else{var raf=function(t){lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);}
@@ -2262,12 +2383,6 @@
     if(window.gsap&&window.ScrollTrigger){
       gsap.from('.site-header',{y:-18,opacity:0,duration:0.85,ease:'power3.out',clearProps:'transform,opacity'});
       gsap.from('.hero-tile',{y:22,opacity:0,scale:0.96,duration:0.9,ease:'power3.out',stagger:0.055,clearProps:'transform,opacity'});
-      gsap.utils.toArray('.card-section:not(.hero-black-card), .cerita-section, .site-footer').forEach(function(el){
-        gsap.from(el,{y:38,opacity:0,duration:0.95,ease:'power3.out',clearProps:'transform,opacity',
-          scrollTrigger:{trigger:el,start:'top 90%',once:true}});
-      });
-      gsap.from('.accordion-item',{y:18,opacity:0,duration:0.7,ease:'power3.out',stagger:0.07,clearProps:'transform,opacity',
-        scrollTrigger:{trigger:'.accordion-list',start:'top 92%',once:true}});
       window.addEventListener('load',function(){ScrollTrigger.refresh();});
     }
   }catch(e){}})();
