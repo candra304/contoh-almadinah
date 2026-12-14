@@ -1200,6 +1200,29 @@
     .program-item.katalog-highlight small { color: rgba(0, 0, 0, 0.65); }
     .program-item { transition: transform 0.45s var(--ease-smooth), opacity 0.35s ease, background-color 0.45s ease, box-shadow 0.45s ease; }
 
+
+    /* Portal Orang Tua */
+    .portal-card { background: var(--blue); color: var(--black); }
+    .portal-lead { font-size: 15px; line-height: 1.55; margin: 10px 0 18px; max-width: 560px; }
+    .portal-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .portal-item {
+      background: rgba(255,255,255,0.55); border-radius: var(--radius-sm);
+      padding: 14px 16px; transition: transform 0.45s var(--ease-smooth), background-color 0.35s ease;
+    }
+    .portal-item:hover { transform: translateY(-3px); background: rgba(255,255,255,0.8); }
+    .portal-item strong { display: block; font-size: 16px; font-weight: 600; margin-bottom: 3px; }
+    .portal-item small { font-size: 13px; line-height: 1.45; color: rgba(0,0,0,0.68); }
+    .portal-note { font-size: 13px; line-height: 1.55; margin: 16px 0 14px; color: rgba(0,0,0,0.75); }
+    .portal-cta {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--black); color: var(--white); border-radius: 99px;
+      padding: 15px 20px; font-size: 15px; font-weight: 500;
+      transition: transform var(--motion-fast) var(--ease-smooth);
+    }
+    .portal-cta:active { transform: scale(0.965); }
+    .overlay-panel.open .menu-links li:nth-child(6) { transition-delay: 0.44s; }
+    @media (min-width: 720px) { .portal-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
     /* Desktop Enhancements */
     @media (min-width: 768px) {
       .hero-collage-wrap {
@@ -1265,7 +1288,8 @@
     <ul class="menu-links">
       <li><a href="#program" class="menu-nav-link">Program</a></li>
       <li><a href="#cerita" class="menu-nav-link">Cerita Santri</a></li>
-      <li><a href="#arsip" class="menu-nav-link">Arsip</a></li>
+      <li><a href="#portal" class="menu-nav-link">Portal Orang Tua</a></li>
+        <li><a href="#arsip" class="menu-nav-link">Arsip</a></li>
       <li><a href="#daftar" class="menu-nav-link">Daftar</a></li>
       <li><a href="#cek-status" class="menu-nav-link">Cek Status</a></li>
     </ul>
@@ -1581,24 +1605,26 @@
     </div>
   </section>
 
-  <!-- 7. Green Card: Jalur Masa Depan -->
-  <section class="card-section masa-depan-card">
+<!-- Portal Orang Tua -->
+  <section class="card-section portal-card" id="portal">
     <div class="section-top">
-      <span class="section-label"><span class="dot dot-black"></span> Jalur Masa Depan</span>
+      <span class="section-label"><span class="dot dot-black"></span> Portal Orang Tua</span>
     </div>
-    <h2 class="masa-depan-title">Saya ingin menjadi...</h2>
-    <div class="select-pill-wrap">
-      <select id="citaCitaSelect" aria-label="Pilih cita-cita santri">
-        <option value="">Pilih...</option>
-        <option value="Hafidz Quran">Hafidz Quran</option>
-        <option value="Ulama &amp; Da'i">Ulama &amp; Da'i</option>
-        <option value="Guru &amp; Pendidik">Guru &amp; Pendidik</option>
-        <option value="Dokter">Dokter</option>
-        <option value="Insinyur">Insinyur</option>
-        <option value="Pengusaha Muslim">Pengusaha Muslim</option>
-      </select>
-      <span class="select-dot-indicator"></span>
+    <h2 class="serif-h2">Pantau perkembangan anak selama di pondok.</h2>
+    <p class="portal-lead">Orang tua/wali santri mendapat akun Portal Orang Tua di Desk Al-Madinah untuk mengikuti perkembangan anak dan tagihan SPP dari rumah, tanpa harus datang ke pondok.</p>
+    <div class="portal-grid">
+      <div class="portal-item"><strong>Perkembangan Hafalan</strong><small>Setoran dan capaian hafalan Al-Quran santri.</small></div>
+      <div class="portal-item"><strong>Akademik &amp; Akhlak</strong><small>Hasil belajar, kedisiplinan, dan catatan wali kelas.</small></div>
+      <div class="portal-item"><strong>Kegiatan &amp; Pengumuman</strong><small>Agenda santri dan informasi resmi dari pondok.</small></div>
+      <div class="portal-item"><strong>Kesehatan &amp; Prestasi</strong><small>Catatan kesehatan dan capaian prestasi santri.</small></div>
+      <div class="portal-item"><strong>Tagihan SPP</strong><small>Tagihan SPP, jatuh tempo, dan riwayat pembayaran.</small></div>
+      <div class="portal-item"><strong>Profil Santri</strong><small>Data santri dan orang tua/wali yang terdaftar.</small></div>
     </div>
+    <p class="portal-note">Setiap orang tua hanya dapat melihat data anaknya sendiri. Akun portal diberikan sesudah santri diterima, melalui undangan resmi dari ma'had.</p>
+    <a class="portal-cta" href="https://almadinah-desk.pages.dev" target="_blank" rel="noopener noreferrer">
+      <span>Masuk Portal Orang Tua</span>
+      <span aria-hidden="true">↗</span>
+    </a>
   </section>
 
   <!-- 8. Black Card: Belajar di Al-Madinah -->
@@ -1629,6 +1655,8 @@
       <img src="aset/asrama-santri.jpg" alt="Lingkungan Ma'had Al-Madinah Pontianak" onerror="this.style.display='none'" />
     </div>
   </section>
+
+
 
   <!-- 9. Pendaftaran Santri Baru & Cek Status -->
   <div class="psb-grid">
@@ -1873,6 +1901,7 @@
         { label: 'Cerita Santri', href: '#cerita' },
         { label: 'Pendaftaran Santri Baru (PSB)', href: '#daftar' },
         { label: 'Cek Status Pendaftaran', href: '#cek-status' },
+        { label: 'Portal Orang Tua — Perkembangan & Tagihan SPP', href: '#portal' },
         { label: 'Arsip Tahun Ajaran', href: '#arsip' },
         { label: 'Hubungi Kami & Alamat Ma\'had', href: '#footer' }
       ];
@@ -2128,17 +2157,6 @@
         });
       });
 
-      // 7. Jalur Masa Depan -> scroll to PSB
-      document.getElementById('citaCitaSelect').addEventListener('change', (e) => {
-        if (e.target.value) {
-          const daftar = document.getElementById('daftar');
-          if (window.__almadinahLenis) {
-            window.__almadinahLenis.scrollTo(daftar, { offset: -84, duration: 1.25 });
-          } else {
-            daftar.scrollIntoView({ behavior: 'smooth' });
-          }
-        }
-      });
 
       // 9. Explicit Turnstile Widgets & API Forms
       let tokenDaftar = '';
@@ -2283,10 +2301,11 @@
           ['.quote-text', 'left', 0],
           ['.program-item', 'alternate', 70],
           ['.cerita-card', 'pop', 110],
-          ['.select-pill-wrap', 'pop', 0],
           ['.field-group', 'up', 70],
           ['.outline-pill-btn', 'pop', 0],
-          ['.accordion-item', 'left', 80]
+          ['.accordion-item', 'left', 80],
+          ['.portal-item', 'alternate', 80],
+          ['.portal-cta', 'pop', 0]
         ];
         const revealEls = [];
         revealPlan.forEach(([selector, variant, stagger]) => {
@@ -2347,7 +2366,7 @@
         onScrollFx();
 
         // Ripple pada semua tombol/klik utama
-        document.querySelectorAll('button, .outline-pill-btn, .accordion-trigger, .lihat-semua')
+        document.querySelectorAll('button, .outline-pill-btn, .accordion-trigger, .lihat-semua, .portal-cta')
           .forEach((el) => {
             el.classList.add('ripple-host');
             el.addEventListener('pointerdown', (e) => {
