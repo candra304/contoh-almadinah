@@ -959,7 +959,7 @@
 
     /* Efek scroll terlihat jelas — mesin sendiri, tanpa CDN */
     .site-header { transition: box-shadow 0.45s ease, transform 0.45s var(--ease-smooth); }
-    .site-header.scrolled { box-shadow: 0 14px 34px rgba(0,0,0,0.22); transform: scale(0.985); }
+    .site-header.scrolled { box-shadow: 0 14px 34px rgba(0,0,0,0.22); transform: scale(0.965); }
     .scroll-progress {
       position: absolute; left: 10px; right: 10px; bottom: 4px; height: 3px;
       border-radius: 99px; background: rgba(0,0,0,0.16); overflow: hidden; pointer-events: none;
@@ -968,11 +968,11 @@
       display: block; height: 100%; background: var(--black); border-radius: 99px;
       transform: scaleX(0); transform-origin: left center;
     }
-    .reveal { opacity: 0; transform: translateY(52px) scale(0.965); transition: opacity 0.75s ease, transform 0.95s var(--ease-smooth), clip-path 0.95s var(--ease-smooth); will-change: transform, opacity; }
+    .reveal { opacity: 0; transform: translateY(52px) scale(0.965); transition: opacity 0.85s ease, transform 1.1s var(--ease-smooth), clip-path 1.1s var(--ease-smooth); will-change: transform, opacity; }
     .reveal[data-reveal="left"] { transform: translateX(-52px); }
     .reveal[data-reveal="right"] { transform: translateX(52px); }
     .reveal[data-reveal="pop"] { transform: translateY(34px) scale(0.88); }
-    .reveal[data-reveal="clip"] { transform: none; clip-path: inset(0 0 100% 0 round 8px); }
+    .reveal[data-reveal="clip"] { transform: scale(0.94); clip-path: inset(10% 6% 10% 6% round 14px); }
     .reveal.in { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 0 0% 0 round 8px); }
     .footer-wordmark { will-change: transform; }
     .marquee-wrap { will-change: transform; }
@@ -980,8 +980,8 @@
     .ripple-host { position: relative; overflow: hidden; }
     .ripple-ink {
       position: absolute; border-radius: 50%; pointer-events: none;
-      background: currentColor; opacity: 0.28; transform: scale(0);
-      animation: rippleGo 0.65s var(--ease-smooth) forwards;
+      background: currentColor; opacity: 0.45; transform: scale(0);
+      animation: rippleGo 0.85s var(--ease-smooth) forwards;
     }
     @keyframes rippleGo { to { transform: scale(1); opacity: 0; } }
 
@@ -2325,14 +2325,14 @@
               entry.target.classList.remove('in');
             }
           });
-        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        }, { threshold: 0.18, rootMargin: '0px 0px -16% 0px' });
         revealEls.forEach((el) => revealIO.observe(el));
 
         const header = document.querySelector('.site-header');
         const progressBar = document.querySelector('.scroll-progress i');
         const wordmark = document.querySelector('.footer-wordmark');
         const marquee = document.querySelector('.marquee-wrap');
-        const parallaxImgs = document.querySelectorAll('.sorotan-slide img, .cerita-photo img');
+        const parallaxImgs = document.querySelectorAll('.sorotan-slide img, .cerita-photo img, .belajar-photo img');
         let lastY = window.scrollY;
         let skew = 0;
         let scrollTicking = false;
@@ -2378,7 +2378,7 @@
               ink.style.left = (e.clientX - r.left - size / 2) + 'px';
               ink.style.top = (e.clientY - r.top - size / 2) + 'px';
               el.appendChild(ink);
-              setTimeout(() => ink.remove(), 700);
+              setTimeout(() => ink.remove(), 900);
             });
           });
       }
