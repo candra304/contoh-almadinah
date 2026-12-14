@@ -864,7 +864,8 @@
     }
 
     .marquee-wrap {
-      overflow: hidden;
+      overflow-x: auto;
+      scrollbar-width: none;
       width: 100%;
       padding: 10px 0 6px;
     }
@@ -873,7 +874,6 @@
       display: flex;
       width: max-content;
       gap: 38px;
-      animation: arsipScroll 38s linear infinite;
     }
 
     .arsip-year {
@@ -1871,12 +1871,8 @@
       // 1. Header title crossfade
       const t1 = document.getElementById('hdrTitle1');
       const t2 = document.getElementById('hdrTitle2');
-      let showFirst = true;
-      setInterval(() => {
-        showFirst = !showFirst;
-        t1.classList.toggle('active', showFirst);
-        t2.classList.toggle('active', !showFirst);
-      }, 3600);
+      t1.classList.add('active');
+      t2.classList.remove('active');
 
       // Menu & Search Overlays
       const menuOverlay = document.getElementById('menuOverlay');
@@ -1990,11 +1986,6 @@
               velY *= 0.955;
               if (posX <= BOUNDS.minX || posX >= BOUNDS.maxX) velX = 0;
               if (posY <= BOUNDS.minY || posY >= BOUNDS.maxY) velY = 0;
-            } else {
-              const targetX = -63 + Math.sin(now * 0.00016) * 63;
-              const targetY = -30 + Math.cos(now * 0.00011) * 30;
-              posX += (targetX - posX) * 0.024;
-              posY += (targetY - posY) * 0.018;
             }
             applyHero();
           }
@@ -2139,18 +2130,8 @@
         sorotanDots.forEach((d, i) => d.classList.toggle('active', i === idx));
       }
 
-      let sorotanTimer = setInterval(() => {
-        setSorotan((sorotanIdx + 1) % sorotanSlides.length);
-      }, 4000);
-
       sorotanDots.forEach((dot) => {
-        dot.addEventListener('click', () => {
-          setSorotan(Number(dot.dataset.idx));
-          clearInterval(sorotanTimer);
-          sorotanTimer = setInterval(() => {
-            setSorotan((sorotanIdx + 1) % sorotanSlides.length);
-          }, 4000);
-        });
+        dot.addEventListener('click', () => setSorotan(Number(dot.dataset.idx)));
       });
 
       // 5. Program Pendidikan 3-Tab Slider
