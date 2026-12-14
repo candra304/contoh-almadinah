@@ -1611,7 +1611,7 @@
       <span class="section-label"><span class="dot dot-black"></span> Portal Orang Tua</span>
     </div>
     <h2 class="serif-h2">Pantau perkembangan anak selama di pondok.</h2>
-    <p class="portal-lead">Orang tua/wali santri mendapat akun Portal Orang Tua di Desk Al-Madinah untuk mengikuti perkembangan anak dan tagihan SPP dari rumah, tanpa harus datang ke pondok.</p>
+    <p class="portal-lead">Sesudah santri diterima, orang tua/wali akan mendapat akses Portal Orang Tua melalui web/desk khusus untuk mengikuti perkembangan anak dan tagihan SPP dari rumah, tanpa harus datang ke pondok.</p>
     <div class="portal-grid">
       <div class="portal-item"><strong>Perkembangan Hafalan</strong><small>Setoran dan capaian hafalan Al-Quran santri.</small></div>
       <div class="portal-item"><strong>Akademik &amp; Akhlak</strong><small>Hasil belajar, kedisiplinan, dan catatan wali kelas.</small></div>
@@ -1620,11 +1620,7 @@
       <div class="portal-item"><strong>Tagihan SPP</strong><small>Tagihan SPP, jatuh tempo, dan riwayat pembayaran.</small></div>
       <div class="portal-item"><strong>Profil Santri</strong><small>Data santri dan orang tua/wali yang terdaftar.</small></div>
     </div>
-    <p class="portal-note">Setiap orang tua hanya dapat melihat data anaknya sendiri. Akun portal diberikan sesudah santri diterima, melalui undangan resmi dari ma'had.</p>
-    <a class="portal-cta" href="https://almadinah-desk.pages.dev" target="_blank" rel="noopener noreferrer">
-      <span>Masuk Portal Orang Tua</span>
-      <span aria-hidden="true">↗</span>
-    </a>
+    <p class="portal-note">Bagian ini hanya informasi. Portalnya sendiri tidak dibuka dari website ini: sesudah santri mendaftar dan diterima, orang tua akan diberi akses web/desk khusus Portal Orang Tua oleh ma'had. Setiap orang tua hanya dapat melihat data anaknya sendiri.</p>
   </section>
 
   <!-- 8. Black Card: Belajar di Al-Madinah -->
@@ -2305,7 +2301,6 @@
           ['.outline-pill-btn', 'pop', 0],
           ['.accordion-item', 'left', 80],
           ['.portal-item', 'alternate', 80],
-          ['.portal-cta', 'pop', 0]
         ];
         const revealEls = [];
         revealPlan.forEach(([selector, variant, stagger]) => {
@@ -2366,7 +2361,7 @@
         onScrollFx();
 
         // Ripple pada semua tombol/klik utama
-        document.querySelectorAll('button, .outline-pill-btn, .accordion-trigger, .lihat-semua, .portal-cta')
+        document.querySelectorAll('button, .outline-pill-btn, .accordion-trigger, .lihat-semua')
           .forEach((el) => {
             el.classList.add('ripple-host');
             el.addEventListener('pointerdown', (e) => {
