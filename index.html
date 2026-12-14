@@ -32,7 +32,6 @@
       --radius: 8px;
       --radius-sm: 6px;
       --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-spring: cubic-bezier(0.34, 1.18, 0.64, 1);
       --motion-fast: 0.3s;
     }
 
@@ -46,6 +45,7 @@
 
     html {
       scroll-behavior: auto;
+      overscroll-behavior-y: none;
       background-color: var(--off-white);
       color: var(--black);
       font-family: 'Public Sans', sans-serif;
@@ -992,7 +992,7 @@
 
     /* Motion Smooth — semua aksi: transform + opacity (GPU), satu easing */
     [id] { scroll-margin-top: 84px; }
-    .menu-grid-btn span { transition: transform 0.5s var(--ease-spring); will-change: transform; }
+    .menu-grid-btn span { transition: transform 0.5s var(--ease-smooth); will-change: transform; }
     .menu-grid-btn:hover span:nth-child(1) { transform: translate(-1px, -1px); }
     .menu-grid-btn:hover span:nth-child(2) { transform: translate(1px, -1px); }
     .menu-grid-btn:hover span:nth-child(3) { transform: translate(-1px, 1px); }
@@ -1010,7 +1010,7 @@
     button:active, .outline-pill-btn:active, .search-result-item:active { transform: scale(0.98); transition-duration: 0.12s; }
     .accordion-trigger:active { transform: scale(0.99); }
 
-    .header-icon-btn svg { transition: transform 0.5s var(--ease-spring); }
+    .header-icon-btn svg { transition: transform 0.5s var(--ease-smooth); }
     .header-icon-btn:hover svg { transform: rotate(-10deg) scale(1.1); }
     .header-icon-btn:active svg { transform: rotate(8deg) scale(0.88); }
 
@@ -1112,10 +1112,10 @@
       transform: translateY(-2px);
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.16);
     }
-    .select-dot-indicator { transition: transform 0.5s var(--ease-spring); }
+    .select-dot-indicator { transition: transform 0.5s var(--ease-smooth); }
     .select-pill-wrap:focus-within .select-dot-indicator { transform: scale(1.4); }
 
-    .dot { transition: transform 0.45s var(--ease-spring), background-color 0.3s ease; }
+    .dot { transition: transform 0.45s var(--ease-smooth), background-color 0.3s ease; }
     .outline-pill-btn:hover { transform: translateY(-2px); }
     .outline-pill-btn:hover .dot { transform: translateX(4px) scale(1.25); }
     .lihat-semua { display: inline-block; }
@@ -1131,7 +1131,7 @@
     .submit-black-btn:hover:not(:disabled) { transform: translateY(-2px); }
     .form-feedback.show { animation: riseIn 0.55s var(--ease-smooth) both; }
 
-    .accordion-plus { transition: transform 0.55s var(--ease-spring); }
+    .accordion-plus { transition: transform 0.55s var(--ease-smooth); }
     .accordion-content {
       display: block;
       max-height: 0;
@@ -1988,8 +1988,8 @@
               posY += velY;
               velX *= 0.955;
               velY *= 0.955;
-              if (posX <= BOUNDS.minX || posX >= BOUNDS.maxX) velX *= -0.35;
-              if (posY <= BOUNDS.minY || posY >= BOUNDS.maxY) velY *= -0.35;
+              if (posX <= BOUNDS.minX || posX >= BOUNDS.maxX) velX = 0;
+              if (posY <= BOUNDS.minY || posY >= BOUNDS.maxY) velY = 0;
             } else {
               const targetX = -63 + Math.sin(now * 0.00016) * 63;
               const targetY = -30 + Math.cos(now * 0.00011) * 30;
