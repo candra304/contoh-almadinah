@@ -502,7 +502,8 @@
     .program-slider {
       display: flex;
       overflow-x: auto;
-      scroll-snap-type: x proximity;
+      scroll-snap-type: none;
+      scroll-behavior: auto;
       gap: 0;
       scrollbar-width: none;
       overscroll-behavior-x: contain;
@@ -979,6 +980,7 @@
     .reveal[data-reveal="clip"] { transform: scale(0.97); clip-path: inset(7% 4% 7% 4% round 14px); }
     .reveal.in { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 0 0% 0 round 8px); }
     .reveal:not(.in) { transition-delay: var(--rd, 0ms); }
+    #program .reveal { transform: none; transition: opacity 0.6s ease; }
     .footer-wordmark { will-change: transform; }
     .marquee-wrap { will-change: transform; }
     /* Ripple klik */
@@ -1092,14 +1094,12 @@
     }
     .sorotan-dot.active { width: 22px; border-radius: 999px; }
 
-    .program-slider, .cerita-track {
+    .cerita-track {
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-x: contain;
     }
-    .program-tab-btn.active { transform: scale(1.06); }
-    .program-item { transition: transform 0.45s var(--ease-smooth), opacity 0.35s ease; }
-    .program-item:hover { transform: translateX(5px); }
+    .program-item { transition: opacity 0.5s ease, background-color 0.45s ease, color 0.45s ease; }
     .cerita-card { transition: transform 0.55s var(--ease-smooth); -webkit-tap-highlight-color: transparent; }
     .cerita-card:active { transform: scale(0.985); }
     .cerita-photo img { transition: transform 0.9s var(--ease-smooth); }
@@ -1203,7 +1203,7 @@
       transform: translateX(5px);
     }
     .program-item.katalog-highlight small { color: rgba(0, 0, 0, 0.65); }
-    .program-item { transition: transform 0.45s var(--ease-smooth), opacity 0.35s ease, background-color 0.45s ease, box-shadow 0.45s ease; }
+    .program-item { transition: opacity 0.5s ease, background-color 0.45s ease, color 0.45s ease; }
 
 
     /* Portal Orang Tua */
@@ -2316,7 +2316,7 @@
           ['.submit-black-btn', 'pop', 0],
           ['.sorotan-stage', 'clip', 0],
           ['.quote-text', 'left', 0],
-          ['.program-item', 'alternate', 45],
+          ['.program-item', 'fade', 45],
           ['.cerita-card', 'pop', 70],
           ['.field-group', 'alternate', 55],
           ['.outline-pill-btn', 'pop', 0],
