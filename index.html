@@ -303,10 +303,9 @@
     /* 2. Hero Draggable Masonry Collage */
     .hero-collage-wrap {
       position: relative;
-      height: calc(100dvh - 88px);
-      min-height: 540px;
+      height: 410px;
       overflow: hidden;
-      margin-top: 14px;
+      margin-top: 0;
       cursor: grab;
       touch-action: none;
       user-select: none;
@@ -320,7 +319,7 @@
     .hero-canvas {
       position: absolute;
       top: -12px;
-      left: 14px;
+      left: 0;
       display: flex;
       gap: 10px;
       will-change: transform;
@@ -2050,7 +2049,7 @@
       };
       const applyHero = () => {
         clampHero();
-        heroCanvas.style.transform = `translate3d(${posX + (window.__heroScrollX || 0)}px, ${posY + (window.__heroParallaxY || 0)}px, 0) scale(1.45)`;
+        heroCanvas.style.transform = `translate3d(${posX + (window.__heroScrollX || 0)}px, ${posY + (window.__heroParallaxY || 0)}px, 0)`;
       };
       applyHero();
       window.__applyHero = applyHero;
@@ -2509,7 +2508,7 @@
         const marquee = document.querySelector('.marquee-wrap');
         const parallaxImgs = document.querySelectorAll('.sorotan-slide img, .cerita-photo img, .belajar-photo img');
         let lastY = window.scrollY;
-        const fx = { skew: 0, skewTarget: 0, hero: 0, heroTarget: 0, heroX: 20, heroXTarget: 20, word: -70, wordTarget: -70 };
+        const fx = { skew: 0, skewTarget: 0, hero: 0, heroTarget: 0, heroX: 10, heroXTarget: 10, word: -70, wordTarget: -70 };
         let fxRunning = false;
         const fxTick = () => {
           let settled = true;
@@ -2541,7 +2540,7 @@
           if (header) header.classList.toggle('scrolled', y > 24);
           fx.heroTarget = Math.min(70, y * 0.12);
           // Scroll menyapu hero ke samping: semua galeri kiri-kanan tampil
-          fx.heroXTarget = 20 - 370 * Math.min(1, y / 650);
+          fx.heroXTarget = 10 - 150 * Math.min(1, y / 650);
           const velocity = y - lastY;
           lastY = y;
           fx.skewTarget = Math.max(-2.5, Math.min(2.5, velocity * 0.035));
