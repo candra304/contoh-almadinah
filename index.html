@@ -31,6 +31,9 @@
       --inset: 14px;
       --radius: 8px;
       --radius-sm: 6px;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+      --motion-fast: 0.35s;
     }
 
     *,
@@ -188,14 +191,27 @@
       opacity: 1;
     }
 
-    .menu-dot-btn {
+    .menu-grid-btn {
       width: 24px;
       height: 24px;
-      border-radius: 50%;
-      background: var(--black);
+      padding: 0;
+      background: transparent;
       border: none;
       cursor: pointer;
       flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+
+    .menu-grid-btn span {
+      display: block;
+      background: var(--black);
+    }
+
+    .menu-grid-btn:focus-visible {
+      outline: 2px solid var(--black);
+      outline-offset: 3px;
     }
 
     /* Menu & Search Overlays */
@@ -940,6 +956,212 @@
       user-select: none;
     }
 
+
+    /* Motion Smooth — semua aksi: transform + opacity (GPU), satu easing */
+    [id] { scroll-margin-top: 84px; }
+    .menu-grid-btn span { transition: transform 0.5s var(--ease-spring); will-change: transform; }
+    .menu-grid-btn:hover span:nth-child(1) { transform: translate(-1px, -1px); }
+    .menu-grid-btn:hover span:nth-child(2) { transform: translate(1px, -1px); }
+    .menu-grid-btn:hover span:nth-child(3) { transform: translate(-1px, 1px); }
+    .menu-grid-btn:hover span:nth-child(4) { transform: translate(1px, 1px); }
+    .menu-grid-btn:active span { transform: scale(0.72); }
+    .menu-grid-btn:active span:nth-child(2) { transition-delay: 0.03s; }
+    .menu-grid-btn:active span:nth-child(3) { transition-delay: 0.06s; }
+    .menu-grid-btn:active span:nth-child(4) { transition-delay: 0.09s; }
+
+    button, .outline-pill-btn, .search-result-item, .lihat-semua {
+      -webkit-tap-highlight-color: transparent;
+      transition: transform var(--motion-fast) var(--ease-smooth), opacity var(--motion-fast) ease,
+        background-color var(--motion-fast) ease, color var(--motion-fast) ease, border-color var(--motion-fast) ease;
+    }
+    button:active, .outline-pill-btn:active, .search-result-item:active { transform: scale(0.965); }
+    .accordion-trigger:active { transform: scale(0.99); }
+
+    .header-icon-btn svg { transition: transform 0.5s var(--ease-spring); }
+    .header-icon-btn:hover svg { transform: rotate(-10deg) scale(1.1); }
+    .header-icon-btn:active svg { transform: rotate(8deg) scale(0.88); }
+
+    .header-title-item {
+      transform: translateY(9px);
+      transition: opacity 0.6s ease, transform 0.6s var(--ease-smooth);
+    }
+    .header-title-item.active { transform: translateY(0); }
+
+    .overlay-panel {
+      display: flex;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(26px);
+      transition: opacity 0.45s ease, transform 0.65s var(--ease-smooth), visibility 0s linear 0.65s;
+    }
+    .overlay-panel.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition: opacity 0.45s ease, transform 0.65s var(--ease-smooth), visibility 0s;
+    }
+    .overlay-panel > * {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.65s var(--ease-smooth);
+    }
+    .overlay-panel.open > * { opacity: 1; transform: translateY(0); }
+    .overlay-panel.open > *:nth-child(1) { transition-delay: 0.06s; }
+    .overlay-panel.open > *:nth-child(2) { transition-delay: 0.14s; }
+    .overlay-panel.open > *:nth-child(3) { transition-delay: 0.22s; }
+    .menu-links li {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s ease, transform 0.6s var(--ease-smooth);
+    }
+    .overlay-panel.open .menu-links li { opacity: 1; transform: translateY(0); }
+    .overlay-panel.open .menu-links li:nth-child(1) { transition-delay: 0.14s; }
+    .overlay-panel.open .menu-links li:nth-child(2) { transition-delay: 0.2s; }
+    .overlay-panel.open .menu-links li:nth-child(3) { transition-delay: 0.26s; }
+    .overlay-panel.open .menu-links li:nth-child(4) { transition-delay: 0.32s; }
+    .overlay-panel.open .menu-links li:nth-child(5) { transition-delay: 0.38s; }
+    .menu-links a { transition: transform var(--motion-fast) var(--ease-smooth), opacity var(--motion-fast) ease; }
+    .menu-links a:hover, .menu-links a:active { transform: translateX(7px); opacity: 0.72; }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .search-result-item { animation: riseIn 0.5s var(--ease-smooth) both; }
+    .search-result-item:nth-child(2) { animation-delay: 0.05s; }
+    .search-result-item:nth-child(3) { animation-delay: 0.1s; }
+    .search-result-item:nth-child(4) { animation-delay: 0.15s; }
+    .search-result-item:nth-child(5) { animation-delay: 0.2s; }
+    .search-result-item:nth-child(6) { animation-delay: 0.25s; }
+    .search-result-item:nth-child(7) { animation-delay: 0.3s; }
+    .search-result-item:hover { transform: translateX(4px); }
+
+    .hero-tile { display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .hero-tile img { transition: transform 0.9s var(--ease-smooth); }
+    .hero-tile:hover img, .hero-tile.touched img { transform: scale(1.07); }
+    .hero-tile-label {
+      transform: translateY(6px);
+      transition: opacity 0.45s ease, transform 0.45s var(--ease-smooth);
+    }
+    .hero-tile:hover .hero-tile-label, .hero-tile.touched .hero-tile-label { transform: translateY(0); }
+
+    .sorotan-slide {
+      transform: translateX(22px) scale(0.985);
+      transition: opacity 0.75s ease, transform 0.85s var(--ease-smooth);
+    }
+    .sorotan-slide.active { transform: translateX(0) scale(1); }
+    .sorotan-img-wrap img { transition: transform 1.4s var(--ease-smooth); }
+    .sorotan-slide.active .sorotan-img-wrap img { transform: scale(1.045); }
+    .sorotan-dot {
+      transition: width 0.45s var(--ease-smooth), background-color 0.35s ease, transform var(--motion-fast) var(--ease-smooth);
+    }
+    .sorotan-dot.active { width: 22px; border-radius: 999px; }
+
+    .program-slider, .cerita-track {
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+    .program-tab-btn.active { transform: scale(1.06); }
+    .program-item { transition: transform 0.45s var(--ease-smooth), opacity 0.35s ease; }
+    .program-item:hover { transform: translateX(5px); }
+    .cerita-card { transition: transform 0.55s var(--ease-smooth); -webkit-tap-highlight-color: transparent; }
+    .cerita-card:active { transform: scale(0.985); }
+    .cerita-photo img { transition: transform 0.9s var(--ease-smooth); }
+    .cerita-card:hover .cerita-photo img { transform: scale(1.05); }
+
+    .select-pill-wrap {
+      transition: transform 0.45s var(--ease-smooth), box-shadow 0.45s ease;
+    }
+    .select-pill-wrap:focus-within {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.16);
+    }
+    .select-dot-indicator { transition: transform 0.5s var(--ease-spring); }
+    .select-pill-wrap:focus-within .select-dot-indicator { transform: scale(1.4); }
+
+    .dot { transition: transform 0.45s var(--ease-spring), background-color 0.3s ease; }
+    .outline-pill-btn:hover { transform: translateY(-2px); }
+    .outline-pill-btn:hover .dot { transform: translateX(4px) scale(1.25); }
+    .lihat-semua { display: inline-block; }
+    .lihat-semua:hover { opacity: 1; transform: translateX(3px); }
+
+    .field-input, .search-box {
+      transition: border-color 0.35s ease, transform 0.45s var(--ease-smooth), box-shadow 0.45s ease;
+    }
+    .field-input:focus, .search-box:focus {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+    }
+    .submit-black-btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .form-feedback.show { animation: riseIn 0.55s var(--ease-smooth) both; }
+
+    .accordion-plus { transition: transform 0.55s var(--ease-spring); }
+    .accordion-content {
+      display: block;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      padding-bottom: 0;
+      transform: translateY(-6px);
+      transition: max-height 0.6s var(--ease-smooth), opacity 0.45s ease,
+        padding-bottom 0.6s var(--ease-smooth), transform 0.55s var(--ease-smooth);
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 220px;
+      opacity: 1;
+      padding-bottom: 16px;
+      transform: translateY(0);
+    }
+
+    .marquee-track { will-change: transform; }
+    .marquee-wrap:hover .marquee-track, .marquee-wrap:active .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+
+    .accordion-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .accordion-trigger--split { width: auto; flex: 1; }
+    .accordion-plus-link {
+      padding: 16px 0 16px 28px;
+      line-height: 1;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .accordion-plus-link .accordion-plus { display: inline-block; }
+    .accordion-plus-link:hover .accordion-plus,
+    .accordion-plus-link:active .accordion-plus { transform: rotate(45deg) scale(1.15); }
+    .accordion-item.open .accordion-plus-link .accordion-plus { transform: none; }
+    .accordion-item.open .accordion-plus-link:hover .accordion-plus { transform: rotate(45deg) scale(1.15); }
+    .map-address-link { text-decoration: underline; text-underline-offset: 3px; }
+    .map-open-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      border: 1px solid var(--black);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 500;
+      transition: transform var(--motion-fast) var(--ease-smooth), background-color var(--motion-fast) ease, color var(--motion-fast) ease;
+    }
+    .map-open-link:hover { background: var(--black); color: var(--off-white); transform: translateY(-2px); }
+    .map-open-link:active { transform: scale(0.965); }
+
     /* Desktop Enhancements */
     @media (min-width: 768px) {
       .hero-collage-wrap {
@@ -992,7 +1214,7 @@
       <span class="header-title-item" id="hdrTitle2">Pendaftaran Dibuka</span>
     </div>
 
-    <button class="menu-dot-btn" id="openMenuBtn" aria-label="Buka menu navigasi"></button>
+    <button class="menu-grid-btn" id="openMenuBtn" aria-label="Buka menu navigasi"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
   </header>
 
   <!-- Menu Overlay -->
@@ -1029,73 +1251,73 @@
     <div class="hero-canvas" id="heroCanvas">
       <!-- Column 1 -->
       <div class="hero-col">
-        <div class="hero-tile" style="height: 165px;">
+        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Tahfidzul Quran" style="height: 165px;">
           <img src="aset/halaqah-tahfidz.jpg" alt="Tahfidzul Quran" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Tahfidzul Quran</span>
           <span class="hero-sample-tag">Gambar contoh</span>
-        </div>
-        <div class="hero-tile" style="height: 135px;">
+        </a>
+        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Bahasa Arab" style="height: 135px;">
           <img src="aset/kelas-bahasa-arab.jpg" alt="Bahasa Arab" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Bahasa Arab</span>
           <span class="hero-sample-tag">Gambar contoh</span>
-        </div>
-        <div class="hero-tile" style="height: 170px;">
+        </a>
+        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Halaqah" style="height: 170px;">
           <img src="aset/masjid-ibadah.jpg" alt="Halaqah" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Halaqah</span>
           <span class="hero-sample-tag">Gambar contoh</span>
-        </div>
+        </a>
       </div>
 
       <!-- Column 2 -->
       <div class="hero-col">
-        <div class="hero-tile" style="height: 140px;">
+        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: SMP Boarding" style="height: 140px;">
           <img src="aset/asrama-santri.jpg" alt="SMP Boarding" onerror="this.style.display='none'" />
           <span class="hero-tile-label">SMP Boarding</span>
           <span class="hero-sample-tag">Gambar contoh</span>
-        </div>
-        <div class="hero-tile" style="height: 185px;">
+        </a>
+        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Muhadatsah" style="height: 185px;">
           <img src="aset/kegiatan-bersama.jpg" alt="Muhadatsah" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Muhadatsah</span>
           <span class="hero-sample-tag">Gambar contoh</span>
-        </div>
-        <div class="hero-tile" style="height: 145px;">
+        </a>
+        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: SMA Full Day" style="height: 145px;">
           <img src="aset/wisuda-tahfidz.jpg" alt="SMA Full Day" onerror="this.style.display='none'" />
           <span class="hero-tile-label">SMA Full Day</span>
           <span class="hero-sample-tag">Gambar contoh</span>
-        </div>
+        </a>
       </div>
 
       <!-- Column 3 -->
       <div class="hero-col">
-        <div class="hero-tile" style="height: 180px;">
+        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Tahfidzul Quran" style="height: 180px;">
           <img src="aset/kelas-bahasa-arab.jpg" alt="Tahfidz" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Tahfidzul Quran</span>
           <span class="hero-sample-tag">Gambar contoh</span>
-        </div>
-        <div class="hero-tile" style="height: 130px;">
+        </a>
+        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Kajian Kitab" style="height: 130px;">
           <img src="aset/masjid-ibadah.jpg" alt="Kajian Kitab" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Kajian Kitab</span>
           <span class="hero-sample-tag">Gambar contoh</span>
-        </div>
-        <div class="hero-tile" style="height: 165px;">
+        </a>
+        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Kegiatan Santri" style="height: 165px;">
           <img src="aset/halaqah-tahfidz.jpg" alt="Kegiatan Santri" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Kegiatan Santri</span>
           <span class="hero-sample-tag">Gambar contoh</span>
-        </div>
+        </a>
       </div>
 
       <!-- Column 4 (overflowing right) -->
       <div class="hero-col">
-        <div class="hero-tile" style="height: 155px;">
+        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Boarding" style="height: 155px;">
           <img src="aset/kegiatan-bersama.jpg" alt="Boarding" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Boarding</span>
           <span class="hero-sample-tag">Gambar contoh</span>
-        </div>
-        <div class="hero-tile" style="height: 175px;">
+        </a>
+        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Full Day" style="height: 175px;">
           <img src="aset/asrama-santri.jpg" alt="Full Day" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Full Day</span>
           <span class="hero-sample-tag">Gambar contoh</span>
-        </div>
+        </a>
       </div>
     </div>
   </section>
@@ -1531,13 +1753,18 @@
       </div>
 
       <div class="accordion-item">
-        <button class="accordion-trigger" type="button">
-          <span>Kunjungi Ma'had</span>
-          <span class="accordion-plus">+</span>
-        </button>
+        <div class="accordion-head">
+          <button class="accordion-trigger accordion-trigger--split" type="button">
+            <span>Kunjungi Ma'had</span>
+          </button>
+          <a class="accordion-plus-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ma%27had+Al-Madinah+Pontianak%2C+Jl.+Danau+Sentarum+Gg.+Danau+Indah+No.+1A%2C+Sungai+Bangkong%2C+Pontianak+Kota" target="_blank" rel="noopener noreferrer" aria-label="Buka alamat Ma'had Al-Madinah di Google Maps">
+            <span class="accordion-plus">+</span>
+          </a>
+        </div>
         <div class="accordion-content">
           Ma'had Al-Madinah Pontianak.<br />
-          Alamat lengkap: [Alamat lengkap ma'had menyusul], Kota Pontianak, Kalimantan Barat.
+          <a class="map-address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ma%27had+Al-Madinah+Pontianak%2C+Jl.+Danau+Sentarum+Gg.+Danau+Indah+No.+1A%2C+Sungai+Bangkong%2C+Pontianak+Kota" target="_blank" rel="noopener noreferrer">Jl. Danau Sentarum, Gg. Danau Indah No. 1A, Sungai Bangkong, Pontianak Kota, Kota Pontianak, Kalimantan Barat 78116</a><br />
+          <a class="map-open-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ma%27had+Al-Madinah+Pontianak%2C+Jl.+Danau+Sentarum+Gg.+Danau+Indah+No.+1A%2C+Sungai+Bangkong%2C+Pontianak+Kota" target="_blank" rel="noopener noreferrer">Buka di Google Maps <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
@@ -1641,18 +1868,82 @@
         searchOverlay.setAttribute('aria-hidden', 'true');
       });
       searchInput.addEventListener('input', (e) => renderSearch(e.target.value));
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        [menuOverlay, searchOverlay].forEach((overlay) => {
+          overlay.classList.remove('open');
+          overlay.setAttribute('aria-hidden', 'true');
+        });
+      });
 
-      // 2. Hero Draggable Collage (Pointer Events, no auto-move)
+      // 2. Hero: gambar bergerak pelan sendiri, bisa digeser, ketuk menuju katalog
       const heroWrap = document.getElementById('heroCollage');
       const heroCanvas = document.getElementById('heroCanvas');
-      let posX = 0;
-      let posY = 0;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const BOUNDS = { minX: -150, maxX: 24, minY: -84, maxY: 24 };
+      let posX = -10;
+      let posY = -10;
+      let velX = 0;
+      let velY = 0;
       let startX = 0;
       let startY = 0;
+      let downX = 0;
+      let downY = 0;
+      let downT = 0;
+      let lastX = 0;
+      let lastY = 0;
+      let lastT = 0;
       let dragging = false;
+      let heroVisible = true;
+      let suppressClick = false;
+
+      const clampHero = () => {
+        posX = Math.max(BOUNDS.minX, Math.min(BOUNDS.maxX, posX));
+        posY = Math.max(BOUNDS.minY, Math.min(BOUNDS.maxY, posY));
+      };
+      const applyHero = () => {
+        clampHero();
+        heroCanvas.style.transform = `translate3d(${posX}px, ${posY}px, 0)`;
+      };
+      applyHero();
+
+      if (!reducedMotion) {
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((entries) => { heroVisible = entries[0].isIntersecting; })
+            .observe(heroWrap);
+        }
+        const driftHero = (now) => {
+          if (!dragging && heroVisible && !document.hidden) {
+            if (Math.abs(velX) > 0.03 || Math.abs(velY) > 0.03) {
+              posX += velX;
+              posY += velY;
+              velX *= 0.94;
+              velY *= 0.94;
+              if (posX <= BOUNDS.minX || posX >= BOUNDS.maxX) velX *= -0.35;
+              if (posY <= BOUNDS.minY || posY >= BOUNDS.maxY) velY *= -0.35;
+            } else {
+              const targetX = -63 + Math.sin(now * 0.00016) * 63;
+              const targetY = -30 + Math.cos(now * 0.00011) * 30;
+              posX += (targetX - posX) * 0.018;
+              posY += (targetY - posY) * 0.018;
+            }
+            applyHero();
+          }
+          requestAnimationFrame(driftHero);
+        };
+        requestAnimationFrame(driftHero);
+      }
 
       heroWrap.addEventListener('pointerdown', (e) => {
         dragging = true;
+        velX = 0;
+        velY = 0;
+        downX = e.clientX;
+        downY = e.clientY;
+        downT = performance.now();
+        lastX = posX;
+        lastY = posY;
+        lastT = downT;
         startX = e.clientX - posX;
         startY = e.clientY - posY;
         heroWrap.setPointerCapture(e.pointerId);
@@ -1660,11 +1951,17 @@
 
       heroWrap.addEventListener('pointermove', (e) => {
         if (!dragging) return;
-        const nextX = e.clientX - startX;
-        const nextY = e.clientY - startY;
-        posX = Math.max(-160, Math.min(40, nextX));
-        posY = Math.max(-110, Math.min(40, nextY));
-        heroCanvas.style.transform = `translate3d(${posX}px, ${posY}px, 0)`;
+        const now = performance.now();
+        const dt = Math.max(1, now - lastT);
+        posX = e.clientX - startX;
+        posY = e.clientY - startY;
+        clampHero();
+        velX = Math.max(-14, Math.min(14, ((posX - lastX) / dt) * 16));
+        velY = Math.max(-14, Math.min(14, ((posY - lastY) / dt) * 16));
+        lastX = posX;
+        lastY = posY;
+        lastT = now;
+        applyHero();
       });
 
       function stopDrag(e) {
@@ -1673,9 +1970,31 @@
         try {
           heroWrap.releasePointerCapture(e.pointerId);
         } catch (_) {}
+        const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+        const held = performance.now() - downT;
+        if (e.type === 'pointerup' && moved < 9 && held < 450) {
+          velX = 0;
+          velY = 0;
+          suppressClick = true;
+          const katalog = document.getElementById('program');
+          if (katalog) {
+            if (window.__almadinahLenis) {
+              window.__almadinahLenis.scrollTo(katalog, { offset: -84, duration: 1.25 });
+            } else {
+              katalog.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+            }
+          }
+        }
       }
       heroWrap.addEventListener('pointerup', stopDrag);
       heroWrap.addEventListener('pointercancel', stopDrag);
+      heroWrap.addEventListener('click', (e) => {
+        if (suppressClick) {
+          e.preventDefault();
+          e.stopPropagation();
+          suppressClick = false;
+        }
+      }, true);
 
       document.querySelectorAll('.hero-tile').forEach((tile) => {
         tile.addEventListener('pointerdown', () => {
@@ -1695,12 +2014,18 @@
         sorotanDots.forEach((d, i) => d.classList.toggle('active', i === idx));
       }
 
-      setInterval(() => {
+      let sorotanTimer = setInterval(() => {
         setSorotan((sorotanIdx + 1) % sorotanSlides.length);
       }, 4000);
 
       sorotanDots.forEach((dot) => {
-        dot.addEventListener('click', () => setSorotan(Number(dot.dataset.idx)));
+        dot.addEventListener('click', () => {
+          setSorotan(Number(dot.dataset.idx));
+          clearInterval(sorotanTimer);
+          sorotanTimer = setInterval(() => {
+            setSorotan((sorotanIdx + 1) % sorotanSlides.length);
+          }, 4000);
+        });
       });
 
       // 5. Program Pendidikan 3-Tab Slider
@@ -1727,7 +2052,12 @@
       // 7. Jalur Masa Depan -> scroll to PSB
       document.getElementById('citaCitaSelect').addEventListener('change', (e) => {
         if (e.target.value) {
-          document.getElementById('daftar').scrollIntoView({ behavior: 'smooth' });
+          const daftar = document.getElementById('daftar');
+          if (window.__almadinahLenis) {
+            window.__almadinahLenis.scrollTo(daftar, { offset: -84, duration: 1.25 });
+          } else {
+            daftar.scrollIntoView({ behavior: 'smooth' });
+          }
         }
       });
 
@@ -1857,14 +2187,16 @@
 
       // 11. Footer Accordion
       document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+        trigger.setAttribute('aria-expanded', 'false');
         trigger.addEventListener('click', () => {
-          trigger.parentElement.classList.toggle('open');
+          const isOpen = trigger.closest('.accordion-item').classList.toggle('open');
+          trigger.setAttribute('aria-expanded', String(isOpen));
         });
       });
     })();
   </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
   <script>
@@ -1873,9 +2205,21 @@
     if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);}
     if(window.Lenis){
       var lenis=new Lenis({duration:1.15,smoothWheel:true,touchMultiplier:1.4});
+      window.__almadinahLenis=lenis;
       if(window.gsap){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);}
       else{var raf=function(t){lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);}
-      document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var el=document.querySelector(a.getAttribute('href'));if(el){e.preventDefault();lenis.scrollTo(el,{offset:0});}});
+      document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var el=document.querySelector(a.getAttribute('href'));if(el){e.preventDefault();lenis.scrollTo(el,{offset:-84,duration:1.25});}});
+    }
+    if(window.gsap&&window.ScrollTrigger){
+      gsap.from('.site-header',{y:-18,opacity:0,duration:0.85,ease:'power3.out',clearProps:'transform,opacity'});
+      gsap.from('.hero-tile',{y:22,opacity:0,scale:0.96,duration:0.9,ease:'power3.out',stagger:0.055,clearProps:'transform,opacity'});
+      gsap.utils.toArray('.card-section:not(.hero-black-card), .cerita-section, .site-footer').forEach(function(el){
+        gsap.from(el,{y:38,opacity:0,duration:0.95,ease:'power3.out',clearProps:'transform,opacity',
+          scrollTrigger:{trigger:el,start:'top 90%',once:true}});
+      });
+      gsap.from('.accordion-item',{y:18,opacity:0,duration:0.7,ease:'power3.out',stagger:0.07,clearProps:'transform,opacity',
+        scrollTrigger:{trigger:'.accordion-list',start:'top 92%',once:true}});
+      window.addEventListener('load',function(){ScrollTrigger.refresh();});
     }
   }catch(e){}})();
   </script>
