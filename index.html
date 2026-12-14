@@ -1162,6 +1162,15 @@
     .map-open-link:hover { background: var(--black); color: var(--off-white); transform: translateY(-2px); }
     .map-open-link:active { transform: scale(0.965); }
 
+
+    .program-item.katalog-highlight {
+      background: rgba(238, 253, 68, 0.18);
+      box-shadow: inset 0 0 0 1px var(--yellow);
+      border-radius: var(--radius-sm);
+      transform: translateX(5px);
+    }
+    .program-item { transition: transform 0.45s var(--ease-smooth), opacity 0.35s ease, background-color 0.45s ease, box-shadow 0.45s ease; }
+
     /* Desktop Enhancements */
     @media (min-width: 768px) {
       .hero-collage-wrap {
@@ -1251,17 +1260,17 @@
     <div class="hero-canvas" id="heroCanvas">
       <!-- Column 1 -->
       <div class="hero-col">
-        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Tahfidzul Quran" style="height: 165px;">
+        <a class="hero-tile" href="#katalog-tahfidzul-quran" data-katalog="tahfidzul-quran" aria-label="Lihat katalog: Tahfidzul Quran" style="height: 165px;">
           <img src="aset/halaqah-tahfidz.jpg" alt="Tahfidzul Quran" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Tahfidzul Quran</span>
           <span class="hero-sample-tag">Gambar contoh</span>
         </a>
-        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Bahasa Arab" style="height: 135px;">
+        <a class="hero-tile" href="#katalog-bahasa-arab" data-katalog="bahasa-arab" aria-label="Lihat katalog: Bahasa Arab" style="height: 135px;">
           <img src="aset/kelas-bahasa-arab.jpg" alt="Bahasa Arab" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Bahasa Arab</span>
           <span class="hero-sample-tag">Gambar contoh</span>
         </a>
-        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Halaqah" style="height: 170px;">
+        <a class="hero-tile" href="#katalog-halaqah-quran" data-katalog="halaqah-quran" aria-label="Lihat katalog: Halaqah" style="height: 170px;">
           <img src="aset/masjid-ibadah.jpg" alt="Halaqah" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Halaqah</span>
           <span class="hero-sample-tag">Gambar contoh</span>
@@ -1270,17 +1279,17 @@
 
       <!-- Column 2 -->
       <div class="hero-col">
-        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: SMP Boarding" style="height: 140px;">
+        <a class="hero-tile" href="#katalog-smp-islam" data-katalog="smp-islam" aria-label="Lihat katalog: SMP Boarding" style="height: 140px;">
           <img src="aset/asrama-santri.jpg" alt="SMP Boarding" onerror="this.style.display='none'" />
           <span class="hero-tile-label">SMP Boarding</span>
           <span class="hero-sample-tag">Gambar contoh</span>
         </a>
-        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Muhadatsah" style="height: 185px;">
+        <a class="hero-tile" href="#katalog-muhadatsah" data-katalog="muhadatsah" aria-label="Lihat katalog: Muhadatsah" style="height: 185px;">
           <img src="aset/kegiatan-bersama.jpg" alt="Muhadatsah" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Muhadatsah</span>
           <span class="hero-sample-tag">Gambar contoh</span>
         </a>
-        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: SMA Full Day" style="height: 145px;">
+        <a class="hero-tile" href="#katalog-sma-islam" data-katalog="sma-islam" aria-label="Lihat katalog: SMA Full Day" style="height: 145px;">
           <img src="aset/wisuda-tahfidz.jpg" alt="SMA Full Day" onerror="this.style.display='none'" />
           <span class="hero-tile-label">SMA Full Day</span>
           <span class="hero-sample-tag">Gambar contoh</span>
@@ -1289,17 +1298,17 @@
 
       <!-- Column 3 -->
       <div class="hero-col">
-        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Tahfidzul Quran" style="height: 180px;">
+        <a class="hero-tile" href="#katalog-tahfidzul-quran" data-katalog="tahfidzul-quran" aria-label="Lihat katalog: Tahfidzul Quran" style="height: 180px;">
           <img src="aset/kelas-bahasa-arab.jpg" alt="Tahfidz" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Tahfidzul Quran</span>
           <span class="hero-sample-tag">Gambar contoh</span>
         </a>
-        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Kajian Kitab" style="height: 130px;">
+        <a class="hero-tile" href="#katalog-kajian-kitab" data-katalog="kajian-kitab" aria-label="Lihat katalog: Kajian Kitab" style="height: 130px;">
           <img src="aset/masjid-ibadah.jpg" alt="Kajian Kitab" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Kajian Kitab</span>
           <span class="hero-sample-tag">Gambar contoh</span>
         </a>
-        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Kegiatan Santri" style="height: 165px;">
+        <a class="hero-tile" href="#cerita" data-katalog="cerita" aria-label="Lihat katalog: Kegiatan Santri" style="height: 165px;">
           <img src="aset/halaqah-tahfidz.jpg" alt="Kegiatan Santri" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Kegiatan Santri</span>
           <span class="hero-sample-tag">Gambar contoh</span>
@@ -1308,12 +1317,12 @@
 
       <!-- Column 4 (overflowing right) -->
       <div class="hero-col">
-        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Boarding" style="height: 155px;">
+        <a class="hero-tile" href="#katalog-boarding" data-katalog="boarding" aria-label="Lihat katalog: Boarding" style="height: 155px;">
           <img src="aset/kegiatan-bersama.jpg" alt="Boarding" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Boarding</span>
           <span class="hero-sample-tag">Gambar contoh</span>
         </a>
-        <a class="hero-tile" href="#program" aria-label="Lihat katalog program: Full Day" style="height: 175px;">
+        <a class="hero-tile" href="#katalog-full-day" data-katalog="full-day" aria-label="Lihat katalog: Full Day" style="height: 175px;">
           <img src="aset/asrama-santri.jpg" alt="Full Day" onerror="this.style.display='none'" />
           <span class="hero-tile-label">Full Day</span>
           <span class="hero-sample-tag">Gambar contoh</span>
@@ -1395,29 +1404,29 @@
       <!-- Tab 1 -->
       <div class="program-panel">
         <div class="program-col">
-          <div class="program-item">
+          <div class="program-item" id="katalog-tahfidzul-quran">
             <span>Tahfidzul Quran</span>
             <small>Halaqah &amp; setoran harian</small>
           </div>
-          <div class="program-item">
+          <div class="program-item" id="katalog-bahasa-arab">
             <span>Bahasa Arab</span>
             <small>Nahwu, Sharaf &amp; Muhadatsah</small>
           </div>
-          <div class="program-item">
+          <div class="program-item" id="katalog-smp-islam">
             <span>SMP Islam</span>
             <small>Kurikulum terpadu</small>
           </div>
         </div>
         <div class="program-col">
-          <div class="program-item">
+          <div class="program-item" id="katalog-sma-islam">
             <span>SMA Islam</span>
             <small>Persiapan studi lanjut</small>
           </div>
-          <div class="program-item">
+          <div class="program-item" id="katalog-full-day">
             <span>Full Day</span>
             <small>Pembelajaran pagi–sore</small>
           </div>
-          <div class="program-item">
+          <div class="program-item" id="katalog-boarding">
             <span>Boarding</span>
             <small>Pembinaan asrama 24 jam</small>
           </div>
@@ -1427,15 +1436,15 @@
       <!-- Tab 2 -->
       <div class="program-panel">
         <div class="program-col">
-          <div class="program-item">
+          <div class="program-item" id="katalog-halaqah-quran">
             <span>Halaqah Quran</span>
             <small>Bimbingan tahsin &amp; muraja'ah</small>
           </div>
-          <div class="program-item">
+          <div class="program-item" id="katalog-muhadatsah">
             <span>Muhadatsah</span>
             <small>Praktik percakapan harian</small>
           </div>
-          <div class="program-item">
+          <div class="program-item" id="katalog-kajian-kitab">
             <span>Kajian Kitab</span>
             <small>Aqidah, Fiqih &amp; Adab</small>
           </div>
@@ -1934,6 +1943,44 @@
         requestAnimationFrame(driftHero);
       }
 
+
+      // Ketuk gambar hero -> katalog sesuai gambar itu, itemnya disorot
+      let katalogHighlightTimer = null;
+      function goToKatalog(tile) {
+        const key = tile.dataset.katalog;
+        const scrollPageTo = (el) => {
+          if (!el) return;
+          if (window.__almadinahLenis) {
+            window.__almadinahLenis.scrollTo(el, { offset: -84, duration: 1.25 });
+          } else {
+            el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+          }
+        };
+        if (key === 'cerita') {
+          scrollPageTo(document.getElementById('cerita'));
+          return;
+        }
+        const item = document.getElementById('katalog-' + key);
+        const program = document.getElementById('program');
+        if (!item || !program) {
+          scrollPageTo(program);
+          return;
+        }
+        const panel = item.closest('.program-panel');
+        const slider = document.getElementById('programSlider');
+        if (panel && slider) {
+          const idx = Array.prototype.indexOf.call(slider.children, panel);
+          const panelWidth = panel.getBoundingClientRect().width + 16;
+          slider.scrollTo({ left: idx * panelWidth, behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
+        scrollPageTo(program);
+        document.querySelectorAll('.program-item.katalog-highlight')
+          .forEach((el) => el.classList.remove('katalog-highlight'));
+        item.classList.add('katalog-highlight');
+        clearTimeout(katalogHighlightTimer);
+        katalogHighlightTimer = setTimeout(() => item.classList.remove('katalog-highlight'), 2600);
+      }
+
       heroWrap.addEventListener('pointerdown', (e) => {
         dragging = true;
         velX = 0;
@@ -1976,14 +2023,9 @@
           velX = 0;
           velY = 0;
           suppressClick = true;
-          const katalog = document.getElementById('program');
-          if (katalog) {
-            if (window.__almadinahLenis) {
-              window.__almadinahLenis.scrollTo(katalog, { offset: -84, duration: 1.25 });
-            } else {
-              katalog.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-            }
-          }
+          const pressed = document.elementFromPoint(e.clientX, e.clientY);
+          const tile = pressed ? pressed.closest('.hero-tile') : null;
+          if (tile) goToKatalog(tile);
         }
       }
       heroWrap.addEventListener('pointerup', stopDrag);
@@ -1997,6 +2039,11 @@
       }, true);
 
       document.querySelectorAll('.hero-tile').forEach((tile) => {
+        tile.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          goToKatalog(tile);
+        });
         tile.addEventListener('pointerdown', () => {
           document.querySelectorAll('.hero-tile.touched').forEach((t) => t.classList.remove('touched'));
           tile.classList.add('touched');
