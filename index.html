@@ -1484,55 +1484,6 @@
     </p>
   </section>
 
-  <!-- 4. Purple Card: Sorotan Santri -->
-  <section class="card-section sorotan-card">
-    <div class="section-top">
-      <span class="section-label"><span class="dot dot-black"></span> Sorotan Santri</span>
-      <a href="#program" class="lihat-semua">Lihat Semua</a>
-    </div>
-
-    <div class="sorotan-stage" id="sorotanStage">
-      <article class="sorotan-slide active">
-        <div>
-          <h2 class="serif-h2">Setoran hafalan Al-Quran harian bersama musyrif.</h2>
-          <span class="pill-white-translucent">Tahfidzul Quran</span>
-        </div>
-        <div class="sorotan-img-wrap">
-          <img src="aset/halaqah-tahfidz.jpg" alt="Sorotan Tahfidzul Quran" onerror="this.style.display='none'" />
-          <span class="hero-sample-tag">Gambar contoh</span>
-        </div>
-      </article>
-
-      <article class="sorotan-slide">
-        <div>
-          <h2 class="serif-h2">Pembiasaan percakapan Bahasa Arab di lingkungan ma'had.</h2>
-          <span class="pill-white-translucent">Bahasa Arab</span>
-        </div>
-        <div class="sorotan-img-wrap">
-          <img src="aset/kelas-bahasa-arab.jpg" alt="Sorotan Bahasa Arab" onerror="this.style.display='none'" />
-          <span class="hero-sample-tag">Gambar contoh</span>
-        </div>
-      </article>
-
-      <article class="sorotan-slide">
-        <div>
-          <h2 class="serif-h2">Pembinaan kemandirian dan kedisiplinan santri asrama.</h2>
-          <span class="pill-white-translucent">Kegiatan Santri</span>
-        </div>
-        <div class="sorotan-img-wrap">
-          <img src="aset/kegiatan-bersama.jpg" alt="Sorotan Kegiatan Santri" onerror="this.style.display='none'" />
-          <span class="hero-sample-tag">Gambar contoh</span>
-        </div>
-      </article>
-    </div>
-
-    <div class="sorotan-dots" id="sorotanDots" aria-label="Indikator sorotan">
-      <button class="sorotan-dot active" data-idx="0" aria-label="Sorotan 1"></button>
-      <button class="sorotan-dot" data-idx="1" aria-label="Sorotan 2"></button>
-      <button class="sorotan-dot" data-idx="2" aria-label="Sorotan 3"></button>
-    </div>
-  </section>
-
   <!-- 5. Black Card: Program Pendidikan -->
   <section class="card-section program-card" id="program">
     <div class="section-top">
@@ -2199,21 +2150,6 @@
           document.querySelectorAll('.hero-tile.touched').forEach((t) => t.classList.remove('touched'));
           tile.classList.add('touched');
         });
-      });
-
-      // 4. Sorotan Santri 4s Auto-Crossfade
-      const sorotanSlides = document.querySelectorAll('.sorotan-slide');
-      const sorotanDots = document.querySelectorAll('.sorotan-dot');
-      let sorotanIdx = 0;
-
-      function setSorotan(idx) {
-        sorotanIdx = idx;
-        sorotanSlides.forEach((s, i) => s.classList.toggle('active', i === idx));
-        sorotanDots.forEach((d, i) => d.classList.toggle('active', i === idx));
-      }
-
-      sorotanDots.forEach((dot) => {
-        dot.addEventListener('click', () => setSorotan(Number(dot.dataset.idx)));
       });
 
       // 5. Program Pendidikan 3-Tab Slider
