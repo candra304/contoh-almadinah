@@ -1163,11 +1163,12 @@
 
 
     .program-item.katalog-highlight {
-      background: rgba(238, 253, 68, 0.18);
-      box-shadow: inset 0 0 0 1px var(--yellow);
+      background: var(--yellow);
+      color: var(--black);
       border-radius: var(--radius-sm);
       transform: translateX(5px);
     }
+    .program-item.katalog-highlight small { color: rgba(0, 0, 0, 0.65); }
     .program-item { transition: transform 0.45s var(--ease-smooth), opacity 0.35s ease, background-color 0.45s ease, box-shadow 0.45s ease; }
 
     /* Desktop Enhancements */
@@ -1975,9 +1976,11 @@
         scrollPageTo(program);
         document.querySelectorAll('.program-item.katalog-highlight')
           .forEach((el) => el.classList.remove('katalog-highlight'));
-        item.classList.add('katalog-highlight');
         clearTimeout(katalogHighlightTimer);
-        katalogHighlightTimer = setTimeout(() => item.classList.remove('katalog-highlight'), 2600);
+        katalogHighlightTimer = setTimeout(() => {
+          item.classList.add('katalog-highlight');
+          katalogHighlightTimer = setTimeout(() => item.classList.remove('katalog-highlight'), 3500);
+        }, 900);
       }
 
       heroWrap.addEventListener('pointerdown', (e) => {
