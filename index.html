@@ -2413,7 +2413,7 @@
         setInterval(ripple, 3400);
       })();
 
-      // Layout Ma'had Al-Madinah Pontianak: scroll 1 muncul 30%, scroll 2 60%, scroll 3 100%
+      // Layout Ma'had Al-Madinah Pontianak: full sejak awal, perlahan buram ke jelas
       (() => {
         const card = document.querySelector('.hero-black-card');
         const track = document.querySelector('.hero-sticky-track');
@@ -2422,14 +2422,14 @@
         card.style.position = 'sticky';
         card.style.top = '486px';
         card.style.zIndex = '7';
-        card.style.willChange = 'clip-path, filter, opacity';
+        card.style.willChange = 'filter, opacity';
         track.appendChild(card);
         const update = () => {
           const p = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 3)));
-          const e = p <= 1/3 ? p * 0.9 : p <= 2/3 ? 0.3 + (p - 1/3) * 0.9 : 0.6 + (p - 2/3) * 1.2;
-          card.style.clipPath = `inset(0 0 ${((1 - e) * 100).toFixed(1)}% 0 round 24px)`;
-          card.style.filter = `blur(${((1 - e) * 8).toFixed(2)}px)`;
-          card.style.opacity = (0.35 + 0.65 * e).toFixed(3);
+          const e = p;
+          card.style.clipPath = 'none';
+          card.style.filter = `blur(${((1 - e) * 10).toFixed(2)}px)`;
+          card.style.opacity = (0.55 + 0.45 * e).toFixed(3);
         };
         update();
         window.addEventListener('scroll', update, { passive: true });
