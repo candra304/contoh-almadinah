@@ -2376,8 +2376,11 @@
           if (tiles.length > 1) { while (tile === last) tile = tiles[Math.floor(Math.random() * tiles.length)]; }
           last = tile;
           const r = tile.getBoundingClientRect();
-          const x = Math.max(8, Math.min(wr.width - 52, r.left - wr.left + r.width * (0.25 + Math.random() * 0.5)));
-          const y = Math.max(8, Math.min(wr.height - 96, r.top - wr.top + r.height * (0.2 + Math.random() * 0.45)));
+          // Ujung jari tepat di tengah frame gambar yang ditunjuk
+          const cx = r.left - wr.left + r.width / 2;
+          const cy = r.top - wr.top + r.height / 2;
+          const x = Math.max(2, Math.min(wr.width - 60, cx - 29));
+          const y = Math.max(2, Math.min(wr.height - 62, cy - 8));
           hand.style.setProperty('--hand-rot', (Math.random() * 36 - 18).toFixed(1) + 'deg');
           hand.style.left = x + 'px';
           hand.style.top = y + 'px';
@@ -2389,8 +2392,8 @@
             ['', ' r2', ' r3'].forEach(cls => {
               const rip = document.createElement('span');
               rip.className = 'hero-ripple' + cls;
-              rip.style.left = (x + 22) + 'px';
-              rip.style.top = (y + 6) + 'px';
+              rip.style.left = cx + 'px';
+              rip.style.top = cy + 'px';
               wrap.appendChild(rip);
               setTimeout(() => rip.remove(), 2200);
             });
