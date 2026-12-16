@@ -2074,9 +2074,9 @@
       })();
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const BOUNDS = { minX: -150, maxX: 24, minY: -84, maxY: 24 };
-      const updateBounds = () => { BOUNDS.minX = -Math.max(150, heroCanvas.scrollWidth - window.innerWidth + 10); };
+      const updateBounds = () => { BOUNDS.minX = -Math.max(150, heroCanvas.scrollWidth - window.innerWidth); };
       updateBounds(); window.addEventListener('resize', updateBounds);
-      let posX = -10;
+      let posX = 0;
       let posY = -10;
       let velX = 0;
       let velY = 0;
@@ -2413,7 +2413,7 @@
         setInterval(ripple, 3400);
       })();
 
-      // Layout Ma'had Al-Madinah Pontianak: full sejak awal, perlahan buram ke jelas
+      // Layout Ma'had Al-Madinah Pontianak: muncul perlahan dari bawah ke arah hero, tanpa blur
       (() => {
         const card = document.querySelector('.hero-black-card');
         const track = document.querySelector('.hero-sticky-track');
@@ -2422,14 +2422,15 @@
         card.style.position = 'sticky';
         card.style.top = '486px';
         card.style.zIndex = '7';
-        card.style.willChange = 'filter, opacity';
+        card.style.willChange = 'transform';
         track.appendChild(card);
         const update = () => {
           const p = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 3)));
           const e = p;
           card.style.clipPath = 'none';
-          card.style.filter = `blur(${((1 - e) * 10).toFixed(2)}px)`;
-          card.style.opacity = (0.55 + 0.45 * e).toFixed(3);
+          card.style.filter = 'none';
+          card.style.opacity = '1';
+          card.style.transform = `translateY(${((1 - e) * 190).toFixed(1)}px)`;
         };
         update();
         window.addEventListener('scroll', update, { passive: true });
@@ -2643,10 +2644,10 @@
           if (header) header.classList.toggle('scrolled', y > 24);
           fx.heroTarget = Math.min(70, y * 0.12);
           // Scroll menyapu hero ke samping: semua galeri kiri-kanan tampil
-          const heroHidden = Math.max(0, (document.getElementById('heroCanvas')?.scrollWidth || 518) - window.innerWidth + 10);
+          const heroHidden = Math.max(0, (document.getElementById('heroCanvas')?.scrollWidth || 518) - window.innerWidth);
           const track = document.querySelector('.hero-sticky-track');
           const range = track ? Math.max(1, track.offsetHeight - window.innerHeight) : 650;
-          fx.heroXTarget = 10 - heroHidden * Math.min(1, y / range);
+          fx.heroXTarget = -heroHidden * Math.min(1, y / range);
           const velocity = y - lastY;
           lastY = y;
           fx.skewTarget = Math.max(-2.5, Math.min(2.5, velocity * 0.035));
